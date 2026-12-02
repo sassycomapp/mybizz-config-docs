@@ -1,7 +1,7 @@
 ---
 title: "mb-form-builder-reference"
 doc-id: "mb-d971c150"
-updated: "2026-11-12"
+updated: "2026-12-02"
 ---
 
 # mb-form-builder — Reference
@@ -99,7 +99,7 @@ feature `bookings`"). Model-invoked: the description carries the trigger
 |---|---|---|---|
 | Form-Builder Skill Specification (repo) | [[[mb-form-builder:mb-form-builder\|mb-form-builder.md]]](C:/mybizz/mb-form-builder/mb-form-builder.md) | spec body, uncommitted (branch `main`) | 2026-11-12 |
 | spec-ui-standards | [[[default:specifications-global/spec-ui-standards\|spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) | current | 2026-11-12 |
-| mo-ui-production | [[[default:specifications-global/mo-ui-production\|mo-ui-production]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md) | current | 2026-11-12 |
+| mo-ui-production | [[[default:docs-platform/mo-ui-production\|mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) | current | 2026-11-12 |
 | spec-component-properties | [[[default:specifications-global/spec-component-properties\|spec-component-properties]]](C:/dev/project-library-global/specifications-global/spec-component-properties.md) | current | 2026-11-12 |
 | spec-nomenclature | [[[default:specifications-global/spec-nomenclature\|spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md) | current | 2026-11-12 |
 | spec-translation | [[[default:specifications-global/spec-translation\|spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) | current | 2026-11-12 |

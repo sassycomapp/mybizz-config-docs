@@ -1,7 +1,7 @@
 ---
 title: "mb-form-builder-config"
 doc-id: "mb-364826fa"
-updated: "2026-11-12"
+updated: "2026-12-02"
 ---
 
 # mb-form-builder — Configuration
@@ -57,7 +57,7 @@ procedure in
 
 | Setting | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
-| mo-ui-production | section 5 defines the skill; section 4 step 9 runs it; section 1: the written form is the wireframe | identical — verified live | [[[default:specifications-global/mo-ui-production\|mo-ui-production]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md) | |
+| mo-ui-production | section 5 defines the skill; section 4 step 9 runs it; section 1: the written form is the wireframe | identical — verified live | [[[default:docs-platform/mo-ui-production\|mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) | |
 | spec-ui-standards | section 14.1: only an approved screen requirement is built; section 14.2: the spec sheet's six contents; the skill is named as the writer | identical | [[[default:specifications-global/spec-ui-standards\|spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) | |
 | Check tooling | `ts_scan.py` under `project-library-global/test-suite/tools/`; the `anvil` CLI; Anvil's own `client-forms` skill | all installed | live listing | |
 
