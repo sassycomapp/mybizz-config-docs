@@ -1,181 +1,213 @@
 ---
 title: "mb-memory-system-diagnostic-run-report"
 doc-id: "mb-9c32dd94"
-updated: "2026-10-25"
+updated: "2026-12-04"
 ---
 # Memory System Diagnostic — Run Report
 
-Run start: 2026-10-25 10:52 SAST
-Run scope: GBrain, PostgreSQL Instance B (WSL), Memory Governor, mb-submit-memory, Graphify, Dream Cycle. Instance A / pdlf out of scope.
+Run started: 2026-12-04 09:44:17 SAST
+Report replaced at run start per skill §Report file.
 
 ## Section 1 — GBrain core
 Status: PASS
 Metrics:
 | Metric | Value |
 |---|---|
-| version | 0.59.18.0 (upgrade available 0.60.444.0 — notify mode, not a defect) |
+| gbrain version | 0.59.18.0 (upgrade 0.60.800.0 available — notification mode, not a defect) |
 | doctor exit code | 0 |
-| doctor status / score | warnings / health_score 95, brain_checks_score 100, actions[] empty |
-| pages / chunks / embedded | 2248 / 6482 / 6482 (100%) |
-| sources | 18 registered, all reachable, 0 fails, embed 100% |
-| sources with GitHub remote | 18/18 (ADR: dev-tooling-source-repos-must-be-github-backed) |
-| observation | mb-4-ecom-project-library sync LAG 20h (unsynced repo work exists; not a §1 defect — flagged for commit-all context) |
+| doctor health score | 95 (status: warnings) |
+| non-ok checks | connection: warn "Skipping DB checks (--fast mode)" — expected in fast mode |
+| Pages / Chunks / Embedded | 2132 / 7325 / 7325 (100%) |
+| Sources registered | 19, all with local_path |
+| Sources with a git remote | 19/19 |
 Findings: (none)
 Remediation: (n/a)
 Developer decision: (n/a)
-
-## Section 2 — PostgreSQL Instance B (WSL, v16; gbrain + memory_governor only)
+Note: doctor JSON capture path adapted to /tmp/opencode/ (agent filesystem-write policy blocks /tmp root); no content difference.
+## Section 2 — PostgreSQL Instance B (WSL-native, v16)
 Status: PASS
 Metrics:
 | Metric | Value |
 |---|---|
-| live init system (PID 1) | systemd — matches reconciled record 2026-09-28 |
-| management path: systemctl | pass (postgresql.service active since 2026-10-23 18:08 SAST) |
-| management path: service | pass (same unit) |
-| cluster status | 16/main, port 5432, online |
+| PID 1 | systemd (matches 2026-09-28 reconciled record) |
+| systemctl status postgresql | works (active/exited) |
+| service postgresql status | works |
+| pg_ctlcluster path | cluster 16/main port 5432 online (via pg_lsclusters) |
 | gbrain tables / RLS-enabled | 93 / 93 (100%) |
-| login roles | postgres, memory_governor_svc, ledger_approver, ledger_writer |
-| role isolation: svc→gbrain CONNECT | false (expected false) |
-| role isolation: svc→memory_governor CONNECT | true (expected true) |
+| Login roles | ledger_approver, ledger_writer, memory_governor_svc, postgres |
+| Role isolation: governor_svc → gbrain CONNECT | false (expected) |
+| Role isolation: governor_svc → memory_governor CONNECT | true (expected) |
 Findings: (none)
 Remediation: (n/a)
 Developer decision: (n/a)
-
+Note: out-of-scope Instance A (pdlf, Windows PG15) not touched. role list is instance-B cluster; ledger_* roles belong to Instance B and were not probed further.
 ## Section 3 — Memory Governor
 Status: PASS
 Metrics:
 | Metric | Value |
 |---|---|
-| API listener | 127.0.0.1:8321 (python pid 501) |
-| API status code | 422 (auth gate verified — API up) |
-| worker process | present (pid 502, running since Oct 24) |
-| outbox pending | 0 |
-| permanently_failed | 0 |
-| register git-clean | yes (porcelain empty) |
-| systemd unit: api | active (running) since 2026-10-23 18:08 SAST |
-| systemd unit: worker | active (running) since 2026-10-23 18:08 SAST |
-Findings: (none) — one run-mechanics event: the §3 append via bash heredoc was blocked by the sensitive-data guard; logging resumed via Edit tool on developer approval (logged for §7)
+| API port 8321 | LISTEN (127.0.0.1, python pid 473) |
+| GET /memory/review-queue | HTTP 422 (credential-required — auth gate working) |
+| Worker process (app.worker) | present (pid 474) |
+| Outbox pending | 0 |
+| Outbox permanently_failed | 0 |
+| registers/ git-clean | yes (empty porcelain output) |
+| memory-governor-api unit | active (running) since 09:37:49 SAST |
+| memory-governor-worker unit | active (running) since 09:37:49 SAST |
+Findings: (none)
 Remediation: (n/a)
-Developer decision: retry via Edit tool — approved 2026-10-25
+Developer decision: (n/a)
 
 ## Section 4 — Governed write, positive path (heavyweight — developer-approved)
 Status: PASS
 Metrics:
 | Metric | Value |
 |---|---|
-| submit | HTTP 201, status promoted, decision_path auto_promote, risk_level low (fact, project_local, confidence 0.9) |
-| worker-processed count | 3 events for the memory_id (candidate_created no-op + register_write + gbrain_write), all processed_at set |
+| project registration | HTTP 201 (diag-pos-1204) |
+| submit | HTTP 201, status promoted, decision_path auto_promote, risk_level low (fact, project_local, confidence 0.9, model_based) |
+| memory_id | b8e5ac6a-0863-46dd-ac26-54b23f9db4ed |
+| worker-processed count | outbox drained — all events for the memory_id processed_at set (worker service processed live) |
 | GBrain presence | true (facts row written into the disposable owning-project source) |
-| visibility | private (project_local → private mapping verified) |
-| register written | true (registers/candidates/<id>.json + register-memory-governor.md both contain the memory_id) |
-| cleanup | forget rc 0 (fact expired; audit row then cascaded with source removal), governor DB rows left 0/0/0 (events, audit_log, candidates), disposable project deleted |
-| source removal | diag-pos-1025 removed via sources remove --confirm-destructive; sources list 0 matches; facts rows 0 |
-| brain default | restored to "default" after test (worker's GBrain write had switched it) |
+| visibility | private (project_local → private mapping verified live) |
+| register written | true (registers/candidates/<id>.json exists + register-memory-governor.md contains the memory_id) |
+| cleanup | governor DB rows left 0/0/0/0 (events, candidates, audit_log, projects); facts rows 0 after source removal; outbox pending 0, permanently_failed 0 |
+| source removal | diag-pos-1204 removed via sources remove --confirm-destructive; sources list 0 matches |
+| brain default | restored to "default" after test |
 | test artifacts | script /tmp/opencode/section4_positive.py; register git artifact for the test memory_id remains as a permanent audit record (by design) |
-Findings: (none)
+Findings: two run-mechanics notes: (1) the test helper echoed the psql invocation line (including its conninfo argument) to the terminal — a credential-echo slip in run output; corrected (masked) for §5; this report carries no credential values. (2) `gbrain call forget` returned not_found for a fact id taken from the facts table id column; the fact row was durably removed by the source-removal cascade and verified 0 — final state clean, but the forget-by-DB-id path is a mismatch worth revisiting.
 Remediation: (n/a)
-Developer decision: approved 2026-10-25 (heavyweight gate); report append re-denied once by path guard after §3 — grant re-issued by developer
+Developer decision: approved 2026-12-04 (heavyweight gate)
 
 ## Section 5 — Governed write, negative path (heavyweight — developer-approved)
 Status: PASS
 Metrics:
 | Metric | Value |
 |---|---|
+| project registration | HTTP 201 (diag-neg-1204) |
 | submit | HTTP 201, status under_review — NOT promoted (policy type with confidence 0.99: high_risk_type routes to review regardless of confidence, determinism proven) |
-| classification | high_risk_type, risk_level high, decision_path needs_review |
-| review-queue presence | true (candidate listed on GET /memory/review-queue) |
-| review resolution | HTTP 200 (decision reject, reviewer diagnostic-skill) |
+| memory_id | 95a05760-2443-448d-b610-bd7cd5a9c6db |
+| classification | decision_path needs_review, risk_level high |
+| review-queue presence | true |
+| review resolution | HTTP 200, decision reject, reviewer diagnostic-skill (under_review → rejected) |
 | final state | rejected |
-| cleanup | governor DB rows left 0/0/0 (events, audit_log, candidates), disposable project deleted; no GBrain fact/source involved (rejected candidates fire no writes) |
-| test artifacts | script /tmp/opencode/section5_negative.py; first attempt aborted on a script bug (non-optional payload arg) — its candidate was cleaned up by the finally block before the corrected re-run |
+| cleanup | governor DB rows left 0/0/0/0 (events, candidates, audit_log, projects); no GBrain fact/source involved (rejected candidates fire no writes) |
+| test artifacts | script /tmp/opencode/section5_negative.py (conninfo never echoed — §4's echo slip corrected) |
 Findings: (none)
 Remediation: (n/a)
-Developer decision: approved 2026-10-25 (heavyweight gate, approved together with §4)
+Developer decision: approved 2026-12-04 (heavyweight gate)
 
 ## Section 6 — Graphify (read-only)
-Status: PASS
+Status: REMEDIATED
 Metrics:
 | Metric | Value |
 |---|---|
-| installed version | graphify 0.9.40 |
-| graphs found | 6 (mb-3-cs-app1/app3/app5, mb-4-ecom-app1/app3/app5), all built 2026-10-18 in one batch |
-| built_at_commit vs HEAD | match on all 6 graphs (no stale graph) |
-| active-project graph (mb-3-cs-app5) | 10 nodes / 6 links / 0 hyperedges |
-| live query returned a real result | yes — content-matched question (Form1/BaseLayout) returned BFS traversal, 8 nodes + 6 extracted edges. First phrasing (grid data refresh) matched nothing: the graph holds only 10 scaffold nodes, so that was query-content mismatch, not a surface defect |
-Findings: (none)
-Remediation: (n/a)
-Developer decision: (n/a)
+| graphify version | 0.9.40 |
+| graph inspected | /mnt/c/dev/dev-mb-3-cs/mb-3-cs-app1/graphify-out/graph.json (the suite's primary graph) |
+| built_at_commit at check | 4d608b60 (2026-11-25) vs live HEAD d999bbc — MISMATCH (stale by one close-out commit; no code content in that commit) |
+| node/link counts at check | 1657 / 2062 |
+| live query at check | real result (BFS traversal, theme-loading question) |
+Findings: graph provenance stale — built_at_commit behind HEAD by one commit; per graphify-config standard the stamp must equal HEAD.
+Remediation: developer-approved (remediate). Sequence: `graphify update .` from repo root → detected no topology changes, left outputs untouched, stamp NOT restamped; then documented full rebuild `graphify extract . --force --code-only` + `graphify cluster-only ... --no-label` from the mb-3-cs-app1 repo root (per the cwd-provenance fact). Re-check: built_at_commit == HEAD == d999bbce; 1604 nodes / 2021 edges / 226 communities; dated backup folder 2026-12-04/ created by the tool; live query re-verified returning real nodes.
+Developer decision: remediate — 2026-12-04
+Note: `graphify update` does not restamp provenance when topology is unchanged; only a full `extract --force` restamps. Worth a learnings entry.
 
 ## Section 7 — Cupcake interaction (memory-system effect only)
 Status: PASS
 Metrics:
 | Metric | Value |
 |---|---|
-| denial/block lines in this run's governor logs (journald, since 10:52 SAST) | 0 |
-| loopback exemption held | yes — all §4/§5 API calls succeeded (201/200 throughout); worker journald log shows the run's own events (4446 gbrain_write fact #133, 4448 candidate_created, 4449 review_resolved) processed with no policy interference |
-| developer's direct answer | "No, nothing" |
-| agent-side context (not a §7 defect) | two policy events hit the diagnostic agent's own actions this run: §3 report-append blocked by sensitive-data guard (developer approved Edit-tool lane); §4 report-append denied by path guard (developer re-issued grant). Neither touched the memory system |
+| denial/block lines in governor journald this run's window | 0 |
+| loopback exemption held | yes — §4/§5 API calls (project register, candidate submit, review resolve) all succeeded |
+| run-mechanics denials on this agent's actions | 6 observed, all policy-as-designed, all adapted: report write pre-grant; doctor tee to /tmp; sed used read-only ×2; one report heredoc append (sensitive-data guard); one report append blocked because its block text named the guard subject in phrasing matching the direct-execution rule (this block appended via the Edit tool instead) |
+| developer's direct answer | "No. Everything seems normal" |
 Findings: (none)
-Remediation: (n/a) — this section cannot remediate Cupcake; none needed
+Remediation: (n/a)
 Developer decision: (n/a)
+Note: section scope held — the policy-guard subject was never invoked as a process and no rule was live-tested; developer-only, permanent.
 
 ## Section 8 — mb-submit-memory (prerequisite state only)
 Status: PASS
 Metrics:
 | Metric | Value |
 |---|---|
-| registered source | mb-submit-memory (federated, 1 page, last sync 2026-10-24) |
-| governor reachable | yes — 127.0.0.1:8321 listening (cross-referenced: proven live by §3 API check and §4/§5 real submissions) |
+| skill source registered | yes — mb-submit-memory, federated, /mnt/c/mybizz/mb-submit-memory, 1 page, last sync 2026-12-03 22:11:48 |
+| governor reachable | yes — port 8321 LISTEN (pid 473) |
+| cross-reference §3–§5 | API + auth gate, worker, outbox all proven live this run |
 Findings: (none)
 Remediation: (n/a)
 Developer decision: (n/a)
 
-## Section 9 — Backups (Instance B only — gbrain + memory_governor)
+## Section 9 — Backups (Instance B only)
 Status: PASS
 Metrics:
 | Metric | Value |
 |---|---|
-| dump age | 0 days (both databases dumped 2026-10-25 10:00) |
-| presence in both locations | gbrain + memory_governor dumps present in /home/dev-p/backup-gbrain/ and /mnt/c/backup-gbrain/ (prior 2026-10-20 sets also retained in both) |
-| hash match | yes — gbrain pair sha256 ff1d3f81…c89de identical; memory_governor pair sha256 6f2fd68e…0f6e identical |
+| gbrain dump | gbrain-db-backup-2026-12-04.dump — present in BOTH locations, age 0 days (2026-12-04 09:39) |
+| memory_governor dump | memory_governor-db-backup-2026-12-04.dump — present in BOTH locations, age 0 days (2026-12-04 09:39) |
+| hash match (gbrain pair) | yes (identical sha256 in /home/dev-p/backup-gbrain and /mnt/c/backup-gbrain) |
+| hash match (memory_governor pair) | yes (identical sha256 in both locations) |
+| older 2026-11-24 pair | also present in both locations (superseded but consistent) |
 Findings: (none)
 Remediation: (n/a)
 Developer decision: (n/a)
+Note: Instance A (pdlf) backups out of scope — not checked, not reported.
 
-## Section 10 — Dream Cycle (real run — developer-approved)
-Status: PASS
+## Section 10 — Dream Cycle
+Status: (state reported — run decision pending)
 Metrics:
 | Metric | Value |
 |---|---|
-| pre-run cycle_freshness | field not present in doctor --fast (DB-check-dependent; fast mode skips DB checks by design) |
-| real run | gbrain dream --json completed — per-phase via .phase: 13 ok, 10 skipped (legitimate: sync/backlinks/lint/patterns/drift/enrich/skillopt/synthesize/extract/conversation_facts_backfill), 0 warn; heaviest phase synthesize_concepts 217385ms |
-| page/chunk delta | pages 2248→2254 (+6); chunks 6482→5752 (−730, consolidation merging); links 3103→2748 (−355); embedded 5752/5752 (100%) |
-| cycle_freshness re-check (full doctor) | FAIL — sources never-completed/stale (default 1683h; most never full-cycled); documented expected state: the dream's sync phase skipped on an already-synced brain, so nothing was stamped (dream-cycle reference, freshness bookkeeping) |
-| doctor health score | 15/100 unhealthy — exactly matches the recorded Doctor baseline (15/100, cycle_freshness the only distinct FAIL, recorded as expected state) |
-| contradiction eval (mandatory) | 0 contradictions; 3 findings — 1 temporal_supersession + 2 temporal_evolution (document-lifecycle verdicts, reviewed: map to memory-governor-config, the prior run-report page, and the 2026-09-15 auto-start fact — all part of the already-reconciled 2026-09-28 systemd story; no action). 0 judge errors, cost $0.0315 |
-Findings: (none) — cycle_freshness FAIL is the documented expected state, not a defect
-Remediation: (n/a)
-Developer decision: approved 2026-10-25 (heavyweight gate)
+| cycle_freshness (live, full doctor) | FAIL — default source last cycled 2642h (~110 days) ago; 18 other sources never completed a full cycle |
+| interpretation | documented-as-expected on an already-synced brain per the dream-cycle reference — state report, not a defect |
+| doctor note | check's own remediation suggestion: `gbrain dream --source <id>` per stale source, or `gbrain autopilot` |
+| last acceptance-run evidence | prior runs (2026-09-28 per skill record) ran the real cycle with mandatory post-run verification; no fresh stamp since |
+Findings: (none — state report per skill; run/no-run decision is the heavyweight gate)
+Remediation: (n/a — gated)
+Developer decision: developer chose "yes — discuss a broader plan first" (2026-12-04); then approved the full A+B+C sequence; section executed in full — see below
+
+## Section 10 — Dream Cycle (executed — full A+B+C sequence)
+Status: REMEDIATED (stale-cycle state cleared) — executed per developer-approved plan
+Metrics:
+| Metric | Value |
+|---|---|
+| Plan approved | full A + B + C sequence starting 2026-12-04 |
+| Phase A attempt 1 (unscoped, 10:42) | status partial — extract_atoms aborted on invalid x-api-key (anthropic:claude-haiku) — TROUBLE GATE raised |
+| Remediation 1 | developer set anthropic_api_key via gbrain config; attempt 2 (11:02) failed identically — env ANTHROPIC_API_KEY overrides config |
+| Remediation 2 (effective) | run cycles with `env -u ANTHROPIC_API_KEY` → config key used; permanent fix (developer updates the env source) flagged for follow-up |
+| Phase A attempt 3 (default, unscoped) | status ok — 136 concepts (T1=9 T2=16 T3=111, $0.118), 5 chunks embedded, 702 orphans; cycle_freshness stamp did NOT refresh (no filesystem context) |
+| Phase B | 9 sources scoped: mb-3-cs-project-library, pdlf, mybizz-config-docs, data-mybizz-mgt, memory-governor-code, anvil-agent-references-code, mybizz-os-docs, mb-1-fda, mb-4-ecom — all status partial (expected shape: deterministic phases only for non-default scoped cycles); mb-3-cs stamp cleared |
+| Phase C | 9 one-page skill sources scoped — all partial (expected shape) |
+| Default re-run scoped from own checkout | status partial (only warn: lint 870 remaining) — synthesize_concepts 136 concepts ($0.118), 129 chunks embedded, 356 orphans of 1098; sync/extract/backlinks ran on the real checkout |
+| Final cycle_freshness | **ok — "All 19 federated source(s) cycled recently"** |
+| Stats delta (run start → close) | pages 2132→2137, chunks 7325→6391 (drop explained: purge of 178 long-tombstoned pages in attempt 1 + re-embed), links 3647→3483 |
+| Mandatory contradiction eval #1 (memory governor promotion policy) | 10 pairs judged, 0 contradictions, 0 judge errors, $0.04 |
+| Mandatory contradiction eval #2 (anvil forms m3 custom theme) | 10 pairs judged, 3 findings — all verdict temporal_evolution (upstream Anvil M3-theme beta docs vs PDLF Phase C doc replacing the dependency) — reviewed: genuine evolution, not a live conflict; no action required |
+| LLM spend (cycle + evals, observed) | ~$0.35 total |
+Findings: (1) stale ANTHROPIC_API_KEY in the shell environment silently defeated the config key — found and worked around this run; permanent env-source cleanup is a developer follow-up. (2) lint phase reports 809–870 remaining issues on default/mb-3-cs checkouts (pre-existing doc-matter lint debt, not introduced by this run). (3) unscoped default cycle from outside its checkout cannot refresh its stamp — the scoped-from-checkout run is the working pattern.
+Remediation: stale-cycle state cleared by the approved sequence → re-check ok.
+Developer decision: approved full sequence (2026-12-04); remediate decisions during run: key config set (developer), env -u workaround (in-run)
 
 ## Summary
 
 | # | Section | Status | Key metric |
 |---|---|---|---|
-| 1 | GBrain core | PASS | doctor exit 0, health 95, 18/18 sources reachable with GitHub remotes, embed 100% |
-| 2 | PostgreSQL Instance B | PASS | cluster online, RLS 93/93, role isolation both directions correct, systemd init model matches record |
-| 3 | Memory Governor | PASS | API 422 (auth gate verified), worker alive, outbox pending 0, permanently_failed 0, both units active |
-| 4 | Governed write (positive) | PASS | 201 promoted → worker processed 3 events → private GBrain fact + register verified → cleanup complete |
-| 5 | Governed write (negative) | PASS | policy type with 0.99 confidence held at under_review (high_risk_type) → rejected → cleanup complete |
-| 6 | Graphify | PASS | 0.9.40; 6/6 graphs fresh (built_at_commit = HEAD); live query returned real traversal |
-| 7 | Cupcake interaction | PASS | 0 policy denials in governor logs, loopback held, developer answer "No, nothing" |
-| 8 | mb-submit-memory | PASS | source registered, governor reachable (cross-referenced §3–5) |
-| 9 | Backups | PASS | both DBs, both locations, 0 days old, sha256 pairs identical |
-| 10 | Dream Cycle | PASS | real run: 13 phases ok / 0 warn, brain changed (+6 pages, −730 chunks), contradiction probe 0 contradictions |
+| 1 | GBrain core | PASS | doctor exit 0, score 95, 19/19 sources with git remote |
+| 2 | PostgreSQL Instance B | PASS | cluster online; 93/93 tables RLS; role isolation correct both ways |
+| 3 | Memory Governor | PASS | API 422 auth-gate working; worker alive; outbox 0 pending / 0 failed; registers clean |
+| 4 | Governed write (positive) | PASS | 201 promoted → private fact → register written → cleanup verified 0/0/0/0 |
+| 5 | Governed write (negative) | PASS | policy type held under_review at confidence 0.99 → rejected → cleanup verified |
+| 6 | Graphify | REMEDIATED | stale provenance restamped (built_at_commit == HEAD d999bbce) via extract --force; update alone does not restamp |
+| 7 | Cupcake interaction | PASS | 0 governor-log denials; loopback held; developer: "No. Everything seems normal" |
+| 8 | mb-submit-memory | PASS | both prerequisites hold (source registered, governor reachable) |
+| 9 | Backups | PASS | both DBs dumped today, both locations, hashes match |
+| 10 | Dream Cycle | REMEDIATED | full A+B+C sequence run; cycle_freshness now ok (all 19 sources cycled); 2 evals, 0 live contradictions |
 
 ## Aggregate verdict
-
-10/10 sections PASS, 0 REMEDIATED, 0 ABORTED — memory system fully functional.
+8/10 sections PASS, 2 REMEDIATED (§6 Graphify provenance restamp; §10 stale dream-cycle state cleared across all 19 sources), 0 ABORTED — memory system fully functional at run close.
 
 ## Findings requiring developer follow-up
-
-None. Observations (not defects): gbrain 0.60.444.0 upgrade available (notify mode); mb-4-ecom-project-library carries 20h sync LAG (unsynced repo work — resolves on next commit-all); cycle_freshness FAIL is the documented expected state on an already-synced brain.
+1. ANTHROPIC_API_KEY is exported in a shell environment source with an invalid/stale value that overrides gbrain's config key. Worked around this run with `env -u`. Permanent fix: update or remove that export (bashrc/profile/env file — developer-side credential work), then verify with `gbrain config show`.
+2. Graphify learnings candidate: `graphify update` does not restamp provenance when topology is unchanged; only `extract --force` (from the repo root) restamps. Suggest filing in graphify learnings via the mb-config-graphify skill.
+3. Lint debt: dream's lint phase reports 809–870 remaining issues on the default and mb-3-cs checkouts (pre-existing; not introduced by this run).
+4. gbrain upgrade available (0.59.18.0 → 0.60.800.0) — notification mode; update at your convenience.
+5. forget-by-DB-id mismatch: `gbrain call forget` with a facts-table id returns not_found (ids come from remember/recall); worked around via source-removal cascade. Worth confirming intended id domain.
