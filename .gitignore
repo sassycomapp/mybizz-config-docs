@@ -3,3 +3,6 @@
 
 # GBrain-generated local source state (regenerates on sync/dream) — never commit
 .sources/
+
+# Archive folders stay on the PC only
+archive/
