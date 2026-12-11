@@ -1,7 +1,7 @@
 ---
 title: "postgresql-reference"
 doc-id: "mb-5bad908d"
-updated: "2026-11-14"
+updated: "2026-12-11"
 ---
 # PostgreSQL — Reference
 
@@ -22,19 +22,55 @@ names its instance and its port.** A command meant for the ledger that omits
 
 ## Instance A — Windows PostgreSQL 15 (`pdlf` ledger) — port 5433
 
-### Connecting — the only correct method from WSL
+### Connecting — agents
 
-WSL's binfmt does not pass Linux environment variables to Windows
-executables, so a bridge through PowerShell is required. Never omit
-`-p 5433`.
+An agent reaches the ledger only through `pdlf-sql.sh`, as `pdlf_agent`.
+The script passes the SQL to `psql.exe` on standard input through the
+PowerShell bridge, so quotes in the SQL need no escaping, and always uses
+`-p 5433`. The `pdlf_agent` password is read on the Windows side from
+`pgpass.conf`.
 
 ```bash
-cd <the PDLF project folder> && set -a && source .env && set +a
-powershell.exe -NoProfile -Command "\$env:PGPASSWORD='$PGPASSWORD'; & 'C:\Program Files\PostgreSQL\15\bin\psql.exe' -h localhost -p 5433 -U pdlf_agent -d pdlf -c '<SQL>'"
+bash /mnt/c/mybizz/scripts/pdlf-sql.sh "<SQL>"
+bash /mnt/c/mybizz/scripts/pdlf-sql.sh < file.sql
 ```
 
-This is the verified working pattern for queries, inserts and role
-management.
+Output is unaligned, one row per line, fields separated by `|`. The exit
+code is psql's. `pdlf_agent` can read every table and write every table
+except `gates`; a write to `gates` fails with `permission denied for table
+gates`.
+
+### Gates — developer-run
+
+Only `pdlf_developer` writes the `gates` table, through `pdlf-gate.sh`,
+which asks for the `pdlf_developer` password (held only in the password
+manager) on every run:
+
+```bash
+cd /mnt/c/mybizz/scripts && bash pdlf-gate.sh --check
+cd /mnt/c/mybizz/scripts && bash pdlf-gate.sh {slug} {gate} {run}
+cd /mnt/c/mybizz/scripts && bash pdlf-gate.sh {slug} build-verified {run} {ticket}
+cd /mnt/c/mybizz/scripts && bash pdlf-gate.sh reopen {slug} {gate} {run} "{reason}"
+cd /mnt/c/mybizz/scripts && bash pdlf-gate.sh reopen {slug} build-verified {run} {ticket} "{reason}"
+```
+
+`--check` prints `ledger answers`. A pass writes a new gate row. A reopen
+sets `reopened_at` and `reopen_reason` on the open passed row and never
+deletes it; the gate is then passed again with the pass command.
+
+### Ledger roles — developer-run, once
+
+`C:\mybizz\scripts\pdlf-ledger-roles.sql` creates `pdlf_owner` (owns every
+table, cannot sign in) and `pdlf_developer`, sets the grants of both users,
+and adds `reopened_at` and `reopen_reason` to `gates`. It runs as one
+transaction, as the superuser:
+
+```bash
+(cd /mnt/c/pdlf && set -a && source .env && set +a && powershell.exe -NoProfile -Command "\$env:PGPASSWORD='$PGADMIN_PASSWORD'; & 'C:\Program Files\PostgreSQL\15\bin\psql.exe' -h 127.0.0.1 -p 5433 -U postgres -d pdlf -v ON_ERROR_STOP=1 -f 'C:\mybizz\scripts\pdlf-ledger-roles.sql'")
+(cd /mnt/c/pdlf && set -a && source .env && set +a && powershell.exe -NoProfile -Command "\$env:PGPASSWORD='$PGADMIN_PASSWORD'; & 'C:\Program Files\PostgreSQL\15\bin\psql.exe' -h 127.0.0.1 -p 5433 -U postgres -d pdlf -c '\password pdlf_developer'")
+```
+
+The brackets keep the `.env` values out of the developer's terminal.
 
 ### Superuser connection (Instance A) — developer-run
 

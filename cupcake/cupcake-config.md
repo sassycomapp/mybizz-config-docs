@@ -1,7 +1,7 @@
 ---
 title: "cupcake-config"
 doc-id: "mb-afd0ad78"
-updated: "2026-10-31"
+updated: "2026-12-11"
 ---
 # Cupcake — Configuration
 
@@ -25,7 +25,7 @@ history or rules — reasoning in [[[mybizz-config-docs:cupcake/cupcake-explaine
 | License | MIT (v0.3.0 LICENSE) | MIT | github.com/eqtylab/cupcake/blob/v0.3.0/LICENSE | |
 | Binary | — | `/home/dev-p/.cupcake/bin/cupcake`, symlinked at `/usr/local/bin/cupcake` | developer terminal verification | |
 | Underlying engine | OPA/Rego, compiled to WASM | OPA `1.19.1` at `/usr/local/bin/opa` (real file); `~/.cupcake/bin/opa` symlinks to it | `opa version`; v0.3.0 README | |
-| Harness | OpenCode fully supported, alongside Claude Code, Cursor, Factory AI | `opencode` | v0.3.0 README harness table | |
+| Harness | OpenCode fully supported, alongside Claude Code, Cursor, Factory AI | `opencode` only. Claude Code is not governed by Cupcake: it uses its own permission rules and sandbox ([[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md)) | v0.3.0 README harness table | |
 | Plugin file | `~/.config/opencode/plugins/cupcake/` (global) or `.opencode/plugins/cupcake/` (project); a project copy overrides the global one | `~/.config/opencode/plugin/cupcake.js` — exactly one copy, never a project-local copy or symlink | v0.3.0 `agents/opencode/plugin-reference.md`; plugin-load log check; liveness probe | L9 |
 | Global policy folder | — | `~/.config/cupcake/policies/opencode/` | live inventory | |
 | Fallback home | — | `~/.config/cupcake/fallback/.cupcake/` — global-only skeleton: `policies/opencode/cup-noop-fallback.rego` (input-gated, never fires), `system/evaluate.rego`, `helpers/commands.rego`, `rulebook.yml` (enables the builtins `git_pre_check` echo validation, `git_block_no_verify`, `protected_paths` for `/etc/`, `/System/`, `~/.ssh/` and `rulebook_security_guardrails` for `.cupcake/`, `.git/hooks/`; identical in `~/.cupcake/rulebook.yml`), `opencode.json` | fallback `rulebook.yml`; live inventory | |

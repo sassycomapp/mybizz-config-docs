@@ -1,0 +1,49 @@
+---
+title: "claude-code-explainer"
+updated: "2026-12-11"
+doc-id: "mb-17d7736d"
+---
+# Claude Code — Explainer
+
+## What it is
+
+Claude Code is the AI coding agent that runs PDLF and Mybizz development work on the developer's PC, inside WSL, signed in with the developer's Claude subscription. It reads every local repository directly and reaches GBrain through its connector, so it works from the whole picture rather than from pasted extracts.
+
+Claude Code is governed by its own built-in controls: permission rules in its settings files and an operating-system sandbox around every terminal command. These replace Cupcake for Claude Code. Cupcake continues to govern OpenCode only. The PDLF gates are locked in the ledger database itself.
+
+## What it can do
+
+- Run PDLF steps end to end in one session, asking the developer only about preference or intent, and reporting at each step end and gate.
+- Write freely inside the business it is working on, and ask the developer before writing anywhere else.
+- Reach the PDLF ledger through one fixed doorway, `pdlf-sql.sh`, as the agent user `pdlf_agent`.
+- Use helper agents, which are held to exactly the same controls as the main session.
+
+## Suitability
+
+**Best for:** PDLF runs and Mybizz development, where seeing every repository and GBrain matters.
+
+**Good for:** reviews, audits and documentation across repositories.
+
+**Not good for:** anything the developer must authorise personally — commits, pushes, installs, gate approvals, changes to its own controls. Those stay with the developer by design.
+
+## Why it works this way
+
+**Built-in controls rather than Cupcake.** Claude Code's permission rules and sandbox are the issuer's own, mainstream mechanism. They cover the same ground as the Cupcake rules kept for Claude Code, with no plugin and no home-made grant tooling to maintain. Each rule has exactly one home.
+
+**A fence, not a list of forbidden words.** The sandbox restricts what a terminal command can physically write and which websites it can reach, whatever the command says. Word-matching rules can be worded around; a fence cannot. Windows programs cannot start inside the fence, which closes the route around it through Windows.
+
+**Writes outside the business ask the developer.** Inside the business folder Claude works unhindered. A write anywhere else goes through the file tools, and the Claude app asks the developer with a button. This replaces `mg-grant`.
+
+**Gates are locked in the database.** The agent user can read the gates table but not write it. Only `pdlf_developer`, whose password lives only in the password manager, can pass or reopen a gate, through `pdlf-gate.sh`. No wording of a command can get around a database permission.
+
+**Settings live where sessions start.** The desktop app starts each session in a workspace folder such as `Projects-CS`. Claude Code reads project settings only from the folder a session starts in, so each business's run settings live in its workspace folder.
+
+**Auto mode is off.** Claude Code's auto mode approves actions without the developer. It is switched off for every session, so the mode is accept edits within the controls, and the developer is asked wherever the controls say so.
+
+## What has to happen
+
+- `bubblewrap` and `socat` stay installed in WSL; without them the sandbox cannot start and Claude Code refuses to run commands.
+- Only the developer changes `~/.claude/settings.json`, the two ledger scripts and Cupcake's files; Claude is locked out of all of them.
+- Each business gets its run settings in its own workspace folder before its first PDLF run.
+- `commit-all.sh` runs only while Claude is idle.
+- After any change to the controls, the governance proof test is run again in a new session.

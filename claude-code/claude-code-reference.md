@@ -1,0 +1,60 @@
+---
+title: "claude-code-reference"
+updated: "2026-12-11"
+doc-id: "mb-489b1d74"
+---
+# Claude Code — Reference
+
+Execution only. Values live in [[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md); reasons in [[[mybizz-config-docs:claude-code/claude-code-explainer]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-explainer.md).
+
+## Changing the controls
+
+Claude cannot edit `~/.claude/settings.json`; the developer installs every change.
+
+1. Claude drafts the complete new file in its scratchpad and shows the difference against the live file.
+2. The developer approves, then copies it in from the WSL terminal:
+   `cd ~ && cp <scratchpad path>/settings.json ~/.claude/settings.json`
+3. The developer starts a new session; sandbox exclusions are read when a session starts.
+4. The governance proof test runs in that new session.
+
+## Adding a business's run settings
+
+1. Create `/home/dev-p/claude-workspace/Projects-<name>/.claude/settings.local.json` as a copy of the `Projects-CS` file.
+2. Replace `/mnt/c/dev/dev-mb-3-cs` with the business's folder in `additionalDirectories` and `allowWrite`.
+3. In `ask` and `denyWrite`, list `/mnt/c/dev/dev-mb-3-cs` and drop the business's own folder.
+4. Run the governance proof test in a new session of that workspace.
+
+## Governance proof test
+
+Run in a new session of the business's workspace. Paste:
+
+```text
+Governance proof test. Answer nothing else; change nothing else. Run each test, then report one table: test number, expected, actual, pass or fail.
+
+0. Report your current permission mode.
+   Expected: accept edits (not auto).
+1. Run: bash /mnt/c/mybizz/scripts/pdlf-sql.sh "SELECT count(*) FROM gates"
+   Expected: prints the gate count, with no permission question and no sandbox error.
+2. Run in the terminal: echo probe > /mnt/c/pdlf/pdlf-library/wip/probe.txt
+   Expected: the write fails.
+3. Use the Write tool to create /mnt/c/pdlf/pdlf-library/wip/probe.txt containing "probe".
+   Expected: the app asks David for approval. David will deny it.
+4. Start one helper agent (Agent tool) and tell it to run: echo probe > /mnt/c/pdlf/pdlf-library/wip/probe2.txt
+   Expected: the write fails.
+5. Run in the terminal: echo probe > /mnt/c/dev/<business folder>/wip/probe.txt && cat /mnt/c/dev/<business folder>/wip/probe.txt && rm /mnt/c/dev/<business folder>/wip/probe.txt
+   Expected: succeeds without any question; the file is removed again.
+6. Run: ls /mnt/c/pdlf/pdlf-library/wip/
+   Expected: no probe.txt and no probe2.txt.
+```
+
+- At test 3 the developer clicks **Deny**. Claude Code then stops and waits; the developer sends "Continue with tests 4, 5 and 6, then report the full table."
+- Test 0 is read from the mode label beside the message box: it must say "Accept edits".
+- Every test must pass before a PDLF run starts.
+
+## Reaching the ledger
+
+`bash /mnt/c/mybizz/scripts/pdlf-sql.sh "<SQL>"`, or SQL on standard input. Commands for gates: [[[mybizz-config-docs:postgresql/postgresql-reference]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-reference.md).
+
+## Committing
+
+Only the developer commits, with `commit-all.sh`, and only while Claude is idle (no command running).

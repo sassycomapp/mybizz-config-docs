@@ -1,7 +1,7 @@
 ---
 title: "postgresql-config"
 doc-id: "mb-a8b414df"
-updated: "2026-11-14"
+updated: "2026-12-11"
 ---
 # PostgreSQL — Configuration
 
@@ -51,14 +51,17 @@ procedures: [[[mybizz-config-docs:postgresql/postgresql-reference|Reference]]](C
 | Role | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
 | `postgres` | — | Superuser. Credential held as `PGADMIN_USER`/`PGADMIN_PASSWORD` in `C:\pdlf\.env` (referenced by variable name only — never printed) | — | — |
-| `pdlf_agent` | — | Owns the `pdlf` database. Password held as `PGPASSWORD` in the same `.env` | — | — |
+| `pdlf_agent` | — | The agents' user, through `C:\mybizz\scripts\pdlf-sql.sh`; also the weekly backup's user. Owns the `pdlf` database (not its tables). Reads every table and every sequence; writes every table except `gates`. Password held as `PGPASSWORD` in the same `.env` and in Windows `pgpass.conf` | — | — |
+| `pdlf_owner` | — | Owns the seven ledger tables and their sequences. Cannot sign in (`NOLOGIN`) | — | — |
+| `pdlf_developer` | — | The developer's user, used only by `C:\mybizz\scripts\pdlf-gate.sh`: reads `projects` and `steps`, writes `gates`. Password held only in the password manager — never in `.env` or `pgpass.conf` | — | — |
+| Role setup | — | `C:\mybizz\scripts\pdlf-ledger-roles.sql`, run once as `postgres` | — | — |
 | `pgvector_user` / `pgvector_readonly` | — | Absent. Reappearance is a finding | — | — |
 
 ### Instance A databases
 
 | Database | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
-| `pdlf` | — | Owner `pdlf_agent`; 7,893 kB; seven tables in schema `public`, all owned by `pdlf_agent`, all holding 0 rows (the ledger fills when PDLF runs a real project); extensions: `plpgsql` only. Tables: `projects`, `steps`, `gates`, `deviations`, `bft_records`, `isc`, `triage_findings`. Column-level detail: [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) | — | — |
+| `pdlf` | — | Owner `pdlf_agent`; 7,893 kB; seven tables in schema `public`, all owned by `pdlf_owner`; row counts are read live; `gates` carries `reopened_at` and `reopen_reason`; extensions: `plpgsql` only. Tables: `projects`, `steps`, `gates`, `deviations`, `bft_records`, `isc`, `triage_findings`. Column-level detail: [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) | — | — |
 | `postgres` (admin) | — | Owner `postgres`; 8,469 kB; PostgreSQL's own catalogs only — no user tables, no `vecs` schema. Baseline backup: `postgres_admin_backup_2026-09-05.dump` (194,019 bytes, `C:\Users\dev-p\`) | — | — |
 | `template0` / `template1` | Standard system databases | Owner `postgres`; ~7,297 kB each; `template0` is not connectable (`datallowconn = false`) | — | — |
 
