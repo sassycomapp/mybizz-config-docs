@@ -19,7 +19,7 @@ GBrain, in this environment, deliberately does not answer (see
 the memory mechanisms).
 
 In the MyBizz setup, Graphify maintains one code graph per app repository —
-eight repositories across the four MyBizz projects — and serves each to
+six repositories across the four MyBizz projects — and serves each to
 agents through OpenCode's MCP. It runs entirely on this machine. Code parsing
 uses tree-sitter — the same deterministic parser technology a syntax
 highlighter uses, not a language model — so the code side of any graph is

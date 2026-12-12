@@ -1,7 +1,7 @@
 ---
 title: "project-docs-config"
 doc-id: "mb-f7c435e5"
-updated: "2026-10-23"
+updated: "2026-12-12"
 ---
 # mb-project-docs — Config
 
@@ -38,7 +38,7 @@ updated: "2026-10-23"
 |---|---|---|---|---|
 | Covered projects | `mb-3-cs`, `mb-4-ecom`, `pdlf` | same | source Step 1; [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) § Names | — |
 | Documentation repositories | `{slug}-project-library` under `C:\dev\dev-{slug}\`; `pdlf` at `C:\pdlf` | same | source Step 1; [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) | — |
-| Code repositories | `{slug}-app1` (the development workspace), `{slug}-app3` and `{slug}-app5`; none for `pdlf` | same | source Step 1 | — |
+| Code repositories | `{slug}-app1` (the development workspace) and `{slug}-app3`, and `mb-5-mgmt` for App 5; none for `pdlf` | same | source Step 1 | — |
 
 ## Destination
 
