@@ -1,7 +1,7 @@
 ---
 title: "gbrain-explainer"
 doc-id: "mb-3187a352"
-updated: "2026-11-14"
+updated: "2026-12-12"
 ---
 # GBrain — Explainer
 
@@ -32,8 +32,8 @@ and when it disagrees with an actual file, the file wins, always.**
 GBrain reads project repositories — documentation, ADRs, specifications, and
 where configured, source code — and stores them as searchable content in a
 PostgreSQL database. It organizes everything into **brains** (databases) and
-**sources** (registered repos inside a brain); this brain holds nineteen
-sources, seventeen of them federated (participating in every other source's
+**sources** (registered repos inside a brain); this brain holds twenty
+sources, eighteen of them federated (participating in every other source's
 search by default). A query is scoped to its own project's sources unless told
 otherwise; federated sources are the mechanism by which shared cross-project
 material is reachable everywhere without being named.
