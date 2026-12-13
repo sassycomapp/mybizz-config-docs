@@ -1,7 +1,7 @@
 ---
 title: "sentinel-config"
 doc-id: "mb-967f5148"
-updated: "2026-11-13"
+updated: "2026-12-13"
 ---
 # Sentinel Configuration
 
@@ -58,7 +58,7 @@ updated: "2026-11-13"
 
 | Setting | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
-| Governing ADR | [[[default:adr-global/adr-dependency-based-not-multi-tenant\|Mybizz CS is a Dependency-Based Architecture, Not a Multi-Tenant Architecture]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) (Sealed) — binding on every review | Adopted | the ADR | |
+| Governing ADR | [[[default:adr-global/adr-dependency-based-not-multi-tenant\|Mybizz-CS is a Dependency-Based Architecture, Not a Multi-Tenant Architecture]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) (Sealed) — binding on every review | Adopted | the ADR | |
 | Related ADRs | — | [[[default:adr-global/adr-client-instance-architecture\|Client Instance Architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) · [[[default:adr-global/adr-client-instance-readme-five-app-system\|Mandatory README in Every Client Instance Documenting the Five-App System]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md) · [[[default:adr-global/adr-dependency-update-model\|Dependency Update Model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md) | the ADRs | |
 
 ## security-global library

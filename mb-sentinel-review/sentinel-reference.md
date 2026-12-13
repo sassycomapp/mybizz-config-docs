@@ -1,7 +1,7 @@
 ---
 title: "sentinel-reference"
 doc-id: "mb-a075fac8"
-updated: "2026-11-10"
+updated: "2026-12-13"
 ---
 # Sentinel Reference — Usage, Invocation, and Worked Examples
 
@@ -58,7 +58,7 @@ Secondary references are read when the feature touches their domain, not on ever
 
 ## The governing ADR — checked at every data-touching review
 
-[[[default:adr-global/adr-dependency-based-not-multi-tenant|Mybizz CS is a Dependency-Based Architecture, Not a Multi-Tenant Architecture]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) (Sealed). Consequences for the review, as imperatives:
+[[[default:adr-global/adr-dependency-based-not-multi-tenant|Mybizz-CS is a Dependency-Based Architecture, Not a Multi-Tenant Architecture]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) (Sealed). Consequences for the review, as imperatives:
 
 - Treat tenant discriminator columns (`client_id`, `tenant_id`, `organisation_id`, `account_id`), tenant-filtered queries, tenant session context, and cross-client access functions as prohibited patterns — a match is a FLAG-level finding.
 - Treat user-role access control within one client instance as the only legitimate identity-based filtering (`anvil.users.get_user()` → role → filter) — the [[[default:security-global/threat-models/sec-broken-access-control-within-instance|Broken Access Control Within a Client Instance]]](C:/dev/project-library-global/security-global/threat-models/sec-broken-access-control-within-instance.md) patterns apply.
@@ -150,7 +150,7 @@ Live counts and state: the config's Operational status section.
 | Canonical skill source (`mb-sentinel-review`) | `C:\mybizz\mb-sentinel-review\mb-sentinel-review.md` | `ee1877e` | 2026-10-20 |
 | Binding ledger specification | [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) | — | 2026-10-20 |
 | security-global library | `C:\dev\project-library-global\security-global\` | — | 2026-10-20 |
-| Governing ADR | [[[default:adr-global/adr-dependency-based-not-multi-tenant\|Mybizz CS is a Dependency-Based Architecture, Not a Multi-Tenant Architecture]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) | — | 2026-10-20 |
+| Governing ADR | [[[default:adr-global/adr-dependency-based-not-multi-tenant\|Mybizz-CS is a Dependency-Based Architecture, Not a Multi-Tenant Architecture]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) | — | 2026-10-20 |
 | `secure-software-engineering` (installed) | `~/.config/opencode/skills/secure-software-engineering/` | — | 2026-10-20 |
 
 ## Checks

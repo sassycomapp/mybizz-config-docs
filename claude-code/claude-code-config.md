@@ -1,6 +1,6 @@
 ---
 title: "claude-code-config"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-fbdee83e"
 ---
 # Claude Code — Configuration
@@ -22,7 +22,7 @@ Canonical current-state configuration record. States facts, not history or rules
 | File | Scope | Holds | Changed by |
 |---|---|---|---|
 | `/home/dev-p/.claude/settings.json` | Every session | Permission rules, sandbox, auto mode off | Developer only |
-| `/home/dev-p/claude-workspace/Projects-CS/.claude/settings.local.json` | Sessions started in `Projects-CS` (Mybizz CS) | mb-3-cs run settings | Developer approval |
+| `/home/dev-p/claude-workspace/Projects-CS/.claude/settings.local.json` | Sessions started in `Projects-CS` (Mybizz-CS) | mb-3-cs run settings | Developer approval |
 | `/home/dev-p/claude-workspace/.claude/settings.local.json` | Sessions started in `claude-workspace` | Read access to Claude Code's own folder | Developer approval |
 | `/home/dev-p/.claude/CLAUDE.md` | Every session | The developer's standing instructions | Claude asks first |
 
