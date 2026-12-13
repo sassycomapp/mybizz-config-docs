@@ -1,7 +1,7 @@
 ---
 title: "doc-check-config"
 doc-id: "mb-e7e60242"
-updated: "2026-11-14"
+updated: "2026-12-13"
 ---
 # mb-doc-check — Configuration
 
@@ -37,9 +37,10 @@ One row per repository the hook covers. The folder in GBrain's list must equal t
 | Setting (source id) | Issuer standard (folder per GBrain) | MyBizz value (folder in `.sources`) | Source | Learning |
 |---|---|---|---|---|
 | `default` | `/mnt/c/dev/project-library-global` | `/mnt/c/dev/project-library-global` | `mb-doc-check.sources`; `sources-check` | |
-| `mb-3-cs-project-context` | `/mnt/c/dev/dev-mb-3-cs/mb-3-cs-project-context` | `/mnt/c/dev/dev-mb-3-cs/mb-3-cs-project-context` | same | |
 | `mb-3-cs-project-library` | `/mnt/c/dev/dev-mb-3-cs/mb-3-cs-project-library` | `/mnt/c/dev/dev-mb-3-cs/mb-3-cs-project-library` | same | |
 | `mb-4-ecom-project-library` | `/mnt/c/dev/dev-mb-4-ecom/mb-4-ecom-project-library` | `/mnt/c/dev/dev-mb-4-ecom/mb-4-ecom-project-library` | same | |
+| `mb-1-fda-project-library` | `/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library` | `/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library` | same | |
+| `mb-2-subs-project-library` | `/mnt/c/dev/dev-mb-2-subs/mb-2-subs-project-library` | `/mnt/c/dev/dev-mb-2-subs/mb-2-subs-project-library` | same | |
 | `mybizz-config-docs` | `/mnt/c/mybizz/mybizz-config-docs` | `/mnt/c/mybizz/mybizz-config-docs` | same | |
 | `mybizz-os-docs` | `/mnt/c/mybizz/mybizz-os-docs` | `/mnt/c/mybizz/mybizz-os-docs` | same | |
 | `data-mybizz-mgt` | `/mnt/c/data-mybizz-mgt` | `/mnt/c/data-mybizz-mgt` | same | |
