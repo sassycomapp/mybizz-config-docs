@@ -1,7 +1,7 @@
 ---
 title: "gbrain-reference"
 doc-id: "mb-bb4cbd8d"
-updated: "2026-11-14"
+updated: "2026-12-13"
 ---
 # GBrain — Reference: Commands, Mechanics, Incidents, Troubleshooting
 
@@ -496,6 +496,8 @@ opencode web --hostname 0.0.0.0
 - Do not rely on `strategy` being stored per source — pass `--strategy code` explicitly on every sync that needs code files.
 - Do not call `gbrain sync` to move governed content into GBrain — only the governor's async `remember` path counts as governed ([[[mybizz-config-docs:memory-governor/memory-governor-config|Memory Governor Configuration]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-config.md)). Sync is for the pages layer; the governed path is for the facts layer.
 - Do not treat an offline test pass as live verification for anything GBrain-adjacent — the same evidence-not-proof standard as everywhere else.
+- Do not claim, activate or transfer a source's owner to delete a page — command-line deletes are refused with `owner_unavailable` by decision; remove the page's file and run a full resync of its source (learning L7).
+- Do not run `gbrain` from Claude Code's shell for semantic search — it has no keys there; use the `gbrain` MCP tools (learning L8).
 - Do not upgrade GBrain on version-newness alone — an upgrade is a developer decision and follows the procedure above.
 - Do not run a bare `gbrain sync` — it syncs only the source of the current folder; use `bash /mnt/c/mybizz/scripts/sync-gbrain.sh`.
 - Do not rely on `gbrain extract --stale` for links between repositories — use `gbrain extract links --source db`.
