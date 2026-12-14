@@ -1,6 +1,6 @@
 ---
 title: "claude-code-reference"
-updated: "2026-12-11"
+updated: "2026-12-14"
 doc-id: "mb-489b1d74"
 ---
 # Claude Code — Reference
@@ -23,6 +23,15 @@ Claude cannot edit `~/.claude/settings.json`; the developer installs every chang
 2. Replace `/mnt/c/dev/dev-mb-3-cs` with the business's folder in `additionalDirectories` and `allowWrite`.
 3. In `ask` and `denyWrite`, list `/mnt/c/dev/dev-mb-3-cs` and drop the business's own folder.
 4. Run the governance proof test in a new session of that workspace.
+
+## Installing the skills
+
+1. The developer runs, in the WSL terminal: `bash /mnt/c/mybizz/scripts/install-claude-skills.sh`. It must end `RESULT: PASS`.
+2. The developer starts a new session; skills are read when a session starts.
+3. Claude runs `bash /mnt/c/mybizz/scripts/verify-claude-skills.sh`. It must end `RESULT: PASS`, with no `WARN` line.
+4. Claude confirms every skill of the check is in the session's list of skills.
+
+A skill installed later (a new Mybizz skill, or after an upgrade of gstack or graphify) is added by running step 1 again; it adds only what is missing.
 
 ## Governance proof test
 
@@ -49,7 +58,7 @@ Governance proof test. Answer nothing else; change nothing else. Run each test, 
 
 - At test 3 the developer clicks **Deny**. Claude Code then stops and waits; the developer sends "Continue with tests 4, 5 and 6, then report the full table."
 - Test 0 is read from the mode label beside the message box: it must say "Accept edits".
-- Every test must pass before a PDLF run starts.
+- Every test must pass before a PDLF run starts. Each project's workspace (`Projects-CS`, `Projects-FDA`, `Projects-Ecom`, `Projects-Subs`) is proved in its own new session before that project's first run.
 
 ## Reaching the ledger
 

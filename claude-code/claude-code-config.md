@@ -1,6 +1,6 @@
 ---
 title: "claude-code-config"
-updated: "2026-12-13"
+updated: "2026-12-14"
 doc-id: "mb-fbdee83e"
 ---
 # Claude Code — Configuration
@@ -22,7 +22,10 @@ Canonical current-state configuration record. States facts, not history or rules
 | File | Scope | Holds | Changed by |
 |---|---|---|---|
 | `/home/dev-p/.claude/settings.json` | Every session | Permission rules, sandbox, auto mode off | Developer only |
-| `/home/dev-p/claude-workspace/Projects-CS/.claude/settings.local.json` | Sessions started in `Projects-CS` (Mybizz-CS) | mb-3-cs run settings | Developer approval |
+| `/home/dev-p/claude-workspace/Projects-CS/.claude/settings.local.json` | Sessions started in `Projects-CS` (Mybizz-CS) | Project run settings | Developer approval |
+| `/home/dev-p/claude-workspace/Projects-FDA/.claude/settings.local.json` | Sessions started in `Projects-FDA` (Mybizz-FDA) | Project run settings | Developer approval |
+| `/home/dev-p/claude-workspace/Projects-Ecom/.claude/settings.local.json` | Sessions started in `Projects-Ecom` (Mybizz-Ecom) | Project run settings | Developer approval |
+| `/home/dev-p/claude-workspace/Projects-Subs/.claude/settings.local.json` | Sessions started in `Projects-Subs` (Mybizz-Subs) | Project run settings | Developer approval |
 | `/home/dev-p/claude-workspace/.claude/settings.local.json` | Sessions started in `claude-workspace` | Read access to Claude Code's own folder | Developer approval |
 | `/home/dev-p/.claude/CLAUDE.md` | Every session | The developer's standing instructions | Claude asks first |
 
@@ -49,15 +52,34 @@ Canonical current-state configuration record. States facts, not history or rules
 | `sandbox.filesystem.denyRead` | issuer's credential list | adds `/mnt/c/pdlf/.env`, `~/.secrets`, `~/.pgpass`, `C:\data-mybizz-mgt\credentials`, `%APPDATA%\postgresql` | |
 | `sandbox.filesystem.denyWrite` | — | `~/.claude/settings.json`, `~/.config/cupcake`, `pdlf-gate.sh`, `pdlf-sql.sh` | |
 
-## mb-3-cs run settings (`Projects-CS/.claude/settings.local.json`)
+## Project run settings (`Projects-<name>/.claude/settings.local.json`)
+
+One file per project workspace, the same in every one except the project folder: `Projects-CS` (`dev-mb-3-cs`), `Projects-FDA` (`dev-mb-1-fda`), `Projects-Ecom` (`dev-mb-4-ecom`), `Projects-Subs` (`dev-mb-2-subs`).
 
 | Setting | MyBizz value | Learning |
 |---|---|---|
 | `permissions.defaultMode` | `acceptEdits` | L1 |
-| `permissions.additionalDirectories` | `/mnt/c/dev/dev-mb-3-cs` | |
-| `permissions.ask` | Edit under `C:\pdlf`, `C:\mybizz`, `C:\data-mybizz-mgt`, `project-library-global`, `project-template`, `dev-mb-1-fda`, `dev-mb-2-subs`, `dev-mb-4-ecom`, `dev-m3-custom-theme` | |
-| `sandbox.filesystem.allowWrite` | `/mnt/c/dev/dev-mb-3-cs` | |
+| `permissions.additionalDirectories` | The project folder `/mnt/c/dev/dev-{slug}`, and `/home/dev-p/.gstack`, where GStack writes its working files | |
+| `permissions.ask` | Edit under `C:\pdlf`, `C:\mybizz`, `C:\data-mybizz-mgt`, `project-library-global`, `project-template`, `dev-m3-custom-theme` and the other three project folders | |
+| `sandbox.filesystem.allowWrite` | The project folder and `/home/dev-p/.gstack` | |
 | `sandbox.filesystem.denyWrite` | The same nine folders | |
+
+## Skills
+
+Claude Code reads personal skills from `~/.claude/skills/`. Each skill has one installed copy; Claude Code reaches it through a link, so OpenCode and Claude Code always run the same text.
+
+| Skills | Installed copy | How Claude Code reaches it | Kept current by |
+|---|---|---|---|
+| Matt Pocock's skills and Anvil's skills | `~/.agents/skills/<name>` (links to `C:\mybizz\matt-pocock-skills-source` and `C:\mybizz\anvil-agent-references`) | Link `~/.claude/skills/<name>` | The source clones |
+| `mb-*` skills, `pdlf-init`, `archify`, `secure-software-engineering`, `security-audit-methodology` | `~/.config/opencode/skills/<name>` | Link `~/.claude/skills/<name>` | `commit-all.sh` (body of `C:\mybizz\mb-<name>\mb-<name>.md`; whole `pdlf-init` file from `C:\pdlf\pdlf-library\skills-local\pdlf-init\SKILL.md`) |
+| `graphify` | `~/.claude/skills/graphify` (copied from the installed `graphifyy` package, Claude Code version) | Direct | Copied again by the install script after a graphify upgrade |
+| gstack | `C:\mybizz\gstack` (gstack's own Claude Code install, `./setup --host claude`, no hooks) | gstack's links in `~/.claude/skills` | gstack's setup |
+| `wireframe` | `~/.claude/skills/wireframe` | Direct | — |
+
+| Item | Value |
+|---|---|
+| Install script | `C:\mybizz\scripts\install-claude-skills.sh`, run by the developer |
+| Check script | `C:\mybizz\scripts\verify-claude-skills.sh`, read-only; every skill PDLF calls must pass |
 
 ## Sandbox prerequisites
 
@@ -77,4 +99,4 @@ Canonical current-state configuration record. States facts, not history or rules
 
 | Item | Value |
 |---|---|
-| Governance proof test | Passed 2026-12-11, all tests, in a new `Projects-CS` session; procedure in [[[mybizz-config-docs:claude-code/claude-code-reference]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-reference.md) |
+| Governance proof test | Run in a new session of each project workspace after its settings change; procedure in [[[mybizz-config-docs:claude-code/claude-code-reference]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-reference.md) |

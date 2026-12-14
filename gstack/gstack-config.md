@@ -1,7 +1,7 @@
 ---
 title: "gstack-config"
 doc-id: "mb-41c80bdf"
-updated: "2026-10-22"
+updated: "2026-12-14"
 ---
 # GStack Configuration
 
@@ -26,6 +26,7 @@ the others are not: [[[mybizz-os-docs:os-reference-docs/skills-catalog|Skills Ca
 |---|---|---|---|---|
 | Installed version | `1.91.164.0` | `1.91.164.0` (VERSION file) | https://github.com/garrytan/gstack | |
 | Install method | `./setup --host <host>` | `./setup --host opencode` (install summary: opencode, global, 1.91.164.0, `~/.config/opencode/skills`) | developer-verified 2026-10-22 | |
+| Claude Code install | `./setup --host <host>` | `./setup --host claude --no-team --no-plan-tune-hooks --no-timeline-stop-hook`, run by `/mnt/c/mybizz/scripts/install-claude-skills.sh`: root `~/.claude/skills/gstack`, one link per skill in `~/.claude/skills/` under its short name (`cso`, `office-hours`); the three flags keep every hook out of `~/.claude/settings.json` | [[[mybizz-config-docs:claude-code/claude-code-config\|Claude Code Configuration]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md), Skills | |
 | Local clone | — | `/mnt/c/mybizz/gstack`, branch `mybizz-c580561`, one MyBizz-local commit `d8775cc20` on upstream `c580561` — adds two `.gitignore` entries (`docs/gbrain-credentials.md`, `test-results/`); earlier MyBizz-local commits not carried; old branch `main` exists, unused | live `git log` | L1 |
 | Upstream repository | — | `github.com/garrytan/gstack` (MIT) | — | |
 | Bun runtime | tested on 1.4.2 (setup warning) | 1.3.14 installed; not upgraded, developer decision; setup and build completed | developer-verified 2026-10-22 | L4 |

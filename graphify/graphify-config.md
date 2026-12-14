@@ -1,7 +1,7 @@
 ---
 title: "graphify-config"
 doc-id: "mb-765e162c"
-updated: "2026-12-12"
+updated: "2026-12-14"
 ---
 # Graphify Configuration
 
@@ -31,6 +31,7 @@ standard: [[[mybizz-config-docs:graphify/graphify-learnings|Graphify Learnings]]
 | Install method | — | `pip install graphifyy --break-system-packages` (user site-packages) + `graphifyy[mcp]` extra (`mcp` 2.0.0) | — | |
 | Python requirement | >= 3.10 | 3.12.3 in use | Package metadata | |
 | OpenCode skill | `~/.config/opencode/skills/graphify/` — `SKILL.md`, `references/`, version marker `.graphify_version` | Present at the standard location | `graphify install --platform opencode` | |
+| Claude Code skill | `~/.claude/skills/graphify/` — `SKILL.md` (the package's `skill.md`), `references/`, `.graphify_version` | Copied from the Python package by `/mnt/c/mybizz/scripts/install-claude-skills.sh`; `graphify install --platform claude` is not used, because it also writes `~/.claude/CLAUDE.md` | [[[mybizz-config-docs:claude-code/claude-code-config\|Claude Code Configuration]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md), Skills | |
 | Skills catalog row | — | Vendor skill, Operational; the installed copy is its own source | [[[mybizz-os-docs:os-reference-docs/skills-catalog\|skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) | |
 | API key | Needed only for semantic (doc/paper/image) extraction | None configured | `graphify --help` (extract) | L1 |
 

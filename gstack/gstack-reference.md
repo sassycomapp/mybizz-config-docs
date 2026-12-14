@@ -1,7 +1,7 @@
 ---
 title: "gstack-reference"
 doc-id: "mb-c02446bd"
-updated: "2026-10-22"
+updated: "2026-12-14"
 ---
 # GStack Reference
 
@@ -33,11 +33,14 @@ rules, or user instruction — the stricter layer wins.
 - The former short-name links (`cso`, `qa-only`, …) were removed, so every
   skill loads exactly once — do not recreate them.
 - Resolve gstack tooling through `$GSTACK_BIN`
-  (`~/.config/opencode/skills/gstack/bin`). The generated preambles default
-  to OpenClaw and Claude host roots that do not resolve on this host — never
-  rely on those defaults.
+  (`~/.config/opencode/skills/gstack/bin`). Claude Code reaches GStack
+  through its own root, `~/.claude/skills/gstack`, made by the Claude
+  install. The preambles' OpenClaw host root does not resolve on this host:
+  never rely on it.
 - A known skill missing, broken or outdated in OpenCode: re-run
-  `cd /mnt/c/mybizz/gstack && ./setup --host opencode`. If it still fails:
+  `cd /mnt/c/mybizz/gstack && ./setup --host opencode`. In Claude Code:
+  re-run `bash /mnt/c/mybizz/scripts/install-claude-skills.sh`, then
+  `bash /mnt/c/mybizz/scripts/verify-claude-skills.sh`. If it still fails:
   `C:\mybizz\mybizz-os-docs\operating-procedures\daily-ops.md`, "FIX: GSTACK
   SKILLS MISSING, OUTDATED, OR ONLY PARTIALLY WORKING IN OPENCODE".
 - GStack is exposed through skills, not a separate CLI; no `.opencode/gstack`

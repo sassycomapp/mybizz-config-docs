@@ -1,7 +1,7 @@
 ---
 title: "gbrain-reference"
 doc-id: "mb-bb4cbd8d"
-updated: "2026-12-13"
+updated: "2026-12-14"
 ---
 # GBrain — Reference: Commands, Mechanics, Incidents, Troubleshooting
 
@@ -139,6 +139,14 @@ required by the documented page convention and linting, while the parser
 itself tolerates their absence (it has fallbacks and can infer `type`);
 `tags` is optional (missing becomes `[]`); a custom field such as `doc-id`
 is safe — unknown frontmatter fields are preserved.
+
+**Lint on Mybizz documents:** Mybizz front matter is `title`, `doc-id` and
+`updated` only, so `gbrain lint` reports `missing-type` and `missing-created`
+on every Mybizz page; both are expected and never fixed. The parser infers
+`type` and needs no `created`. Only the other warning types are read:
+`placeholder-date` in a document that shows the date format, `huge-page` on
+large canonical documents and the Anvil documentation mirror, and any warning
+in `anvil-docs` (a read-only vendor mirror) are expected too.
 
 **A strategy change alone does not trigger a rescan** if the source's git
 commit hasn't changed — clear `last_commit` first to force a full walk.

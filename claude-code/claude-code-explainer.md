@@ -1,6 +1,6 @@
 ---
 title: "claude-code-explainer"
-updated: "2026-12-11"
+updated: "2026-12-14"
 doc-id: "mb-17d7736d"
 ---
 # Claude Code — Explainer
@@ -44,6 +44,7 @@ Claude Code is governed by its own built-in controls: permission rules in its se
 
 - `bubblewrap` and `socat` stay installed in WSL; without them the sandbox cannot start and Claude Code refuses to run commands.
 - Only the developer changes `~/.claude/settings.json`, the two ledger scripts and Cupcake's files; Claude is locked out of all of them.
-- Each business gets its run settings in its own workspace folder before its first PDLF run.
+- Each project gets its run settings in its own workspace folder before its first PDLF run.
+- Every skill PDLF calls is installed for Claude Code by `install-claude-skills.sh` and passes `verify-claude-skills.sh` before a PDLF run starts. A skill is linked, never copied, so OpenCode and Claude Code always run the same text.
 - `commit-all.sh` runs only while Claude is idle.
 - After any change to the controls, the governance proof test is run again in a new session.
