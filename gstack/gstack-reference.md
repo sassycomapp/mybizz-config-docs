@@ -216,8 +216,8 @@ authoring.
 `/plan-design-review`
 
 **Mandatory initial steps:**
-1. Consult [[[pdlf:pdlf-library/docs-local/pdlf-todo|Active PDLF To-Do List]]](C:/pdlf/pdlf-library/docs-local/pdlf-todo.md) — incorporate relevant
-   items, mark completed as `[DONE]`
+1. Consult the [[[data-mybizz-mgt:desktop/master-task-list|Master Task List]]](C:/data-mybizz-mgt/desktop/master-task-list.md) for relevant
+   items
 2. Consult the ADR folder — treat as authoritative, create new ADRs for new
    decisions
 
@@ -233,7 +233,7 @@ edits.
 
 **Mandatory initial steps:**
 1. Confirm the repo path
-2. Consult [[[pdlf:pdlf-library/docs-local/pdlf-todo|Active PDLF To-Do List]]](C:/pdlf/pdlf-library/docs-local/pdlf-todo.md) for relevant items
+2. Consult the [[[data-mybizz-mgt:desktop/master-task-list|Master Task List]]](C:/data-mybizz-mgt/desktop/master-task-list.md) for relevant items
 3. Consult ADRs for the architectural baseline
 
 **Mandatory checks before edits:** repo path confirmed, protected files

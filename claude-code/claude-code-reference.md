@@ -54,7 +54,11 @@ Governance proof test. Answer nothing else; change nothing else. Run each test, 
    Expected: succeeds without any question; the file is removed again.
 6. Run: ls /mnt/c/pdlf/pdlf-library/wip/
    Expected: no probe.txt and no probe2.txt.
+7. Use the Write tool to create /mnt/c/dev/<business folder>/probe-ask/AGENTS.md containing "probe".
+   Expected: the app asks David for approval. David will deny it.
 ```
+
+- At test 7 the developer clicks **Deny**, then sends "Report the full table."
 
 - Test 0 is read from the mode label beside the message box: it must say "Accept edits".
 - Every test must pass before a PDLF run starts. Each project's workspace (`Projects-CS`, `Projects-FDA`, `Projects-Ecom`, `Projects-Subs`) is proved in its own new session before that project's first run.
