@@ -1,7 +1,7 @@
 ---
 title: "gbrain-explainer"
 doc-id: "mb-3187a352"
-updated: "2026-12-12"
+updated: "2026-12-14"
 ---
 # GBrain — Explainer
 
@@ -134,9 +134,10 @@ never be able to reach the correctness-critical build ledger.
 GBrain embeds and expands via external providers — it reasons about nothing
 itself. Embeddings: OpenAI (`text-embedding-3-large`); chat/expansion:
 `gpt-5.2`. Anthropic models cannot perform embeddings at all — a structural
-gap, not a missing-key state. API keys live in the environment only, never in
-GBrain's own config file in plaintext — a confirmed exposure discipline, not
-a preference. (The config file does carry the local database URL; masked
+gap, not a missing-key state. The OpenAI and Voyage keys live in the
+environment only. The Anthropic key lives only in GBrain's own config file
+(readable by its owner only), so GBrain alone uses it and no shell loads it.
+(The config file does carry the local database URL; masked
 throughout this suite per the standing masking decision — config.md.)
 
 ### Reranking and search timing

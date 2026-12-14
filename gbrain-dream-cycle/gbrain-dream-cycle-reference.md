@@ -1,7 +1,7 @@
 ---
 title: "gbrain-dream-cycle-reference"
 doc-id: "mb-afe3a341"
-updated: "2026-11-14"
+updated: "2026-12-14"
 ---
 # GBrain Dream Cycle — Reference: Invocation, Verification, Diagnostics
 
@@ -63,8 +63,8 @@ in [[[mybizz-config-docs:gbrain/gbrain-config|Configuration]]](C:/mybizz/mybizz-
 | Doctor baseline | `gbrain doctor` | agent |
 | MEMORY_VERBS surface | `gbrain config get mcp_surface` | agent |
 | `purge` retention | Installed source at tag v0.59.18.0, purge phase | agent |
-| `ANTHROPIC_API_KEY` presence | `[ -n "$ANTHROPIC_API_KEY" ] && echo SET || echo NOT SET` | developer |
-| `ANTHROPIC_API_KEY` validity | `curl -s https://api.anthropic.com/v1/messages -H "x-api-key: $ANTHROPIC_API_KEY" -H "anthropic-version: 2023-06-01" -H "content-type: application/json" -d '{"model":"claude-haiku-4-5-20251001","max_tokens":10,"messages":[{"role":"user","content":"hi"}]}'` | developer |
+| Anthropic key presence (in `~/.gbrain/config.json`) | `python3 -c 'import json,os;print("SET" if json.load(open(os.path.expanduser("~/.gbrain/config.json"))).get("anthropic_api_key") else "NOT SET")'` | developer |
+| Anthropic key validity | `curl -s https://api.anthropic.com/v1/messages -H "x-api-key: $(python3 -c 'import json,os;print(json.load(open(os.path.expanduser("~/.gbrain/config.json")))["anthropic_api_key"])')" -H "anthropic-version: 2023-06-01" -H "content-type: application/json" -d '{"model":"claude-haiku-4-5-20251001","max_tokens":10,"messages":[{"role":"user","content":"hi"}]}'` | developer |
 | Works | The weekly run completes through `/mb-memory-system-diagnostic` and the post-run verification procedure below passes | developer |
 
 ## Post-run verification procedure — after EVERY dream invocation
@@ -129,14 +129,15 @@ this order:
    `extract_atoms`, check credential validity FIRST (the confirmed cause of
    extended silent failure):
    ```bash
-   curl -s https://api.anthropic.com/v1/messages -H "x-api-key: $ANTHROPIC_API_KEY" -H "anthropic-version: 2023-06-01" -H "content-type: application/json" -d '{"model":"claude-haiku-4-5-20251001","max_tokens":10,"messages":[{"role":"user","content":"hi"}]}'
+   curl -s https://api.anthropic.com/v1/messages -H "x-api-key: $(python3 -c 'import json,os;print(json.load(open(os.path.expanduser("~/.gbrain/config.json")))["anthropic_api_key"])')" -H "anthropic-version: 2023-06-01" -H "content-type: application/json" -d '{"model":"claude-haiku-4-5-20251001","max_tokens":10,"messages":[{"role":"user","content":"hi"}]}'
    ```
    A `401 authentication_error` confirms a dead key. After a recent key
-   rotation, check for stray whitespace inside its quoted value:
+   rotation, check for stray whitespace inside its quoted value, without
+   printing the key:
    ```bash
-   echo "$ANTHROPIC_API_KEY" | cat -A
+   python3 -c 'import json,os;k=json.load(open(os.path.expanduser("~/.gbrain/config.json")))["anthropic_api_key"];print("clean" if k==k.strip() and " " not in k else "WHITESPACE FOUND")'
    ```
-   Exactly one line ending in `$` is clean.
+   `clean` means the key has no stray whitespace.
 
 ## Verification expectations per phase (what "worked" means)
 

@@ -1,7 +1,7 @@
 ---
 title: "gbrain-dream-cycle-explainer"
 doc-id: "mb-957d54e7"
-updated: "2026-11-14"
+updated: "2026-12-14"
 ---
 # GBrain Dream Cycle — Explainer
 
@@ -138,7 +138,7 @@ differentiator.
 - The cycle runs by hand weekly, after the weekly backup, through
   `/mb-memory-system-diagnostic`.
 - After every run, the contradiction check runs and its findings are reviewed.
-- `ANTHROPIC_API_KEY` stays present and valid; its presence and validity are
+- The Anthropic key in GBrain's `config.json` stays present and valid; its presence and validity are
   developer-run checks ([[[mybizz-config-docs:gbrain-dream-cycle/gbrain-dream-cycle-config|Configuration]]](C:/mybizz/mybizz-config-docs/gbrain-dream-cycle/gbrain-dream-cycle-config.md), Provider
   dependency).
 - Sources keep syncing through the standing sync script; a dream does not

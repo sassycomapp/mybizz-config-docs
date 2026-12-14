@@ -1,7 +1,7 @@
 ---
 title: "gbrain-dream-cycle-config"
 doc-id: "mb-c6df61ed"
-updated: "2026-11-14"
+updated: "2026-12-14"
 ---
 # GBrain Dream Cycle — Configuration
 
@@ -48,7 +48,7 @@ confirmed full phase sequence.
 
 | Phase | Provider | Credential |
 |---|---|---|
-| `extract_atoms` | Anthropic | `ANTHROPIC_API_KEY` — required, present (env-only), verified valid against the live API |
+| `extract_atoms` | Anthropic | `ANTHROPIC_API_KEY` — required, present (in `~/.gbrain/config.json`), verified valid against the live API |
 
 No other dream-cycle phase in active use has a distinct credential requirement
 beyond GBrain's base model configuration ([[[mybizz-config-docs:gbrain/gbrain-config|Configuration]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-config.md),

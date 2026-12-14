@@ -1,7 +1,7 @@
 ---
 title: "gbrain-config"
 doc-id: "mb-b677b7b4"
-updated: "2026-12-12"
+updated: "2026-12-14"
 ---
 # GBrain — Configuration
 
@@ -232,11 +232,13 @@ appears nowhere in this suite.
 | Variable | Status | Used for |
 |---|---|---|
 | `OPENAI_API_KEY` | required, present (env-only) | embeddings + default chat/expansion |
-| `ANTHROPIC_API_KEY` | required, present (env-only) | Dream Cycle `extract_atoms` phase |
+| `ANTHROPIC_API_KEY` | required, present (in `~/.gbrain/config.json` only) | Dream Cycle `extract_atoms` phase |
 | `VOYAGE_API_KEY` | required, present (env-only, `~/.bashrc`) | reranker (`voyage:rerank-2.5`) |
 | Database URL | in `~/.gbrain/config.json`, **masked everywhere in this suite** | local Postgres connection (local-dev value) |
 
-API keys live in the environment only, never in `config.json`.
+The OpenAI and Voyage keys live in the environment only. The Anthropic key
+lives only in `config.json` (readable by its owner only), so GBrain alone uses
+it and no shell loads it.
 `config.json` does carry the database URL with the local password — stated
 here precisely; masked per the standing decision above.
 
