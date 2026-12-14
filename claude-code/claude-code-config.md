@@ -44,7 +44,7 @@ Canonical current-state configuration record. States facts, not history or rules
 | `permissions.deny` — Windows | — | `powershell.exe`, `cmd.exe` | |
 | `permissions.deny` — controls | — | Edit of `~/.claude/settings.json`, `~/.config/cupcake/`, `pdlf-gate.sh`, `pdlf-sql.sh`, `protected-files-hook.sh` | |
 | `permissions.ask` | — | Edit of any `CLAUDE.md` or `AGENTS.md`; `WebFetch`; `WebSearch` | L9 |
-| `hooks.PreToolUse` | none | Matcher `Edit\|Write\|MultiEdit\|NotebookEdit` runs `bash /mnt/c/mybizz/scripts/protected-files-hook.sh`, which asks David before any write to a file named `CLAUDE.md` or `AGENTS.md`, in every mode | L9 |
+| `hooks.PreToolUse` | none | Matcher `Edit\|Write\|MultiEdit\|NotebookEdit` runs `bash /mnt/c/mybizz/scripts/protected-files-hook.sh`, which refuses every agent write to a file named `CLAUDE.md` or `AGENTS.md`, in every mode; the agent drafts the file elsewhere and David copies it into place | L9 |
 | `sandbox.enabled` | `false` | `true` | |
 | `sandbox.failIfUnavailable` | `false` | `true` | |
 | `sandbox.autoAllowBashIfSandboxed` | `false` | `true` | |
