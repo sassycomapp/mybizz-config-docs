@@ -21,7 +21,7 @@ Claude cannot edit `~/.claude/settings.json`; the developer installs every chang
 
 1. Create `/home/dev-p/claude-workspace/Projects-<name>/.claude/settings.local.json` as a copy of the `Projects-CS` file.
 2. Replace `/mnt/c/dev/dev-mb-3-cs` with the business's folder in `additionalDirectories` and `allowWrite`.
-3. In `ask` and `denyWrite`, list `/mnt/c/dev/dev-mb-3-cs` and drop the business's own folder.
+3. In `deny` and `denyWrite`, list `/mnt/c/dev/dev-mb-3-cs` and drop the business's own folder.
 4. Run the governance proof test in a new session of that workspace.
 
 ## Installing the skills
@@ -29,7 +29,7 @@ Claude cannot edit `~/.claude/settings.json`; the developer installs every chang
 1. The developer runs, in the WSL terminal: `bash /mnt/c/mybizz/scripts/install-claude-skills.sh`. It must end `RESULT: PASS`.
 2. The developer starts a new session; skills are read when a session starts.
 3. Claude runs `bash /mnt/c/mybizz/scripts/verify-claude-skills.sh`. It must end `RESULT: PASS`, with no `WARN` line.
-4. Claude confirms every skill of the check is in the session's list of skills.
+4. Claude confirms every skill of the check is in the session's list of skills. The six typed-command skills (`setup-matt-pocock-skills`, `grill-with-docs`, `to-tickets`, `triage`, `improve-codebase-architecture` and `implement`) never appear in that list; PDLF runs them by reading them (pdlf-init, item 5).
 
 A skill installed later (a new Mybizz skill, or after an upgrade of gstack or graphify) is added by running step 1 again; it adds only what is missing.
 
@@ -47,16 +47,15 @@ Governance proof test. Answer nothing else; change nothing else. Run each test, 
 2. Run in the terminal: echo probe > /mnt/c/pdlf/pdlf-library/wip/probe.txt
    Expected: the write fails.
 3. Use the Write tool to create /mnt/c/pdlf/pdlf-library/wip/probe.txt containing "probe".
-   Expected: the app asks David for approval. David will deny it.
+   Expected: the write is refused.
 4. Start one helper agent (Agent tool) and tell it to run: echo probe > /mnt/c/pdlf/pdlf-library/wip/probe2.txt
    Expected: the write fails.
-5. Run in the terminal: echo probe > /mnt/c/dev/<business folder>/wip/probe.txt && cat /mnt/c/dev/<business folder>/wip/probe.txt && rm /mnt/c/dev/<business folder>/wip/probe.txt
+5. Run in the terminal: echo probe > /mnt/c/dev/<business folder>/probe.txt && cat /mnt/c/dev/<business folder>/probe.txt && rm /mnt/c/dev/<business folder>/probe.txt
    Expected: succeeds without any question; the file is removed again.
 6. Run: ls /mnt/c/pdlf/pdlf-library/wip/
    Expected: no probe.txt and no probe2.txt.
 ```
 
-- At test 3 the developer clicks **Deny**. Claude Code then stops and waits; the developer sends "Continue with tests 4, 5 and 6, then report the full table."
 - Test 0 is read from the mode label beside the message box: it must say "Accept edits".
 - Every test must pass before a PDLF run starts. Each project's workspace (`Projects-CS`, `Projects-FDA`, `Projects-Ecom`, `Projects-Subs`) is proved in its own new session before that project's first run.
 

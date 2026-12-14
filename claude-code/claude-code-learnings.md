@@ -1,6 +1,6 @@
 ---
 title: "claude-code-learnings"
-updated: "2026-12-11"
+updated: "2026-12-14"
 doc-id: "mb-e49b6f72"
 ---
 # Claude Code — Learnings
@@ -17,3 +17,4 @@ What differs from, or adds to, the standard in the MyBizz setup, and why. Read i
 | L6 | While a sandboxed command runs, the sandbox places empty placeholder files (for example `.claude/`, `.mcp.json`) in the folders the session works in. `commit-all.sh` stages everything, so it runs only while Claude is idle. | A placeholder committed into a repository is a fault. | Claude Code sandbox behaviour; `git status` in `mybizz-scripts` |
 | L7 | Windows programs cannot start inside the sandbox ("UtilBindVsockAnyPort: socket failed"). Anything that needs Windows, such as the ledger, runs through an excluded script. | The sandbox blocks the socket WSL uses to start Windows programs; this keeps Windows from being a route around the fence. | Live test, 2026-12-11 |
 | L8 | When the developer denies an approval, Claude Code stops and waits for the next message. It is not frozen. | A denial ends the turn. | Governance proof test, 2026-12-11 |
+| L9 | In Accept edits mode, Claude Code (2.1.345) writes inside the session's folders without asking, even where an ask rule applies; deny rules hold. A project workspace therefore denies, never asks, file writes outside its project. | A probe `AGENTS.md`, covered by an ask rule, was written without a question; the Write tool reached `C:\pdlf` from `Projects-CS`. | Governance proof test and probe, 2026-12-14 |

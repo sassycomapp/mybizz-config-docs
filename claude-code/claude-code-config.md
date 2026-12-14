@@ -60,7 +60,7 @@ One file per project workspace, the same in every one except the project folder:
 |---|---|---|
 | `permissions.defaultMode` | `acceptEdits` | L1 |
 | `permissions.additionalDirectories` | The project folder `/mnt/c/dev/dev-{slug}`, and `/home/dev-p/.gstack`, where GStack writes its working files | |
-| `permissions.ask` | Edit under `C:\pdlf`, `C:\mybizz`, `C:\data-mybizz-mgt`, `project-library-global`, `project-template`, `dev-m3-custom-theme` and the other three project folders | |
+| `permissions.deny` | Edit under `C:\pdlf`, `C:\mybizz`, `C:\data-mybizz-mgt`, `project-library-global`, `project-template`, `dev-m3-custom-theme` and the other three project folders | |
 | `sandbox.filesystem.allowWrite` | The project folder and `/home/dev-p/.gstack` | |
 | `sandbox.filesystem.denyWrite` | The same nine folders | |
 
