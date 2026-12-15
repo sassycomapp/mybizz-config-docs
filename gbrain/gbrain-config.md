@@ -1,7 +1,7 @@
 ---
 title: "gbrain-config"
 doc-id: "mb-b677b7b4"
-updated: "2026-12-14"
+updated: "2026-12-15"
 ---
 # GBrain — Configuration
 
@@ -57,8 +57,8 @@ locations, weekly cycle) is authoritative in
 [[[mybizz-config-docs:postgresql/postgresql-config|PostgreSQL Configuration]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-config.md) §Backups — this database estate is one
 system. GBrain's share of it: the `gbrain` database and the `memory_governor`
 database are both covered in every cycle, delivered to
-`/home/dev-p/backup-gbrain/` (default) and `/mnt/c/backup-gbrain/` (security
-net); each pair is hash-verified after the run.
+`/mnt/c/backup-gbrain/` and copied to `G:\My Drive\mybizz-backups\database\`;
+each dump is checked readable after the run.
 
 **Upgrade backups**, in `~/backups/` (private — the settings archive contains
 keys): `db-gbrain-before-upgrade.dump`, `db-memory_governor-before-upgrade.dump`,

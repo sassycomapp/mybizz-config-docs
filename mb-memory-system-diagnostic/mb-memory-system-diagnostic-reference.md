@@ -1,7 +1,7 @@
 ---
 title: "mb-memory-system-diagnostic-reference"
 doc-id: "mb-b0ec721d"
-updated: "2026-10-23"
+updated: "2026-12-15"
 ---
 # mb-memory-system-diagnostic — Reference: Invocation, Sections, Gates, Reporting
 
@@ -263,12 +263,11 @@ prerequisites hold (registered source; governor reachable).
 ## Section 9 — Backups (Instance B only)
 
 ```bash
-ls -la /home/dev-p/backup-gbrain/ | grep -E "gbrain|memory_governor"
 ls -la /mnt/c/backup-gbrain/ | grep -E "gbrain|memory_governor"
-sha256sum /home/dev-p/backup-gbrain/<file> /mnt/c/backup-gbrain/<file>
+pg_restore -l /mnt/c/backup-gbrain/<file> > /dev/null && echo readable
 ```
 
-Pass: both databases, both locations, age ≤ 7 days, hashes match. Instance A
+Pass: both databases present, age ≤ 7 days, each readable. Instance A
 (`pdlf`) backups are out of scope — not checked, not reported.
 
 ## Section 10 — Dream Cycle (last section)

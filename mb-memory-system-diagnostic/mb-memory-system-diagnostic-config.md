@@ -1,7 +1,7 @@
 ---
 title: "mb-memory-system-diagnostic-config"
 doc-id: "mb-2b9404b5"
-updated: "2026-10-20"
+updated: "2026-12-15"
 ---
 # mb-memory-system-diagnostic — Configuration
 
@@ -77,7 +77,7 @@ governed write; §10 real Dream Cycle run; §1's `gh repo create` remediation;
 | `gbrain` CLI | `/home/dev-p/.bun/bin/gbrain` |
 | `graphify` CLI | `/home/dev-p/.local/bin/graphify` |
 | Memory Governor repo | `/home/dev-p/memory-governor` present |
-| Backup locations | `/home/dev-p/backup-gbrain` and `/mnt/c/backup-gbrain` both present |
+| Backup location | `/mnt/c/backup-gbrain` present; copied weekly to `G:\My Drive\mybizz-backups\database` |
 
 Live runtime state (unit health, API status, outbox counts, dump ages, graph
 freshness) is measured by the run itself, never asserted here — each

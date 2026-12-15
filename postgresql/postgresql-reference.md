@@ -1,7 +1,7 @@
 ---
 title: "postgresql-reference"
 doc-id: "mb-5bad908d"
-updated: "2026-12-11"
+updated: "2026-12-15"
 ---
 # PostgreSQL — Reference
 
@@ -150,9 +150,8 @@ Get-Service -Name "*postgresql*" | Format-Table Name, Status, StartType
 & "C:\Program Files\PostgreSQL\15\bin\pg_dump.exe" -U pdlf_agent -d pdlf -h 127.0.0.1 -p 5433 -Fc -f "C:\backup-gbrain\pdlf-db-backup-<DATE>.dump"
 & "C:\Program Files\PostgreSQL\15\bin\pg_dump.exe" -U postgres -d postgres -h 127.0.0.1 -p 5433 -Fc -f "C:\backup-gbrain\postgres-a-admin-db-backup-<DATE>.dump"
 ```
-Dump once to `C:\backup-gbrain\` (the direct Windows target), then copy to
-the WSL location and hash-verify the pair — never re-dump one side of a
-live pair.
+Dump to `C:\backup-gbrain\` (the direct Windows target), then check the
+file with `pg_restore -l`.
 
 ---
 
