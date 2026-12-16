@@ -1,7 +1,7 @@
 ---
 title: "mb-close-out-reference"
 doc-id: "mb-4b40508e"
-updated: "2026-11-04"
+updated: "2026-12-16"
 ---
 # mb-close-out — Reference
 
@@ -49,7 +49,7 @@ Write the session summary as a file, `sessions/<YYYY-MM-DD>-<short-slug>.md`: in
 
 ### Step 3 — Project documents
 
-When the session worked in one of the three projects (mb-3-cs, mb-4-ecom, pdlf), run `/mb-project-docs` up to its Step 6. Its presentation goes into the gate message. Otherwise skip this step.
+When the session worked in one of the projects (mb-1-fda, mb-2-subs, mb-3-cs, mb-4-ecom, mb-5-mgmt, pdlf), run `/mb-project-docs` up to its Step 6. Its presentation goes into the gate message. Otherwise skip this step.
 
 ### Step 4 — Changed files
 
@@ -58,6 +58,14 @@ bash /mnt/c/mybizz/scripts/commit-all.sh --status
 ```
 
 Flag any change that is not this session's work; the developer decides at the gate whether it is kept.
+
+Then keep the docmap current:
+
+```
+python3 /mnt/c/mybizz/scripts/build-docmap.py --write
+```
+
+In `docmap.md`, replace every "(new — add a description)" with a short description. The docmap change is listed with the changed files at the gate. In a project workspace the command becomes a line in terminal block 1, and the descriptions are written at the next close-out in a workspace that can write to `mybizz-os-docs`.
 
 ### Step 5 — The gate
 
