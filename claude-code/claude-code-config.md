@@ -1,6 +1,6 @@
 ---
 title: "claude-code-config"
-updated: "2026-12-14"
+updated: "2026-12-16"
 doc-id: "mb-fbdee83e"
 ---
 # Claude Code — Configuration
@@ -26,6 +26,7 @@ Canonical current-state configuration record. States facts, not history or rules
 | `/home/dev-p/claude-workspace/Projects-FDA/.claude/settings.local.json` | Sessions started in `Projects-FDA` (Mybizz-FDA) | Project run settings | Developer approval |
 | `/home/dev-p/claude-workspace/Projects-Ecom/.claude/settings.local.json` | Sessions started in `Projects-Ecom` (Mybizz-Ecom) | Project run settings | Developer approval |
 | `/home/dev-p/claude-workspace/Projects-Subs/.claude/settings.local.json` | Sessions started in `Projects-Subs` (Mybizz-Subs) | Project run settings | Developer approval |
+| `/home/dev-p/claude-workspace/Projects-Mgmt/.claude/settings.local.json` | Sessions started in `Projects-Mgmt` (Mybizz management app, App 5) | Project run settings | Developer approval |
 | `/home/dev-p/claude-workspace/.claude/settings.local.json` | Sessions started in `claude-workspace` | Read access to Claude Code's own folder | Developer approval |
 | `/home/dev-p/.claude/CLAUDE.md` | Every session | The developer's standing instructions | Claude asks first |
 
@@ -55,15 +56,15 @@ Canonical current-state configuration record. States facts, not history or rules
 
 ## Project run settings (`Projects-<name>/.claude/settings.local.json`)
 
-One file per project workspace, the same in every one except the project folder: `Projects-CS` (`dev-mb-3-cs`), `Projects-FDA` (`dev-mb-1-fda`), `Projects-Ecom` (`dev-mb-4-ecom`), `Projects-Subs` (`dev-mb-2-subs`).
+One file per project workspace, the same in every one except the project folder: `Projects-CS` (`dev-mb-3-cs`), `Projects-FDA` (`dev-mb-1-fda`), `Projects-Ecom` (`dev-mb-4-ecom`), `Projects-Subs` (`dev-mb-2-subs`), `Projects-Mgmt` (`dev-mb-5-mgmt`).
 
 | Setting | MyBizz value | Learning |
 |---|---|---|
 | `permissions.defaultMode` | `acceptEdits` | L1 |
 | `permissions.additionalDirectories` | The project folder `/mnt/c/dev/dev-{slug}`, and `/home/dev-p/.gstack`, where GStack writes its working files | |
-| `permissions.deny` | Edit under `C:\pdlf`, `C:\mybizz`, `C:\data-mybizz-mgt`, `project-library-global`, `project-template`, `dev-m3-custom-theme` and the other three project folders | |
+| `permissions.deny` | Edit under `C:\pdlf`, `C:\mybizz`, `C:\data-mybizz-mgt`, `project-library-global`, `project-template`, `dev-m3-custom-theme` and the other four project folders | |
 | `sandbox.filesystem.allowWrite` | The project folder and `/home/dev-p/.gstack` | |
-| `sandbox.filesystem.denyWrite` | The same nine folders | |
+| `sandbox.filesystem.denyWrite` | The same ten folders | |
 
 ## Skills
 
