@@ -1,7 +1,7 @@
 ---
 title: "2026-11-07-pdlf-step15-mb-3-cs"
 doc-id: "mb-09b6dec2"
-updated: "2026-11-07"
+updated: "2026-12-16"
 ---
 # PDLF Step 15 — engineering review, mb-3-cs run app1
 
@@ -9,7 +9,7 @@ updated: "2026-11-07"
 
 PDLF Step 15 (engineering review, Phase B) completed for run `app1`, route Application. OpenCode was driven by `/pdlf-init`; the step ran across three days (2026-11-04 to 2026-11-07) with David resuming twice.
 
-- **Alignment before section 1** (David's instruction): `design-doc.md` brought into line with the documents committed after Step 14 — the superseded cookie pair replaced by `pol-legal-documents-and-consent` / `spec-legal-documents-and-consent`, the schema stated as 70 tables including `cookie_policy` and `consents`, the migration stated as P1–P14, the consent archive path `consents/{document}/{year}/{month}/`. The Step 14 review body left as the dated record.
+- **Alignment before section 1** (David's instruction): `design-doc.md` brought into line with the documents committed after Step 14 — the superseded cookie pair replaced by `shared-features/shared-f-026/scope.md` / `shared-features/shared-f-026/specification.md`, the schema stated as 70 tables including `cookie_policy` and `consents`, the migration stated as P1–P14, the consent archive path `consents/{document}/{year}/{month}/`. The Step 14 review body left as the dated record.
 - **Section 2, architecture**: §23 written into the design doc (twelve subsections: data design, eleven seams, settings as data, outside services, webhooks, tasks, management and heartbeat, R2 and exit, AI, eleven lifecycles, platform fit, the two approved pictures). §14.9's common count corrected 48→50.
 - **Section 3, the review**: `/plan-eng-review` run in full from the project library. Scope challenge (structure confirmed, D1), findings R1–R7 each resolved by a recorded decision. GSTACK REVIEW REPORT appended as the design doc's last section.
 - **Section 4, security, access and tests**: `threat-model.md` (twelve boundaries B1–B12), §24 Security Decisions, `access-matrix.yaml` (26 sourced functions, 88 forms keyed by module path, 14 settings tabs, all six roles; parses), `test-plan.md` (20 sections covering What Must Be Tested rows 1–18), §7 Common Aspects updated with §23 anchors, `global-proposals.md`.

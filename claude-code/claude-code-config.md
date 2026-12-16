@@ -26,7 +26,7 @@ Canonical current-state configuration record. States facts, not history or rules
 | `/home/dev-p/claude-workspace/Projects-FDA/.claude/settings.local.json` | Sessions started in `Projects-FDA` (Mybizz-FDA) | Project run settings | Developer approval |
 | `/home/dev-p/claude-workspace/Projects-Ecom/.claude/settings.local.json` | Sessions started in `Projects-Ecom` (Mybizz-Ecom) | Project run settings | Developer approval |
 | `/home/dev-p/claude-workspace/Projects-Subs/.claude/settings.local.json` | Sessions started in `Projects-Subs` (Mybizz-Subs) | Project run settings | Developer approval |
-| `/home/dev-p/claude-workspace/Projects-Mgmt/.claude/settings.local.json` | Sessions started in `Projects-Mgmt` (Mybizz management app, App 5) | Project run settings | Developer approval |
+| `/home/dev-p/claude-workspace/Projects-Mgmt/.claude/settings.local.json` | Sessions started in `Projects-Mgmt` (Mybizz management app, Mgmt) | Project run settings | Developer approval |
 | `/home/dev-p/claude-workspace/.claude/settings.local.json` | Sessions started in `claude-workspace` | Read access to Claude Code's own folder | Developer approval |
 | `/home/dev-p/.claude/CLAUDE.md` | Every session | The developer's standing instructions | Claude asks first |
 
