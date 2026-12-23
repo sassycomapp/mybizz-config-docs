@@ -1,7 +1,7 @@
 ---
 title: "commit-all-config"
 doc-id: "mb-67ad2aee"
-updated: "2026-10-20"
+updated: "2026-12-23"
 ---
 # commit-all — Config
 
@@ -47,7 +47,7 @@ Settings of the `commit-all` script, governed by [[[mybizz-config-docs:mb-sysdoc
 | Setting | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
 | List | the 17 documentation repositories and `mybizz-scripts` named in [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md), section "Commit hook and `commit-all.sh`" | identical, verified live | `commit-all.sh` lines 7–26 | |
-| Off the list | application code repositories, the Anvil reference clone, `project-template`, `gbrain-repo`, and the memory governor's code (committed by hand) | same | [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) | |
+| Off the list | application code repositories, the Anvil reference clone, `gbrain-repo`, and the memory governor's code (committed by hand) | same | [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) | |
 
 ## Logging
 
