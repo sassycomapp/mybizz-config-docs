@@ -1,7 +1,7 @@
 ---
 title: "project-docs-reference"
 doc-id: "mb-6950e749"
-updated: "2026-10-20"
+updated: "2026-12-23"
 ---
 # mb-project-docs — Reference
 
@@ -45,6 +45,7 @@ bash /mnt/c/mybizz/scripts/agents-from-reference.sh "<reference file>" "<AGENTS.
 - The body of the reference replaces the body of the agent file. The agent file's own frontmatter is kept exactly.
 - The old agent file is saved in `~/backups`.
 - The reference file is deleted after the copy is checked.
+- Documentation repositories only: an app folder has no `AGENTS.md`, and its reference file stays.
 - The target must be named `AGENTS.md` or `agents.md`. Use the name that exists; if neither exists, `AGENTS.md`.
 
 ## README rules
