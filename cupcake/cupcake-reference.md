@@ -1,7 +1,7 @@
 ---
 title: "cupcake-reference"
 doc-id: "mb-e79d3d01"
-updated: "2026-10-23"
+updated: "2026-12-25"
 ---
 # Cupcake — Reference
 
@@ -77,22 +77,6 @@ WSL form. Re-granting an already-granted path updates that entry in place.
 to files inside the granted folder decrement 2→1→0 → a third write denies
 with a Policy Violation → `mg-revoke` removes the entry entirely.
 
-## git-grant — commit allowances
-
-```
-git-grant --repo <folder> --count N --minutes M
-```
-
-`--minutes` defaults to 30. The compiled policy resolves the repo from the
-command's `git -C <path>` when named, otherwise from the session working
-directory (a cwd inside the repo matches by prefix). Publish and deploy deny
-absolutely, with or without any grant. Before the first issuance the data
-file does not exist and every git commit/push/merge denies.
-
-**Worked example — full cycle:** grant count 2 → two real commits decrement
-2→1→0 → a third commit denies, or expiry prunes the entry. No revoke command
-— allowances expire; re-granting a repo updates the entry in place.
-
 ## net-grant / net-revoke — network grants
 
 ```
@@ -110,7 +94,7 @@ domain is allowed and the count reaches 0 → a second fetch denies →
 `net-revoke` removes the entry entirely.
 
 The agent never runs any grant tool — it asks the developer, stating the
-folder, repo or domain and the count it needs.
+folder or domain and the count it needs.
 
 **A raw evaluation pipe exercises the allow/deny decision, never the
 decrement** — the count moves only through genuine tool execution.

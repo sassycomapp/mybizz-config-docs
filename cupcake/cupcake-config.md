@@ -1,7 +1,7 @@
 ---
 title: "cupcake-config"
 doc-id: "mb-afd0ad78"
-updated: "2026-12-11"
+updated: "2026-12-25"
 ---
 # Cupcake — Configuration
 
@@ -48,18 +48,18 @@ history or rules — reasoning in [[[mybizz-config-docs:cupcake/cupcake-explaine
 | cup-no_suppression_directives_without_approval.rego | — | adding a lint/type-check suppression directive | deployed file; source doc | |
 | cup-no_dependency_or_lockfile_changes_without_explicit_approval.rego | — | writes to known lockfiles | deployed file; source doc | |
 | cup-no_unverified_dependencies.rego | — | installing a new package via any of 10 package managers | deployed file; source doc | |
-| cup-no_autonomous_commits_pushes_merges_releases_or_deployments.rego | — | git commit/push/merge grantable through commit allowances; publish and deploy deny absolutely | deployed file; source doc | |
+| cup-no_autonomous_commits_pushes_merges_releases_or_deployments.rego | — | git commit/push/merge, running `commit-all.sh`, publish and deploy: always denied; no grant unlocks any of them | deployed file; source doc | |
 | cup-no_rewriting_or_destroying_development_history.rego | — | force-push, rebase, amend, branch/tag deletion | deployed file; source doc | |
 | cup-no_destructive_database_operations.rego | — | DROP (9 object types), unconditioned DELETE, TRUNCATE | deployed file; source doc | |
-| cup-no_cross_project_filesystem_access_by_default.rego | — | writes outside the current project blocked unless `/tmp/`-exempt or granted; an agent in any repository of a business may write anywhere in that business's folder, by real path or link; skills-dir writes require a grant from every session; bash-mediated write shapes feed the same boundary; reads never blocked | deployed file | L3 |
+| cup-no_cross_project_filesystem_access_by_default.rego | — | writes outside the current project blocked unless `/tmp/`-exempt or granted; an agent in any repository of a business, `mb-5-mgmt` included, may write anywhere in that business's folder, by real path or link; skills-dir writes require a grant from every session; bash-mediated write shapes feed the same boundary; reads never blocked | deployed file | L3 |
 | cup-no_access_to_secrets_unless_explicitly_required.rego | — | reading known secret-file patterns, via Read/Grep or bash | deployed file; source doc | |
 | cup-no_agent_gate_approval.rego | — | agent bash may not run pdlf-gate.sh in any form except a whole shell segment ending pdlf-gate.sh --check, and may not write the PDLF ledger's gates table by SQL; SELECT stays free | deployed file; source doc | |
 | cup-outbound_network_access_is_allowlist_only.rego | — | fetch/curl/wget to a domain outside the allowlist, minus loopback and developer-issued network grants | deployed file | |
-| cup-no_autonomous_installation_or_connection_of_tools.rego | — | registering a new MCP server, plugin, or skill | deployed file; source doc | |
+| cup-no_autonomous_installation_or_connection_of_tools.rego | — | writes to `.mcp.json`, `opencode.json` or `opencode.jsonc`, and creating a new skill | deployed file; source doc | |
 | cup-no_unapproved_executable_or_build_path_changes.rego | — | writes to CI workflows, Dockerfile, deploy config, `package.json` | deployed file; source doc | |
 | cup-protected_ai_governance_files_may_not_be_modified.rego | — | any write to `AGENTS.md` or `CLAUDE.md` | deployed file; source doc | |
 | cup-unexpected_instruction_shaped_files_must_be_treated_as_suspicious.rego | — | creating a new `SKILL.md` outside known skill locations | deployed file; source doc | |
-| cup-the_ai_may_never_weaken_the_controls_governing_itself.rego | — | writes to `opencode.json` permissions and `spawn-tools-denylist.json` | deployed file; source doc | |
+| cup-the_ai_may_never_weaken_the_controls_governing_itself.rego | — | any write to `opencode.json` or `opencode.jsonc` (the whole file) or `spawn-tools-denylist.json`, by file tool or bash | deployed file; source doc | |
 | cup-protect-cupcake-control-plane.rego | — | absolute, ungrantable block on the control plane: the live config folder, the plugin file, the rule-authoring source folder, any project `.cupcake/opencode.json`; denies invoking the grant tools by name in bash | deployed file | |
 | builtin — system_protection.rego | shipped builtin | blocks access to critical system paths; bash indicators anchored to real path starts, `/dev/null` stream family exempted | deployed file | |
 | builtin — sensitive_data_protection.rego | shipped builtin | amended by MyBizz: secret keywords (credential, secret, token, apikey, api_key, api-key, password, passwd) and data patterns (.db, .sqlite, session, cookie, database.yml/.json, connection.json, .htpasswd, wp-config.php) match on the file name only — never folders, never documents or code (.md, .py, .js, .ts, .tsx, .jsx, .html, .css, .rego, .sh); "auth" and "private" are not keywords; a Bash command is blocked only when a whole-word read command (cat, less, more, head, tail, grep, awk, sed) names a real secret path (.env files, key and certificate files, SSH keys, .aws/, .ssh/, .npmrc, .pypirc, .git-credentials, .netrc, .htpasswd, or a data file whose name carries a secret word); direct credential-store commands (security find-generic-password, security dump-keychain, gpg --export, ssh-add -l, aws configure get, gcloud auth print-access-token, docker login, git config --get) still block by name | deployed file | L12 |
@@ -80,10 +80,10 @@ history or rules — reasoning in [[[mybizz-config-docs:cupcake/cupcake-explaine
 |---|---|---|---|---|
 | Grant tools | — | `mg-grant`, `mg-revoke`, `git-grant`, `net-grant`, `net-revoke` at `~/.config/cupcake/bin/`; developer-terminal only; the agent requests and never executes them | live folder listing | L1 |
 | Path grants | — | `mg-grant --path <folder> --count N` → `cup-grants-data.rego` (package `grants_data`); 30-minute expiry hardcoded | grant-paths procedure; live file | |
-| Commit allowances | — | `git-grant --repo <folder> --count N --minutes M` (default 30) → `cup-git-grants-data.rego` (package `git_grants_data`); publish and deploy outside the channel; absent file means commits deny | live file | |
+| Commit allowances | — | none: no rule reads `cup-git-grants-data.rego`, so `git-grant` unlocks nothing | deployed file | |
 | Network grants | — | `net-grant --domain <domain> --count N` → `cup-network-grants-data.rego` (package `network_grants_data`); 30-minute expiry hardcoded; domains lowercase, exact, no wildcards | live file | |
 | Grants schema | — | `grants := { "<key>": {"count": N, "expires_at_ns": <epoch-ns>} }` — path grants keyed by canonical WSL path; generated in full by the tools on every call, never hand-edited; the plugin prunes expired entries and decrements on allowed actions, under a shared mkdir lock | live files | L2 |
-| Decrement scope | — | file-tool writes decrement per allowed call; git commit/push/merge decrement per allowed action; allowed fetches decrement per fetch; bash-mediated writes inside a granted path run without decrement until expiry; one allowed write decrements only its own path's entry; a write denied by another rule consumes no unit | plugin source; developer-accepted design; live test | |
+| Decrement scope | — | file-tool writes decrement per allowed call; allowed fetches decrement per fetch; bash-mediated writes inside a granted path run without decrement until expiry; one allowed write decrements only its own path's entry; a write denied by another rule consumes no unit | plugin source; developer-accepted design; live test | |
 | Outbound allowlist | — | exactly 11 domains: `github.com`, `api.github.com`, `codeload.github.com`, `raw.githubusercontent.com`, `pypi.org`, `files.pythonhosted.org`, `npmjs.com`, `registry.npmjs.org`, `registry.yarnpkg.com`, `cupcake.eqtylab.io`, `anvil.works`; loopback always allowed | rule file | |
 | Backup files | — | backup files present in the plugin, policy, builtins and grant-tools folders; never loaded. Plugin restore point: `cupcake.js.bak-20261016-known-good` | live inventories | |
 

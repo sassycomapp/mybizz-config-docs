@@ -1,7 +1,7 @@
 ---
 title: "cupcake-learnings"
 doc-id: "mb-a3fa7539"
-updated: "2026-10-31"
+updated: "2026-12-25"
 ---
 # Cupcake — Learnings
 
@@ -17,6 +17,7 @@ Read in full before any research, examination or proposal for this system.
 | L7 | A `.cupcake` skeleton holding a rule file but no `system/evaluate.rego` stops the engine (`undefined entrypoint data.cupcake.system.evaluate`); an empty skeleton is skipped. | The upstream documentation describes the skeleton, not this failure; it is what left every project skeleton unenforced. | live evaluation |
 | L8 | OpenCode V2 does not run the Cupcake plugin; with the plugin unloaded, no rule applies and nothing reports it. OpenCode stays on version 1. | Fail-closed cannot catch a plugin that never loads; only the plugin-load check and a liveness probe show it. | Developer decision |
 | L9 | The plugin is one file, `~/.config/opencode/plugin/cupcake.js`, not the folder the issuer documents. OpenCode loads it, and the liveness probe proves it enforces. | One global file is the only copy, so no project copy can override it. | v0.3.0 plugin reference; liveness probe |
-| L10 | The rules protecting `AGENTS.md`, `CLAUDE.md`, `opencode.json` and `package.json` block an agent's edit even when the developer approves it in the same turn. This stays. | An agent never writes these files; the developer changes them in the terminal, which Cupcake does not govern. | Developer decision |
+| L10 | The rules protecting `AGENTS.md`, `CLAUDE.md`, `opencode.json` (or `.jsonc`) and `package.json` block an agent's edit even when the developer approves it in the same turn. This stays. | An agent never writes these files; the developer changes them in the terminal, which Cupcake does not govern. | Developer decision |
 | L11 | A session started in `/home/dev-p`, above the skills folder, still has an ungranted write into `~/.config/opencode/skills/` blocked. | The skills-folder protection holds whatever folder the session starts in. | Developer check |
 | L12 | The sensitive-data builtin is amended by MyBizz: its secret keywords and data patterns match on the file name only — never on folders, never on documents or code; "auth" and "private" are not keywords; a Bash command is blocked only when a whole-word read command (cat, less, more, head, tail, grep, awk, sed) names a real secret file path. | Plain word matching blocked security documents, the sessions folder, the /cso scan and a ledger INSERT; a file name that describes a subject does not hold a value. | live builtin sensitive_data_protection.rego; developer-stated reason |
+| L13 | The block on test-runner settings (`pytest.ini`) stays as it is, with no exception for the copy made at PDLF Step 11. | Step 11 runs in Claude Code, which Cupcake does not govern. | Developer decision |
