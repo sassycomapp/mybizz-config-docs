@@ -5,7 +5,7 @@ updated: "2026-12-26"
 ---
 # mb-close-out — Reference
 
-Execution procedure for `/mb-close-out`. Run only on explicit developer invocation. Why it is built this way: [[[mybizz-config-docs:mb-close-out/mb-close-out-explainer|explainer]]](C:/mybizz/mybizz-config-docs/mb-close-out/mb-close-out-explainer.md).
+Execution procedure for `/mb-close-out`. Run only on explicit developer invocation, or by the leading session of a PDLF run at a planned stop, as the section In a PDLF run of the skill sets out. Why it is built this way: [[[mybizz-config-docs:mb-close-out/mb-close-out-explainer|explainer]]](C:/mybizz/mybizz-config-docs/mb-close-out/mb-close-out-explainer.md).
 
 ## Authoritative sources
 
@@ -26,7 +26,7 @@ Execution procedure for `/mb-close-out`. Run only on explicit developer invocati
 
 ## Rules (always in force during a run)
 
-1. Never commit, push, run a Git command that changes anything, or use credentials. Each such action becomes a numbered line in the developer's terminal block.
+1. Never commit, push, run a Git command that changes anything, or use credentials; in a PDLF run, the project's own repositories are saved with `pdlf-commit.sh` only. Each such action becomes a numbered line in the developer's terminal block.
 2. Never approve a grant. When a read or write is blocked, hand the developer exactly `mg-grant --path <folder> --count N`, with the count the work needs.
 3. A denial is final. Never retry, reshape or route around it; it becomes a developer-run line.
 4. One approval gate (Step 5). After it, execution only.

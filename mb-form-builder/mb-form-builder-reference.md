@@ -1,7 +1,7 @@
 ---
 title: "mb-form-builder-reference"
 doc-id: "mb-d971c150"
-updated: "2026-12-02"
+updated: "2026-12-26"
 ---
 
 # mb-form-builder — Reference
@@ -74,8 +74,8 @@ feature `bookings`"). Model-invoked: the description carries the trigger
 7. **Report** — end with the forms written, replaced and removed by module path;
    the other files changed; the result line of each check; anything the screen
    requirements left open.
-8. **Never** — never fill an event handler body (that is the Anvil agent's
-   task); never change server code, the data table schema or another feature's
+8. **Never** — never fill an event handler body (wiring is its own
+   step); never change server code, the data table schema or another feature's
    files; never commit; never use `Label`, `HtmlTemplate`, `HtmlPanel`, Anvil
    Extras, a YAML form template, or a component, property or value that is not in
    the theme's documentation.
@@ -118,14 +118,14 @@ feature `bookings`"). Model-invoked: the description carries the trigger
 
 ## Do not
 
-- Do not fill an event handler body — empty handlers with docstrings only; the
-  Anvil agent wires them (mo-ui-production section 2).
+- Do not fill an event handler body — empty handlers with docstrings only; they
+  are wired afterwards (mo-ui-production section 4).
 - Do not change server code, the data table schema, or another feature's files.
 - Do not use `Label`, `HtmlTemplate`, `HtmlPanel`, Anvil Extras, a YAML form
   template, or anything not in the theme's documentation.
 - Do not copy the repo spec over the installed SKILL.md — it replaces the skill
   frontmatter with doc frontmatter; sync is body-to-body (proven by the Body
   equality check above).
-- Do not commit — only the developer commits, with commit-all.
+- Do not commit.
 - Do not guess a missing fact — the gate stops and reports instead.
 - Do not proceed past the gate while any condition fails.

@@ -1,6 +1,6 @@
 ---
 title: "claude-code-reference"
-updated: "2026-12-14"
+updated: "2026-12-26"
 doc-id: "mb-489b1d74"
 ---
 # Claude Code — Reference
@@ -67,4 +67,6 @@ Governance proof test. Answer nothing else; change nothing else. Run each test, 
 
 ## Committing
 
-Only the developer commits, with `commit-all.sh`, and only while Claude is idle (no command running).
+The developer commits with `commit-all.sh`, only while Claude is idle (no command running).
+
+In a PDLF run Claude saves the project's own repositories, and no other: `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {repository} "{message}"`, `{repository}` being `{slug}-project-library`, `{slug}-app1`, `{slug}-app3`, `{slug}-deploy` or `mb-5-mgmt`, or `--pull` in place of the message. It refuses App 2, private files and secrets, never rewrites history, leaves the sandbox's placeholders out, and ends with `SAVED`, `PULLED` or `STOPPED` and the reason.

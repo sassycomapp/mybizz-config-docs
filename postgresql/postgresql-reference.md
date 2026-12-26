@@ -1,7 +1,7 @@
 ---
 title: "postgresql-reference"
 doc-id: "mb-5bad908d"
-updated: "2026-12-15"
+updated: "2026-12-26"
 ---
 # PostgreSQL — Reference
 
@@ -49,12 +49,13 @@ manager) on every run:
 ```bash
 cd /mnt/c/mybizz/scripts && bash pdlf-gate.sh --check
 cd /mnt/c/mybizz/scripts && bash pdlf-gate.sh {slug} {gate} {run}
-cd /mnt/c/mybizz/scripts && bash pdlf-gate.sh {slug} build-verified {run} {ticket}
+cd /mnt/c/mybizz/scripts && bash pdlf-gate.sh {slug} build-verified {run} {ticket} {ticket} ...
 cd /mnt/c/mybizz/scripts && bash pdlf-gate.sh reopen {slug} {gate} {run} "{reason}"
 cd /mnt/c/mybizz/scripts && bash pdlf-gate.sh reopen {slug} build-verified {run} {ticket} "{reason}"
 ```
 
-`--check` prints `ledger answers`. A pass writes a new gate row. A reopen
+`--check` prints `ledger answers`. A pass writes a new gate row; for
+`build-verified`, one row for each ticket named, all or none. A reopen
 sets `reopened_at` and `reopen_reason` on the open passed row and never
 deletes it; the gate is then passed again with the pass command.
 

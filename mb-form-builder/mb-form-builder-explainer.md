@@ -1,7 +1,7 @@
 ---
 title: "mb-form-builder-explainer"
 doc-id: "mb-6a95aa88"
-updated: "2026-11-12"
+updated: "2026-12-26"
 ---
 
 # mb-form-builder — Explainer
@@ -22,10 +22,11 @@ application ships must be that design, exactly. `mb-form-builder` is the step
 that makes that true mechanically: it takes one feature's approved screen
 requirements and writes every form of the feature as a real Anvil form — the
 HTML template built from the theme's documented components, the empty Python
-form class, the spec sheet the Anvil agent reads, the access-matrix entry and
+form class, the spec sheet the wiring follows, the access-matrix entry and
 the phrase keys. It is the only way forms are produced, so a form cannot drift
 from its approved design, the theme's component inventory, or the access model.
-It builds; it never wires — the Anvil agent fills the event handlers afterwards.
+It builds; it never wires — Claude Code fills the event handlers afterwards, as a
+step of its own.
 
 ## What it can do
 
@@ -34,8 +35,8 @@ It builds; it never wires — the Anvil agent fills the event handlers afterward
   changed.
 - Holds every form to the theme's component inventory: only documented
   components, properties and values, plus the approved Anvil components.
-- Produces the spec sheet — the same design restated for the Anvil agent, in
-  the only place in the application the agent reads documents from.
+- Produces the spec sheet — the same design restated handler by handler,
+  kept in the application beside the form it describes.
 - Keeps the access matrix and the phrase keys in step with the forms it writes.
 - Repairs the references a removed form leaves behind, including `startup` in
   `anvil.yaml`, routes and navigation code.
@@ -50,8 +51,8 @@ forms, old and new, in one pass.
 
 **Not good for:** anything the gate excludes — a form without an approved
 screen requirement, a missing server module or function, an inventory out of
-step with the theme. Also not the tool for wiring handler bodies (the Anvil
-agent's task), for server code or schema changes, or for a one-off form change
+step with the theme. Also not the tool for wiring handler bodies (a
+step of its own), for server code or schema changes, or for a one-off form change
 outside a feature — that route goes through the screen requirement first. The
 skill never commits.
 
@@ -71,7 +72,7 @@ makes the Anvil editor view, the checks and the theme upgrades all agree.
 
 **Why the handlers stay empty.** Building and wiring are separate reviews: the
 skill writes the shape of every handler with a docstring naming its server
-function, and the Anvil agent fills the bodies. A body written here would be
+function, and the bodies are filled in the wiring step. A body written here would be
 un-reviewed logic smuggled past both reviews.
 
 **Why the spec sheet is public and secret-free.** It lives in `theme/assets/`,

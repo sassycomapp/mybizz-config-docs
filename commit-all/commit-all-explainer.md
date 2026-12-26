@@ -1,7 +1,7 @@
 ---
 title: "commit-all-explainer"
 doc-id: "mb-a85c9c4f"
-updated: "2026-10-20"
+updated: "2026-12-26"
 ---
 # commit-all — Explainer
 
@@ -27,4 +27,4 @@ One message covers all repositories because real work usually spans several, and
 
 ## What has to happen
 
-The developer runs it after work — agents never do, by standing policy. Every repository on the list keeps its mb-doc-check hook. A new repository is added in the documented order: GitHub, GBrain, the hook, the register row, then the script's list — so the register and the script never disagree. The how-to page is updated whenever the script's behaviour changes. mb-close-out keeps calling it as its last step, and its documents point here for commit-all's own behaviour.
+The developer runs it after work — agents never do, by standing policy. A PDLF run saves its own project's repositories with `pdlf-commit.sh` instead, which refuses to start while `commit-all` runs. Every repository on the list keeps its mb-doc-check hook. A new repository is added in the documented order: GitHub, GBrain, the hook, the register row, then the script's list — so the register and the script never disagree. The how-to page is updated whenever the script's behaviour changes. mb-close-out keeps calling it as its last step, and its documents point here for commit-all's own behaviour.

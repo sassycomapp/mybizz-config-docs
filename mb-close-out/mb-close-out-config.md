@@ -1,7 +1,7 @@
 ---
 title: "mb-close-out-config"
 doc-id: "mb-e1c4d0bf"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
 # mb-close-out — Config
 
@@ -21,7 +21,7 @@ Settings of the `mb-close-out` skill, governed by [[[mybizz-config-docs:mb-sysdo
 | Setting | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
 | Component | first-party OpenCode skill, mb-* family; session close-out orchestrator that executes existing scripts and skills, replaces none | same | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
-| Invocation | `/mb-close-out`; explicit invocation only, never auto-trigger | same | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
+| Invocation | `/mb-close-out`; explicit invocation only, never auto-trigger; in a PDLF run the leading session follows the section In a PDLF run at each planned stop | same | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
 | Version field | none declared in SKILL.md frontmatter | none | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | L1 |
 | Language | natural-language procedure; no executable code, no runtime dependencies | same | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
 
@@ -29,8 +29,8 @@ Settings of the `mb-close-out` skill, governed by [[[mybizz-config-docs:mb-sysdo
 
 | Setting | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
-| Source document | the issuer standard itself | `C:\mybizz\mb-close-out\mb-close-out.md` (86 lines) | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
-| Installed copy | — | `~/.config/opencode/skills/mb-close-out/SKILL.md` (90 lines) | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
+| Source document | the issuer standard itself | `C:\mybizz\mb-close-out\mb-close-out.md` | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
+| Installed copy | — | `~/.config/opencode/skills/mb-close-out/SKILL.md` | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
 | Copy sync | bodies byte-identical below the frontmatter | verified | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | L2 |
 | Frontmatter | differs between the copies by design | OpenCode format (`name`, `description`) on the installed copy; corpus format (`title`, `doc-id`, `updated`) on the source | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | L2 |
 | Drift detection | body diff of the two copies below the frontmatter | same | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | L1 |
@@ -51,7 +51,7 @@ Settings of the `mb-close-out` skill, governed by [[[mybizz-config-docs:mb-sysdo
 | Setting | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
 | Rules | 7 | 7 | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
-| Steps | 9 | 9 | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
+| Steps | 9, and the section In a PDLF run, which says which of them apply there | same | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
 | Completion statuses | 3 — DONE, DONE_WITH_REVIEWS_PENDING, BLOCKED | same | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
 | Traps | 3 | 3 | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
 

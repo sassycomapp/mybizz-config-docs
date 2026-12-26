@@ -1,7 +1,7 @@
 ---
 title: "mb-close-out-explainer"
 doc-id: "mb-a72cf175"
-updated: "2026-10-20"
+updated: "2026-12-26"
 ---
 # mb-close-out — Explainer
 
@@ -13,7 +13,7 @@ The design premise is that memory lives outside conversations. The session summa
 
 ## What it can do
 
-- Close any session, on demand, from any layer — an OpenCode session, a PDLF session, mid-project. Nothing closes without the developer asking.
+- Close any session, on demand, from any layer — an OpenCode session, a PDLF session, mid-project. Outside a PDLF run, nothing closes without the developer asking.
 - Sort the session's durable knowledge into two lanes — advisory (saved directly) and governed (saved through verification and contradiction checking) — and persist every governed fact also as a searchable document.
 - Fold project-document maintenance into the same run when the session worked in one of the four projects, with that skill's approval folded into the same gate.
 - Sweep every repository for uncommitted changes and surface anything that is not this session's work before anything is committed.
@@ -25,7 +25,7 @@ The design premise is that memory lives outside conversations. The session summa
 
 **Good for:** saving facts outside a session's end — saying "save these as facts" runs the same steps without the commit tail. A session that touched no project and produced no facts also closes cleanly: the skill says so and skips what does not apply.
 
-**Not good for:** committing work — the agent never commits; the developer pastes the commit command. Mid-session note-keeping — capture during work is not part of the close-out. Automatic end-of-session triggering — close-out is on demand only, by standing decision.
+**Not good for:** committing work — the agent never commits, except the project's own repositories in a PDLF run; otherwise the developer pastes the commit command. Mid-session note-keeping — capture during work is not part of the close-out. Automatic end-of-session triggering — close-out is on demand only, by standing decision.
 
 ## Why it works this way
 
@@ -34,6 +34,8 @@ The design premise is that memory lives outside conversations. The session summa
 **One gate, not three.** The fact pipeline (mb-submit-memory Step 5) and the project-documents skill (its Step 6) each require an explicit approval. The close-out gate is defined as satisfying both, so a close-out presents everything once and one approval releases all of it. After the gate, execution only.
 
 **Terminal blocks instead of agent authority.** The agent holds no Git authority, no credentials, and no grant-approval power — by standing rule and by Cupcake enforcement. Every action that needs one of those becomes a fully literal line the developer pastes: the commit, any grant, any blocked step, and the governor promotion when a governed fact lands in review. The known-values-only rule for terminal blocks exists because a block assembled from remembered output is exactly where a wrong value would enter a privileged command.
+
+**A PDLF run closes itself out.** There the developer's `/pdlf-init` covers the whole stretch to the next planned stop. Each step writes its session page and saves the project's own repositories, so nothing is lost between stops; the facts wait on those pages, and the developer approves them once, together with the question of the planned stop. Asking after every step would make the developer steer work that needs no steering.
 
 **The worker log is the record, not recall.** Agent-side GBrain recall cannot see facts saved under other projects' scopes — a platform property, not a fault. A governed fact confirmed by the worker log exists even when recall misses it; re-submitting to "make it appear" would duplicate it. The same logic makes `under_review` designed behaviour rather than an error: the promotion is a developer decision through the review endpoint, never an agent-side retry.
 
@@ -49,4 +51,4 @@ The design premise is that memory lives outside conversations. The session summa
 - Commit all must exist and its document hook must be installed — the close-out's session page, fact files and document updates all enter history and GBrain through it.
 - The memory governor's API and worker must be running for the governed path: the queue-empty end condition and the landing record both depend on it.
 - The pointer documents — opening and closing, fact save and recall, daily ops — defer to this suite as the authoritative close-out procedure; they must keep pointing here.
-- Invocation stays explicit: nothing may auto-trigger a close-out.
+- Invocation stays explicit: outside a PDLF run, nothing may auto-trigger a close-out.

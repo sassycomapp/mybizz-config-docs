@@ -1,6 +1,6 @@
 ---
 title: "claude-code-explainer"
-updated: "2026-12-14"
+updated: "2026-12-26"
 doc-id: "mb-17d7736d"
 ---
 # Claude Code — Explainer
@@ -13,7 +13,8 @@ Claude Code is governed by its own built-in controls: permission rules in its se
 
 ## What it can do
 
-- Run PDLF steps end to end in one session, asking the developer only about preference or intent, and reporting at each step end and gate.
+- Run PDLF from one planned stop to the next, each step in a session of its own, asking the developer only about intent, and reporting after each step.
+- Save the work of a PDLF run in the project's own repositories, through one fixed doorway, `pdlf-commit.sh`.
 - Write freely inside the business it is working on, and ask the developer before writing anywhere else.
 - Reach the PDLF ledger through one fixed doorway, `pdlf-sql.sh`, as the agent user `pdlf_agent`.
 - Use helper agents, which are held to exactly the same controls as the main session.
@@ -24,7 +25,7 @@ Claude Code is governed by its own built-in controls: permission rules in its se
 
 **Good for:** reviews, audits and documentation across repositories.
 
-**Not good for:** anything the developer must authorise personally — commits, pushes, installs, gate approvals, changes to its own controls. Those stay with the developer by design.
+**Not good for:** anything the developer must authorise personally — commits and pushes outside a PDLF run's own project, releases, installs, gate approvals, changes to its own controls. Those stay with the developer by design.
 
 ## Why it works this way
 
@@ -36,6 +37,10 @@ Claude Code is governed by its own built-in controls: permission rules in its se
 
 **Gates are locked in the database.** The agent user can read the gates table but not write it. Only `pdlf_developer`, whose password lives only in the password manager, can pass or reopen a gate, through `pdlf-gate.sh`. No wording of a command can get around a database permission.
 
+**One doorway for saving.** Every Git command that changes history is refused. A PDLF run saves its work only through `pdlf-commit.sh`, which knows the project's own repositories by their GitHub addresses and refuses everything else: App 2, tags, private files, secrets. The developer can so leave a run to itself without unlocking Git.
+
+**The test tools run outside the fence.** The test suite's runtime needs Docker, and the test browser needs to reach the app it tests, which the sandbox blocks. Only the named tools and actions are let through, and the browser's import of a person's own sign-ins is refused.
+
 **Settings live where sessions start.** The desktop app starts each session in a workspace folder such as `Projects-CS`. Claude Code reads project settings only from the folder a session starts in, so each business's run settings live in its workspace folder.
 
 **Auto mode is off.** Claude Code's auto mode approves actions without the developer. It is switched off for every session, so the mode is accept edits within the controls, and the developer is asked wherever the controls say so.
@@ -43,7 +48,7 @@ Claude Code is governed by its own built-in controls: permission rules in its se
 ## What has to happen
 
 - `bubblewrap` and `socat` stay installed in WSL; without them the sandbox cannot start and Claude Code refuses to run commands.
-- Only the developer changes `~/.claude/settings.json`, the two ledger scripts and Cupcake's files; Claude is locked out of all of them.
+- Only the developer changes `~/.claude/settings.json`, the two ledger scripts, `pdlf-commit.sh` and Cupcake's files; Claude is locked out of all of them.
 - Each project gets its run settings in its own workspace folder before its first PDLF run.
 - Every skill PDLF calls is installed for Claude Code by `install-claude-skills.sh` and passes `verify-claude-skills.sh` before a PDLF run starts. A skill is linked, never copied, so OpenCode and Claude Code always run the same text.
 - `commit-all.sh` runs only while Claude is idle.
