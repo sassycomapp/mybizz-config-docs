@@ -1,7 +1,7 @@
 ---
 title: "project-docs-config"
 doc-id: "mb-f7c435e5"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
 # mb-project-docs — Config
 
@@ -36,7 +36,7 @@ updated: "2026-12-16"
 
 | Setting | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
-| Covered projects | `mb-3-cs`, `mb-4-ecom`, `pdlf` | same | source Step 1; [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) § Names | — |
+| Covered projects | `mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom`, `mb-5-mgmt`, `pdlf` | same | source Step 1; [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) § Names | — |
 | Documentation repositories | `{slug}-project-library` under `C:\dev\dev-{slug}\`; `pdlf` at `C:\pdlf` | same | source Step 1; [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) | — |
 | Code repositories | `{slug}-app1` (the development workspace) and `{slug}-app3`, and `mb-5-mgmt` for Mgmt; none for `pdlf` | same | source Step 1 | — |
 
@@ -44,17 +44,17 @@ updated: "2026-12-16"
 
 | Setting | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
-| Documentation repository | the repository root | same | source Step 2 | — |
-| Code repository | `theme\assets\docs\appN`, `N` the app's number; created once by the developer through Anvil's Add asset > Upload folder, never locally; `pilot-doc.txt` never removed; `anvil.yaml` or the folder missing → STOP, BLOCKED, with the setup steps | same | source Step 2 | L2 |
+| Every run | the root of the project's documentation repository, whichever of the project's repositories the session is in | same | source Step 2 | — |
+| Code repository | never written: `theme\assets` is public | same | source hard rule 6 | — |
 
-## Files written per repository
+## Files written per project
 
 | Setting | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
-| `{slug}-config.md` | documentation repository root; code repository `theme\assets\docs\appN` | same | source Steps 2, 5, 7 | — |
+| `{slug}-config.md` | documentation repository root | same | source Steps 2, 5, 7 | — |
 | `{slug}-reference.md` | same, then its body is copied over the agent file and the file deleted | same | source Steps 5, 7 | — |
-| `{slug}-explainer.md` | documentation repository root; code repository `theme\assets\docs\appN` | same | source Steps 2, 5, 7 | — |
-| `README.md` | repository root, either kind | same | source Step 5 | — |
+| `{slug}-explainer.md` | documentation repository root | same | source Steps 2, 5, 7 | — |
+| `README.md` | documentation repository root | same | source Step 5 | — |
 | `AGENTS.md` / `agents.md` | written only by the developer's terminal line; never by the agent | same | source Step 7, hard rule 5 | — |
 
 ## Dependencies
@@ -71,7 +71,7 @@ updated: "2026-12-16"
 | Close-out | Step 3 of `/mb-close-out` runs the skill to its Step 6 inside the close-out gate, then runs its Step 7 | same, verified live | `~/.config/opencode/skills/mb-close-out/SKILL.md` | — |
 | Global `AGENTS.md` | Rule "Project documents": agents read the README and the three files on entering a project | same, verified live | `~/.config/opencode/AGENTS.md` | — |
 | Commit hook | covers the documentation repositories; code repositories are outside it | same | [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) § Commit hook | — |
-| Git | documentation repositories committed with `commit-all.sh`; code repositories committed by the developer; `.gitignore` never touched | same | source Step 7, hard rule 6; [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) | — |
+| Git | documentation repositories committed with `commit-all.sh`; code repositories never written; `.gitignore` never touched | same | source Step 7, hard rules 6 and 7; [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) | — |
 | Grants | a policy block ends in a developer-run `mg-grant` or `net-grant` | same, proved live | [[[mybizz-os-docs:operating-procedures/grant-paths]]](C:/mybizz/mybizz-os-docs/operating-procedures/grant-paths.md) | — |
 
 ## Open items

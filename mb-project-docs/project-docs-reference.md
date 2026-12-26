@@ -1,7 +1,7 @@
 ---
 title: "project-docs-reference"
 doc-id: "mb-6950e749"
-updated: "2026-12-23"
+updated: "2026-12-26"
 ---
 # mb-project-docs — Reference
 
@@ -23,12 +23,12 @@ Usage and execution for the `mb-project-docs` skill. The skill's source, `mb-pro
 4. Read the presentation: per file new, changed or unchanged, the lines that are no longer true, the open items, the README change, and the lines of `AGENTS.md` that will change.
 5. Approve, correct or reject. Corrections are applied exactly.
 6. Run the terminal line the skill hands you. It copies the reference over `AGENTS.md`.
-7. Documentation repository: `commit-all.sh`. Code repository: commit it yourself.
+7. Run `commit-all.sh`.
 
 ## Procedure
 
 1. Identify the project from the repository folder. Not in the project table: STOP, BLOCKED.
-2. Destination. Documentation repository: the root. Code repository: `theme\assets\docs\appN`. `anvil.yaml` missing: STOP, BLOCKED, tell the developer to create the Anvil app. `theme\assets\docs\appN` missing: STOP, BLOCKED, give the developer the one-time setup: (1) on the hard drive, create a folder named `appN` (the app's number) holding one file, `pilot-doc.txt`; (2) in the Anvil editor, open Assets, create the folder `docs` if it is missing, and upload the `appN` folder into it with Add asset > Upload folder; (3) pull the code repository; (4) delete the folder from the hard drive. Create nothing.
+2. Destination: the root of the project's documentation repository, whichever of the project's repositories the session is in. Folder missing: STOP, BLOCKED. Create nothing.
 3. Read the specification, the existing files, the agent file, `repo-organization.md`, the session and the real state.
 4. Validate config, reference and explainer against the real state. Collect what the session changed. Place each item in the one file that owns it.
 5. Draft only the changes. Self-check each file against its stray-line test.
@@ -45,14 +45,13 @@ bash /mnt/c/mybizz/scripts/agents-from-reference.sh "<reference file>" "<AGENTS.
 - The body of the reference replaces the body of the agent file. The agent file's own frontmatter is kept exactly.
 - The old agent file is saved in `~/backups`.
 - The reference file is deleted after the copy is checked.
-- Documentation repositories only: an app folder has no `AGENTS.md`, and its reference file stays.
 - The target must be named `AGENTS.md` or `agents.md`. Use the name that exists; if neither exists, `AGENTS.md`.
 
 ## README rules
 
 - Missing: create it with a title, a summary of three to five lines, and a "Required reading" list.
 - Present: keep its content, update the summary, add or correct the "Required reading" list.
-- The list names the config, `AGENTS.md` and the explainer. Documentation repository: `[[name]]` links. Code repository: relative paths.
+- The list names the config, `AGENTS.md` and the explainer. Each is a `[[name]]` link.
 
 ## Hard rules
 
@@ -61,9 +60,10 @@ bash /mnt/c/mybizz/scripts/agents-from-reference.sh "<reference file>" "<AGENTS.
 3. Each fact lives in one of the three files.
 4. Small edits; never overwrite without saying so; the explainer changes only where a decision changed.
 5. Never write `AGENTS.md` or `agents.md`.
-6. Never touch `.gitignore`; never run a Git command that changes anything.
-7. A policy block: stop, report it, hand over the grant line, wait.
-8. One approval before anything is written.
+6. Never write in a code repository; `theme\assets` is public.
+7. Never touch `.gitignore`; never run a Git command that changes anything.
+8. A policy block: stop, report it, hand over the grant line, wait.
+9. One approval before anything is written.
 
 ## Grant lines
 
@@ -90,7 +90,7 @@ Hand the exact line to the developer. Never run it. No grant exists for Git.
 | Status | When |
 |---|---|
 | DONE | Files written, approved, copy line handed over |
-| BLOCKED | Not a covered project, specification missing, or no Anvil app in a code repository |
+| BLOCKED | Not a covered project, specification missing, or no documentation repository |
 | PERMISSION_REQUIRED | A policy blocks an action; the grant line is handed over |
 | CANCELLED | The developer declines at the presentation; nothing is written |
 
@@ -98,8 +98,7 @@ Hand the exact line to the developer. Never run it. No grant exists for Git.
 
 - Do not run for more than one project.
 - Do not write `AGENTS.md` or `agents.md`.
-- Do not create `theme\assets\docs\appN` locally; it exists only after the developer uploads it through Anvil.
-- Do not remove `pilot-doc.txt` from `theme\assets\docs\appN`.
+- Do not write a project document into an app's folder.
 - Do not copy repository paths, remotes or GBrain sources into the files; point to `repo-organization`.
 - Do not regenerate the explainer.
 - Do not put a rule in config or a reason in the reference.

@@ -1,7 +1,7 @@
 ---
 title: "sentinel-config"
 doc-id: "mb-967f5148"
-updated: "2026-12-13"
+updated: "2026-12-26"
 ---
 # Sentinel Configuration
 
@@ -27,10 +27,10 @@ updated: "2026-12-13"
 
 | Step | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
-| 11 — Init | High | Wired (Phase B): invocation and gate-proof in `b11-build-plan` and `b11-config`; also `b11-reference` item 26 | SKILL.md §1 | |
-| 12 — Build notes: full task list | Medium | Wired (Phase B): invocation and gate-proof in `b12-build-plan` | SKILL.md §1 | |
-| 14 — Build notes: plan-ceo-review | Medium | Wired (Phase B): invocation and gate-proof in `b14-build-plan` | SKILL.md §1 | |
-| 15 — Build notes: plan-eng-review | High | Wired (Phase B): invocation and gate-proof in `b15-build-plan` | SKILL.md §1 | |
+| 11 — Init | High | Wired (Phase B): invocation and gate-proof in `b11-config` | SKILL.md §1 | |
+| 12 — Build notes: full task list | Medium | Wired (Phase B): invocation and gate-proof in `b12-config` | SKILL.md §1 | |
+| 14 — Build notes: plan-ceo-review | Medium | Wired (Phase B): invocation and gate-proof in `b14-config` | SKILL.md §1 | |
+| 15 — Build notes: plan-eng-review | High | Wired (Phase B): invocation and gate-proof in `b15-config` | SKILL.md §1 | |
 | 16 — Domain model | Low/Medium | Wired: invocation item 7 and gate-proof item 9 of `b16-reference` | SKILL.md §1 | |
 | 17 — Data tables | High | Wired (Phase C): invocation and gate-proof in `c17-reference` item 19 | SKILL.md §1 | |
 | 19 — Tickets | Medium | Wired (Phase C): invocation and gate-proof in `c19-reference` item 13 | SKILL.md §1 | |
