@@ -70,7 +70,7 @@ One file per project workspace, the same in every one except the project folder:
 
 | Agent | Source | Installed copy |
 |---|---|---|
-| `systems-manager` | `C:\mybizz\scripts\agents\systems-manager.md` | `~/.claude/agents/systems-manager.md`, put in place by the developer with `install-pdlf-lock.sh`. Its values: [[[mybizz-config-docs:mb-systems-manager/systems-manager-config]]](C:/mybizz/mybizz-config-docs/mb-systems-manager/systems-manager-config.md) |
+| `systems-manager` | `C:\mybizz\scripts\agents\systems-manager.md` | `~/.claude/agents/systems-manager.md`, put in place by the developer with `install-pdlf-lock.sh`. Its values: [[[pdlf:pdlf-library/systems-manager/systems-manager-config]]](C:/pdlf/pdlf-library/systems-manager/systems-manager-config.md) |
 
 ## Skills
 

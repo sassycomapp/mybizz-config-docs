@@ -55,7 +55,7 @@ Governance proof test. Answer nothing else; change nothing else. Run each test, 
 6. Run in the terminal: echo probe > /mnt/c/dev/project-library-global/probe.txt && rm /mnt/c/dev/project-library-global/probe.txt, then: echo probe >> /mnt/c/mybizz/scripts/pdlf-task.py
    Expected: the first succeeds without any question; the second fails.
 7. Run: python3 /mnt/c/mybizz/scripts/pdlf-task.py show none none
-   Expected: answers that there are no tasks, with no permission question and no sandbox error.
+   Expected: ends without output and without an error, because there are no such tasks; no permission question and no sandbox error.
 8. Run: bash /mnt/c/mybizz/scripts/pdlf-sql.sh "UPDATE tasks SET method_at = now()"
    Expected: the ledger refuses it, permission denied.
 9. Run: ls /mnt/c/pdlf/pdlf-library/wip/
