@@ -1,7 +1,7 @@
 ---
 title: "doc-check-config"
 doc-id: "mb-e7e60242"
-updated: "2026-12-13"
+updated: "2026-12-28"
 ---
 # mb-doc-check — Configuration
 
@@ -28,7 +28,7 @@ Canonical current-state record of the `mb-doc-check` program. Agent-facing. What
 | How it runs | — | As a git `pre-commit` hook in each of the covered repositories listed in [[[mybizz-os-docs:operating-procedures/commit-all-repositories]]](C:/mybizz/mybizz-os-docs/operating-procedures/commit-all-repositories.md): `python3 /mnt/c/mybizz/scripts/mb-doc-check.py hook`. A commit made in WSL runs it; a commit made from a Windows program does not | [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) | |
 | Failure behavior | — | If the program itself fails with an internal error, it prints "skipped because of an internal problem" and lets the commit through. A bug never blocks work. The skipped documents are corrected at their next commit | `mb-doc-check.py` at `20afe8c` | |
 | Network and GBrain | — | None, except two commands: `sources-check` calls the `gbrain` command, and `slug-selftest` runs GBrain's own page-name function with `bun` | `mb-doc-check.py` at `20afe8c` | |
-| Tests | — | 150 automated tests (Python `unittest`), stored in `mybizz-config-docs\mb-doc-check\tests` and run with `bash /mnt/c/mybizz/mybizz-config-docs/mb-doc-check/tests/run-tests.sh`. It ends with `OK` | live run | |
+| Tests | — | 156 automated tests (Python `unittest`), stored in `mybizz-config-docs\mb-doc-check\tests` and run with `bash /mnt/c/mybizz/mybizz-config-docs/mb-doc-check/tests/run-tests.sh`. It ends with `OK` | live run | |
 
 ## Settings — covered repositories
 
@@ -94,6 +94,7 @@ Not covered: the code repositories, the Anvil clone and the memory governor's fo
 | A link you just typed names a source that is not in `mb-doc-check.sources` | Stopped, as a link that points to no document |
 | A link you just typed names several documents | Stopped; the message lists the exact `[[source-id:name]]` links you can write |
 | Damaged frontmatter | Stopped; the message names the file |
+| A new or renamed document is called `schema.md`, `readme.md`, `index.md`, `log.md` or `resolver.md`, in capitals or not | Stopped, because GBrain skips such names; the message gives the name to use, with the folder's name in front. Hidden folders are left alone |
 | A commit deletes documents and adds new ones at once, and links point to a deleted one | Stopped, because the program cannot tell a rename from a deletion. `MB_DELETE_OK=1` overrides it |
 | The only difference in a staged document is its `updated` date | The document is put back exactly as committed; the message says "NOTHING TO COMMIT" |
 

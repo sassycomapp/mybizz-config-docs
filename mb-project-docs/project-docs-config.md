@@ -1,7 +1,7 @@
 ---
 title: "project-docs-config"
 doc-id: "mb-f7c435e5"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # mb-project-docs — Config
 
@@ -54,7 +54,7 @@ updated: "2026-12-26"
 | `{slug}-config.md` | documentation repository root | same | source Steps 2, 5, 7 | — |
 | `{slug}-reference.md` | same, then its body is copied over the agent file and the file deleted | same | source Steps 5, 7 | — |
 | `{slug}-explainer.md` | documentation repository root | same | source Steps 2, 5, 7 | — |
-| `README.md` | documentation repository root | same | source Step 5 | — |
+| `{folder}-readme.md` | documentation repository root | same | source Step 5 | — |
 | `AGENTS.md` / `agents.md` | written only by the developer's terminal line; never by the agent | same | source Step 7, hard rule 5 | — |
 
 ## Dependencies

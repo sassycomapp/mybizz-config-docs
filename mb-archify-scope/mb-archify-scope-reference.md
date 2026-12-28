@@ -1,7 +1,7 @@
 ---
 title: "mb-archify-scope-reference"
 doc-id: "mb-09517645"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 
 # mb-archify-scope — Reference
@@ -43,7 +43,7 @@ change spec and installed copy together.
    from the intent paragraph or the source. Drop any question where a different
    answer would produce the same picture. *Completion: every asked question
    changed the plan.*
-3. **Context** — identify the source material (project `README.md`, local
+3. **Context** — identify the source material (project `{folder}-readme.md`, local
    `AGENTS.md`, the Archify skill, the target document — only what the task
    requires). Record which source fact is the load-bearing claim, where it
    lives, and what must be preserved exactly: product names, identifiers,

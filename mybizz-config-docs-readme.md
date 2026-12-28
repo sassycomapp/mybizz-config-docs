@@ -1,7 +1,7 @@
 ---
 title: "README"
 doc-id: "mb-46a3cb92"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # mybizz-config-docs — README
 
