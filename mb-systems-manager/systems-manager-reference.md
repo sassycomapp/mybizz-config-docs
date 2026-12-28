@@ -7,6 +7,8 @@ doc-id: "mb-6dc4bc43"
 
 What the Systems Manager does, in order. Agent-facing. Fixed values: [[[mybizz-config-docs:mb-systems-manager/systems-manager-config]]](C:/mybizz/mybizz-config-docs/mb-systems-manager/systems-manager-config.md). What it is and why: [[[mybizz-config-docs:mb-systems-manager/systems-manager-explainer]]](C:/mybizz/mybizz-config-docs/mb-systems-manager/systems-manager-explainer.md). Read [[[mybizz-config-docs:mb-systems-manager/systems-manager-learnings]]](C:/mybizz/mybizz-config-docs/mb-systems-manager/systems-manager-learnings.md) in full first.
 
+Every `pdlf-task.py` and `pdlf-sql.sh` command is run as a command of its own, exactly as written: no `cd`, no variable, no pipe or redirect, nothing joined to it. Written otherwise, it stays in the sandbox and cannot reach the ledger.
+
 ## Part 1: Map
 
 The orchestrator names the project, the run, the step and, in the build loop, the ticket.

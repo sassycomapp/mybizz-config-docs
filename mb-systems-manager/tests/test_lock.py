@@ -7,7 +7,7 @@ import datetime, glob, importlib.util, json, os, shutil, subprocess, sys, tempfi
 
 import yaml
 
-SCRIPTS = "/mnt/c/mybizz/scripts"
+SCRIPTS = os.environ.get("MB_SCRIPTS", "/mnt/c/mybizz/scripts")      # another folder, to test programs not yet in place
 BIN = sorted(glob.glob("/usr/lib/postgresql/*/bin"))[-1]
 sys.dont_write_bytecode = True
 SCHEMA = """
@@ -148,6 +148,7 @@ class Lock(unittest.TestCase):
             f.write(text)
 
     def verdicts(self, sheet=None, method=True, quality=True):
+        self.good(self.run_as("work", "main", "check", sheet or self.sheet))
         sheet, text = sheet or self.sheet, open(self.out, encoding="utf-8").read()
         looks = self.sheets.check_work(self.sheets.read_sheet(sheet))[1]
         if method:
@@ -258,6 +259,10 @@ class Lock(unittest.TestCase):
     def test_a_verdict_needs_reading_and_answers(self):
         self.started(); self.worked()
         v = self.file("v.yaml", {"findings": [], "answers": []})
+        self.refused(self.run_as("lead/sm2", "systems-manager", "method", self.sheet, v), "evidence check has not passed")
+        self.good(self.run_as("work", "main", "check", self.sheet))
+        code, said = self.run_as("lead", "main", "show", "mb-1-fda", "app1", "33")
+        self.assertIn("session work since 20", said)
         self.refused(self.run_as("lead/sm2", "systems-manager", "method", self.sheet, v), "did not open the finished work")
         self.saw("lead/sm2", open(self.out).read())
         self.refused(self.run_as("lead/sm2", "systems-manager", "method", self.sheet, v), "no answer with its source")
@@ -306,6 +311,24 @@ class Lock(unittest.TestCase):
         misled = self.agent("CREATE TEMP TABLE tasks AS SELECT p.slug AS project_slug, 'app1'::text AS run, '33'::text AS step_number, "
                             "''::text AS ticket, 'complete'::text AS status FROM projects p; UPDATE steps SET status = 'complete' WHERE step_number = '33'")
         self.assertIn("LOCK", misled.stderr + misled.stdout)
+
+    def test_work_sent_together_with_the_start(self):
+        # Claude Code stamps every command of one message with one moment; and a memory cleared before the start does not matter
+        self.recorded()
+        self.saw("work", "earlier work"); self.add("work", {"type": "system", "subtype": "compact_boundary"})
+        self.used("work", "Bash", {"command": f"python3 {SCRIPTS}/pdlf-task.py start {self.sheet}"})
+        with open(f"{self.records}/p/work.jsonl", encoding="utf-8") as f:
+            moment = json.loads(f.readlines()[-1])["timestamp"]
+        with open(f"{self.records}/p/work.jsonl", "a", encoding="utf-8") as f:
+            for kind, block in (("user", {"type": "tool_result", "content": self.rule_text()}),
+                                ("assistant", {"type": "tool_use", "name": "Write", "input": {"file_path": self.out}})):
+                f.write(json.dumps({"type": kind, "timestamp": moment, "message": {"content": [block]}}) + "\n")
+        with open(self.out, "w", encoding="utf-8") as f:
+            f.write("# Result\n\nThis is the finished result of the test task, long enough to tell apart.\n")
+        env = dict(os.environ, CLAUDE_CODE_SESSION_ID="work", MB_SESSION_RECORDS=self.records, MB_LEDGER_TEST=json.dumps(self.command("pdlf_checker")))
+        run = subprocess.run([sys.executable, f"{SCRIPTS}/pdlf-task.py", "start", self.sheet], capture_output=True, text=True, env=env)
+        self.assertEqual(run.returncode, 0, run.stdout)
+        self.good(self.run_as("work", "main", "check", self.sheet))
 
     def test_steps_closed_before_the_lock_and_entries(self):
         self.psql("postgres", "ALTER TABLE steps DISABLE TRIGGER steps_guard; INSERT INTO steps (project_slug, step_number, run, status) VALUES ('mb-1-fda','22','app1','complete'); ALTER TABLE steps ENABLE TRIGGER steps_guard")

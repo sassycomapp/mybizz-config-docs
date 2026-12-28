@@ -3,7 +3,7 @@
 Read-only on every real file. Run: python3 test_tools.py"""
 import importlib.util, json, os, shutil, subprocess, sys, tempfile, unittest
 sys.dont_write_bytecode = True
-SCRIPTS = "/mnt/c/mybizz/scripts"
+SCRIPTS = os.environ.get("MB_SCRIPTS", "/mnt/c/mybizz/scripts")
 RULES = "/mnt/c/dev/project-library-global/"
 
 
