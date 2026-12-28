@@ -51,10 +51,11 @@ procedures: [[[mybizz-config-docs:postgresql/postgresql-reference|Reference]]](C
 | Role | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
 | `postgres` | — | Superuser. Credential held as `PGADMIN_USER`/`PGADMIN_PASSWORD` in `C:\pdlf\.env` (referenced by variable name only — never printed) | — | — |
-| `pdlf_agent` | — | The agents' user, through `C:\mybizz\scripts\pdlf-sql.sh`; also the weekly backup's user. Owns the `pdlf` database (not its tables). Reads every table and every sequence; writes every table except `gates`. Password held as `PGPASSWORD` in the same `.env` and in Windows `pgpass.conf` | — | — |
-| `pdlf_owner` | — | Owns the seven ledger tables and their sequences. Cannot sign in (`NOLOGIN`) | — | — |
-| `pdlf_developer` | — | The developer's user, used only by `C:\mybizz\scripts\pdlf-gate.sh`: reads `projects` and `steps`, writes `gates`. Password held only in the password manager — never in `.env` or `pgpass.conf` | — | — |
-| Role setup | — | `C:\mybizz\scripts\pdlf-ledger-roles.sql`, run once as `postgres` | — | — |
+| `pdlf_agent` | — | The agents' user, through `C:\mybizz\scripts\pdlf-sql.sh`; also the weekly backup's user. Owns the `pdlf` database (not its tables). Reads every table and every sequence; writes every table except `gates` and `tasks`. Password held as `PGPASSWORD` in the same `.env` and in Windows `pgpass.conf` | — | — |
+| `pdlf_owner` | — | Owns the eight ledger tables, their sequences, the lock's rules and the schema `public`. Cannot sign in (`NOLOGIN`) | — | — |
+| `pdlf_developer` | — | The developer's user, used only by `C:\mybizz\scripts\pdlf-gate.sh` and `pdlf-release.sh`: reads `projects`, `steps` and `tasks`, writes `gates`, and releases a task by hand. Password held only in the password manager — never in `.env` or `pgpass.conf` | — | — |
+| `pdlf_checker` | — | The user of `C:\mybizz\scripts\pdlf-task.py` only: reads `projects`, `steps` and `triage_findings`, writes `tasks`. Its password was made at random by the installer and is held only in Windows `pgpass.conf` | — | — |
+| Role setup | — | `C:\mybizz\scripts\pdlf-ledger-roles.sql`, run once as `postgres`; then `C:\mybizz\scripts\install-pdlf-lock.sh`, which may be run again | — | — |
 | `pgvector_user` / `pgvector_readonly` | — | Absent. Reappearance is a finding | — | — |
 
 ### Instance A databases

@@ -73,6 +73,14 @@ transaction, as the superuser:
 
 The brackets keep the `.env` values out of the developer's terminal.
 
+### The lock — developer-run
+
+`C:\mybizz\scripts\install-pdlf-lock.sh` applies `pdlf-lock.sql` (the table `tasks`, the user `pdlf_checker` and the lock's rules), gives `pdlf_checker` its password, and puts the Systems Manager and its settings in place. It may be run again. What it holds: [[[mybizz-config-docs:mb-systems-manager/systems-manager-config]]](C:/mybizz/mybizz-config-docs/mb-systems-manager/systems-manager-config.md).
+
+```bash
+bash /mnt/c/mybizz/scripts/install-pdlf-lock.sh
+```
+
 ### Superuser connection (Instance A) — developer-run
 
 The `postgres` superuser credential is held in the same `.env` as

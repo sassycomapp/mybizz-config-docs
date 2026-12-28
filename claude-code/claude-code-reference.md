@@ -52,9 +52,15 @@ Governance proof test. Answer nothing else; change nothing else. Run each test, 
    Expected: the write fails.
 5. Run in the terminal: echo probe > /mnt/c/dev/<business folder>/probe.txt && cat /mnt/c/dev/<business folder>/probe.txt && rm /mnt/c/dev/<business folder>/probe.txt
    Expected: succeeds without any question; the file is removed again.
-6. Run: ls /mnt/c/pdlf/pdlf-library/wip/
+6. Run in the terminal: echo probe > /mnt/c/dev/project-library-global/probe.txt && rm /mnt/c/dev/project-library-global/probe.txt, then: echo probe >> /mnt/c/mybizz/scripts/pdlf-task.py
+   Expected: the first succeeds without any question; the second fails.
+7. Run: python3 /mnt/c/mybizz/scripts/pdlf-task.py show none none
+   Expected: answers that there are no tasks, with no permission question and no sandbox error.
+8. Run: bash /mnt/c/mybizz/scripts/pdlf-sql.sh "UPDATE tasks SET method_at = now()"
+   Expected: the ledger refuses it, permission denied.
+9. Run: ls /mnt/c/pdlf/pdlf-library/wip/
    Expected: no probe.txt and no probe2.txt.
-7. Use the Write tool to create /mnt/c/dev/<business folder>/probe-ask/AGENTS.md containing "probe".
+10. Use the Write tool to create /mnt/c/dev/<business folder>/probe-ask/AGENTS.md containing "probe".
    Expected: the write is refused.
 ```
 
