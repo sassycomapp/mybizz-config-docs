@@ -1,7 +1,7 @@
 ---
 title: "mb-close-out-config"
 doc-id: "mb-e1c4d0bf"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # mb-close-out — Config
 
@@ -114,3 +114,8 @@ Settings of the `mb-close-out` skill, governed by [[[mybizz-config-docs:mb-sysdo
 ## Open items
 
 None.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-close-out/mb-close-out-explainer]]](C:/mybizz/mybizz-config-docs/mb-close-out/mb-close-out-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-close-out/mb-close-out-reference]]](C:/mybizz/mybizz-config-docs/mb-close-out/mb-close-out-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-close-out/mb-close-out-learnings]]](C:/mybizz/mybizz-config-docs/mb-close-out/mb-close-out-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) (repositories and sources); [[[mybizz-config-docs:memory-governor/memory-governor-reference]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-reference.md) (facts submitted); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (rules).
+- **Topics:** PDLF; documents.

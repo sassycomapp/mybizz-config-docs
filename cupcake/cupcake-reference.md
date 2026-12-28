@@ -1,7 +1,7 @@
 ---
 title: "cupcake-reference"
 doc-id: "mb-e79d3d01"
-updated: "2026-12-25"
+updated: "2026-12-28"
 ---
 # Cupcake — Reference
 
@@ -243,3 +243,8 @@ developer-run; Read/Glob/Grep tools are unaffected by text-match guards.
 - Do not create a `.cupcake` skeleton in any project folder; every project
   evaluates through the fallback home.
 - Do not set `failMode` to `open` anywhere.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:cupcake/cupcake-explainer]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-explainer.md) (what the system is and why); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (current state); [[[mybizz-config-docs:cupcake/cupcake-learnings]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-learnings.md) (what differs and why); [[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md) (the harness it guards); [[[mybizz-config-docs:opencode/opencode-config]]](C:/mybizz/mybizz-config-docs/opencode/opencode-config.md) (the other harness).
+- **Topics:** security; PDLF.

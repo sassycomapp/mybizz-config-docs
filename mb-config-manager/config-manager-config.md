@@ -1,7 +1,7 @@
 ---
 title: "config-manager-config"
 doc-id: "mb-48323f1a"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # mb-config-manager — Configuration
 
@@ -61,3 +61,8 @@ State of the configuration-management agent. Standard:
 ## Open items
 
 None.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-config-manager/config-manager-explainer]]](C:/mybizz/mybizz-config-docs/mb-config-manager/config-manager-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-config-manager/config-manager-reference]]](C:/mybizz/mybizz-config-docs/mb-config-manager/config-manager-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-config-manager/config-manager-learnings]]](C:/mybizz/mybizz-config-docs/mb-config-manager/config-manager-learnings.md) (what differs and why); [[[mybizz-config-docs:mb-sysdoc-creator/doc-suite-specification]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/doc-suite-specification.md) (the document suite standard).
+- **Topics:** PDLF; documents.

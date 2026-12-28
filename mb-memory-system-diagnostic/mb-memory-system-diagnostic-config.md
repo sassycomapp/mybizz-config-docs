@@ -1,7 +1,7 @@
 ---
 title: "mb-memory-system-diagnostic-config"
 doc-id: "mb-2b9404b5"
-updated: "2026-12-15"
+updated: "2026-12-28"
 ---
 # mb-memory-system-diagnostic — Configuration
 
@@ -102,3 +102,8 @@ component's own config suite (`gbrain-config.md`, `memory-governor-config.md`,
 ## Open items
 
 None.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-memory-system-diagnostic/mb-memory-system-diagnostic-explainer]]](C:/mybizz/mybizz-config-docs/mb-memory-system-diagnostic/mb-memory-system-diagnostic-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-memory-system-diagnostic/mb-memory-system-diagnostic-reference]]](C:/mybizz/mybizz-config-docs/mb-memory-system-diagnostic/mb-memory-system-diagnostic-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-memory-system-diagnostic/mb-memory-system-diagnostic-learnings]]](C:/mybizz/mybizz-config-docs/mb-memory-system-diagnostic/mb-memory-system-diagnostic-learnings.md) (what differs and why); [[[mybizz-config-docs:memory-governor/memory-governor-reference]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-reference.md) (the governor); [[[mybizz-config-docs:gbrain/gbrain-reference]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-reference.md) (GBrain checks); [[[mybizz-os-docs:os-reference-docs/memory-master-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md) (how the memory parts fit).
+- **Topics:** database; testing.

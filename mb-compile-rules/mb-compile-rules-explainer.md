@@ -1,7 +1,7 @@
 ---
 title: "mb-compile-rules-explainer"
 doc-id: "mb-3c93f17d"
-updated: "2026-10-23"
+updated: "2026-12-28"
 ---
 # mb-compile-rules — Explainer
 
@@ -129,3 +129,8 @@ the sanctioned door, and its gates are the review.
 canonical source `C:\mybizz\mb-compile-rules\mb-compile-rules.md` (the
 authoritative procedure). System context:
 [[[mybizz-config-docs:cupcake/cupcake-explainer|Mechanical Policy Enforcement for AI Coding Agents]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-explainer.md).*
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-compile-rules/mb-compile-rules-config]]](C:/mybizz/mybizz-config-docs/mb-compile-rules/mb-compile-rules-config.md) (current state); [[[mybizz-config-docs:mb-compile-rules/mb-compile-rules-reference]]](C:/mybizz/mybizz-config-docs/mb-compile-rules/mb-compile-rules-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-compile-rules/mb-compile-rules-learnings]]](C:/mybizz/mybizz-config-docs/mb-compile-rules/mb-compile-rules-learnings.md) (what differs and why); [[[mybizz-config-docs:cupcake/cupcake-reference]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-reference.md) (how rules load); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (rules state).
+- **Topics:** security; PDLF.

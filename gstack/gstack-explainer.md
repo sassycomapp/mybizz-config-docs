@@ -1,7 +1,7 @@
 ---
 title: "gstack-explainer"
 doc-id: "mb-b80e9856"
-updated: "2026-10-22"
+updated: "2026-12-28"
 ---
 # GStack Explainer
 
@@ -144,3 +144,8 @@ cross-component reference, not a membership statement.
 [[[mybizz-config-docs:gstack/gstack-reference|GStack Reference]]](C:/mybizz/mybizz-config-docs/gstack/gstack-reference.md) (execution),
 [[[mybizz-config-docs:gstack/gstack-learnings|GStack Learnings]]](C:/mybizz/mybizz-config-docs/gstack/gstack-learnings.md) (differences). Cross-component
 framing: [[[mybizz-os-docs:os-reference-docs/memory-master-explainer|Master Explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md).*
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:gstack/gstack-config]]](C:/mybizz/mybizz-config-docs/gstack/gstack-config.md) (current state); [[[mybizz-config-docs:gstack/gstack-reference]]](C:/mybizz/mybizz-config-docs/gstack/gstack-reference.md) (procedures and commands); [[[mybizz-config-docs:gstack/gstack-learnings]]](C:/mybizz/mybizz-config-docs/gstack/gstack-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md) (the harness); [[[mybizz-config-docs:opencode/opencode-config]]](C:/mybizz/mybizz-config-docs/opencode/opencode-config.md) (the other harness).
+- **Topics:** PDLF; testing.

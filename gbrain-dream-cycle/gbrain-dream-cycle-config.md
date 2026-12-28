@@ -1,7 +1,7 @@
 ---
 title: "gbrain-dream-cycle-config"
 doc-id: "mb-c6df61ed"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # GBrain Dream Cycle — Configuration
 
@@ -57,3 +57,8 @@ Models section).
 ## Open items
 
 None.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:gbrain-dream-cycle/gbrain-dream-cycle-explainer]]](C:/mybizz/mybizz-config-docs/gbrain-dream-cycle/gbrain-dream-cycle-explainer.md) (what the system is and why); [[[mybizz-config-docs:gbrain-dream-cycle/gbrain-dream-cycle-reference]]](C:/mybizz/mybizz-config-docs/gbrain-dream-cycle/gbrain-dream-cycle-reference.md) (procedures and commands); [[[mybizz-config-docs:gbrain-dream-cycle/gbrain-dream-cycle-learnings]]](C:/mybizz/mybizz-config-docs/gbrain-dream-cycle/gbrain-dream-cycle-learnings.md) (what differs and why); [[[mybizz-config-docs:gbrain/gbrain-config]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-config.md) (GBrain state); [[[mybizz-os-docs:os-reference-docs/memory-master-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md) (how the memory parts fit).
+- **Topics:** documents; database.

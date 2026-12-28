@@ -1,7 +1,7 @@
 ---
 title: "gstack-learnings"
 doc-id: "mb-560c62ee"
-updated: "2026-10-22"
+updated: "2026-12-28"
 ---
 # GStack — Learnings
 
@@ -16,3 +16,8 @@ Read in full before any research, examination or proposal for this system.
 | L4 | Bun is 1.3.14; GStack is tested on 1.4.2 (setup warning). Not upgraded, by developer decision; setup and build completed on 1.3.14. | The developer keeps the runtime unchanged on a low-resource PC; the warning is informational and the install is functional. | setup output, developer-verified 2026-10-22 |
 | L5 | Docker is not installed, by developer decision (low PC resources); `/cso` runs its static audit; the qualified CSO reproduction images are unavailable. Podman is the preferred container tool if one is ever added. | The static audit covers daily use; the developer chose the trade-off knowingly. | developer-verified 2026-10-22 |
 | L6 | GStack is pinned for PDLF at upstream `c580561` (`1.91.164.0`); never upgraded without the developer's decision. | PDLF scoped its phases against this source; an upgrade would change skill behaviour mid-pipeline. | developer decision, 2026-10-22 |
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:gstack/gstack-explainer]]](C:/mybizz/mybizz-config-docs/gstack/gstack-explainer.md) (what the system is and why); [[[mybizz-config-docs:gstack/gstack-config]]](C:/mybizz/mybizz-config-docs/gstack/gstack-config.md) (current state); [[[mybizz-config-docs:gstack/gstack-reference]]](C:/mybizz/mybizz-config-docs/gstack/gstack-reference.md) (procedures and commands).
+- **Topics:** PDLF; testing.

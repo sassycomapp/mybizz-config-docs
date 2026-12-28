@@ -1,7 +1,7 @@
 ---
 title: "mb-submit-memory-explainer"
 doc-id: "mb-91eb637f"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # mb-submit-memory — Explainer
 
@@ -167,3 +167,8 @@ skill's `SKILL.md` (authoritative procedure). The gate's own suite:
 [[[mybizz-config-docs:memory-governor/memory-governor-config|Memory Governor Configuration]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-config.md) with its `-reference.md`
 and `-explainer.md`. The full memory-system map:
 [[[mybizz-os-docs:os-reference-docs/memory-master-explainer|Master Explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md).*
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-submit-memory/mb-submit-memory-config]]](C:/mybizz/mybizz-config-docs/mb-submit-memory/mb-submit-memory-config.md) (current state); [[[mybizz-config-docs:mb-submit-memory/mb-submit-memory-reference]]](C:/mybizz/mybizz-config-docs/mb-submit-memory/mb-submit-memory-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-submit-memory/submit-memory-learnings]]](C:/mybizz/mybizz-config-docs/mb-submit-memory/submit-memory-learnings.md) (what differs and why); [[[mybizz-config-docs:memory-governor/memory-governor-config]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-config.md) (the governor); [[[mybizz-config-docs:gbrain/gbrain-config]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-config.md) (GBrain); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (rules).
+- **Topics:** database; PDLF.

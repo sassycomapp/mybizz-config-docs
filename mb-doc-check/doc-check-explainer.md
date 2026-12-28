@@ -1,7 +1,7 @@
 ---
 title: "doc-check-explainer"
 doc-id: "mb-632b78c3"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # mb-doc-check — Explainer
 
@@ -69,3 +69,8 @@ At every commit the program looks at two pictures of the repository: the committ
 - After every GBrain upgrade, run `slug-selftest`.
 - When a commit is stopped, read the message, fix the named line and commit again.
 - Add a new repository by following the steps in [[[mybizz-config-docs:mb-doc-check/doc-check-reference]]](C:/mybizz/mybizz-config-docs/mb-doc-check/doc-check-reference.md).
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-doc-check/doc-check-config]]](C:/mybizz/mybizz-config-docs/mb-doc-check/doc-check-config.md) (current state); [[[mybizz-config-docs:mb-doc-check/doc-check-reference]]](C:/mybizz/mybizz-config-docs/mb-doc-check/doc-check-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-doc-check/doc-check-learnings]]](C:/mybizz/mybizz-config-docs/mb-doc-check/doc-check-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/documentation-linking-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/documentation-linking-explainer.md) (linking between documents); [[[mybizz-os-docs:operating-procedures/commit-all-repositories]]](C:/mybizz/mybizz-os-docs/operating-procedures/commit-all-repositories.md) (the commit procedure).
+- **Topics:** documents.

@@ -1,7 +1,7 @@
 ---
 title: "sysdoc-creator-explainer"
 doc-id: "mb-1b1e5218"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # sysdoc-creator — Explainer
 
@@ -111,3 +111,8 @@ never installs, upgrades or updates any system.
   the reference's body-hash check.
 - Grants are requested when a destination becomes confirmable, before drafts —
   never self-issued, never worked around.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-sysdoc-creator/sysdoc-creator-config]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/sysdoc-creator-config.md) (current state); [[[mybizz-config-docs:mb-sysdoc-creator/sysdoc-creator-reference]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/sysdoc-creator-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-sysdoc-creator/sysdoc-creator-learnings]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/sysdoc-creator-learnings.md) (what differs and why); [[[mybizz-config-docs:mb-sysdoc-creator/doc-suite-specification]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/doc-suite-specification.md) (the document suite standard); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) (repositories and sources).
+- **Topics:** documents.

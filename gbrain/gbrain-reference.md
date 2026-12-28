@@ -1,7 +1,7 @@
 ---
 title: "gbrain-reference"
 doc-id: "mb-bb4cbd8d"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # GBrain — Reference: Commands, Mechanics, Incidents, Troubleshooting
 
@@ -513,3 +513,8 @@ opencode web --hostname 0.0.0.0
 - Do not leave `sources.default` naming a source that does not exist — every sync then fails.
 - Do not remove `memory-governor-code` before the facts stored in it are understood.
 - Do not re-enable the `gbrain autopilot` schedule or put the dream cycle on a scheduler — autopilot is off by decision; the dream cycle runs by hand weekly, after the weekly backup, through the memory diagnostic ([[[mybizz-config-docs:gbrain-dream-cycle/gbrain-dream-cycle-config|Dream Cycle Configuration]]](C:/mybizz/mybizz-config-docs/gbrain-dream-cycle/gbrain-dream-cycle-config.md)).
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:gbrain/gbrain-explainer]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-explainer.md) (what the system is and why); [[[mybizz-config-docs:gbrain/gbrain-config]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-config.md) (current state); [[[mybizz-config-docs:gbrain/gbrain-learnings]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/memory-master-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md) (how the memory parts fit); [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) (repositories and sources); [[[mybizz-config-docs:postgresql/postgresql-config]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-config.md) (the database).
+- **Topics:** documents; database.

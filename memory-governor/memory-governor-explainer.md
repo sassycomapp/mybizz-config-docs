@@ -1,7 +1,7 @@
 ---
 title: "memory-governor-explainer"
 doc-id: "mb-47216ab9"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # Memory Governor — Explainer
 
@@ -136,3 +136,8 @@ every promoted candidate kept outside the database.
 - **The brain default source is validated after governed writes**, because
   every governed write re-points it.
 - **The dream discipline is applied on every real dream run.**
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:memory-governor/memory-governor-config]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-config.md) (current state); [[[mybizz-config-docs:memory-governor/memory-governor-reference]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-reference.md) (procedures and commands); [[[mybizz-config-docs:memory-governor/memory-governor-learnings]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/memory-master-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md) (how the memory parts fit); [[[mybizz-config-docs:postgresql/postgresql-config]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-config.md) (the database); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (rules).
+- **Topics:** database; documents.

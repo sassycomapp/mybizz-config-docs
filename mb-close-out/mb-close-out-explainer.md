@@ -1,7 +1,7 @@
 ---
 title: "mb-close-out-explainer"
 doc-id: "mb-a72cf175"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # mb-close-out — Explainer
 
@@ -52,3 +52,8 @@ The design premise is that memory lives outside conversations. The session summa
 - The memory governor's API and worker must be running for the governed path: the queue-empty end condition and the landing record both depend on it.
 - The pointer documents — opening and closing, fact save and recall, daily ops — defer to this suite as the authoritative close-out procedure; they must keep pointing here.
 - Invocation stays explicit: outside a PDLF run, nothing may auto-trigger a close-out.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-close-out/mb-close-out-config]]](C:/mybizz/mybizz-config-docs/mb-close-out/mb-close-out-config.md) (current state); [[[mybizz-config-docs:mb-close-out/mb-close-out-reference]]](C:/mybizz/mybizz-config-docs/mb-close-out/mb-close-out-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-close-out/mb-close-out-learnings]]](C:/mybizz/mybizz-config-docs/mb-close-out/mb-close-out-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) (repositories and sources); [[[mybizz-config-docs:memory-governor/memory-governor-reference]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-reference.md) (facts submitted); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (rules).
+- **Topics:** PDLF; documents.

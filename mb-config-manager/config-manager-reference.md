@@ -1,7 +1,7 @@
 ---
 title: "config-manager-reference"
 doc-id: "mb-8ddcefac"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # mb-config-manager — Reference
 
@@ -46,3 +46,8 @@ kinds**. Never restate it here.
 - Do not commit; the developer runs commit-all.
 - Do not grant access to yourself; never work around a block.
 - Do not hold state about a system between runs.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-config-manager/config-manager-explainer]]](C:/mybizz/mybizz-config-docs/mb-config-manager/config-manager-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-config-manager/config-manager-config]]](C:/mybizz/mybizz-config-docs/mb-config-manager/config-manager-config.md) (current state); [[[mybizz-config-docs:mb-config-manager/config-manager-learnings]]](C:/mybizz/mybizz-config-docs/mb-config-manager/config-manager-learnings.md) (what differs and why); [[[mybizz-config-docs:mb-sysdoc-creator/doc-suite-specification]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/doc-suite-specification.md) (the document suite standard).
+- **Topics:** PDLF; documents.

@@ -1,7 +1,7 @@
 ---
 title: "project-docs-reference"
 doc-id: "mb-6950e749"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # mb-project-docs — Reference
 
@@ -103,3 +103,8 @@ Hand the exact line to the developer. Never run it. No grant exists for Git.
 - Do not regenerate the explainer.
 - Do not put a rule in config or a reason in the reference.
 - Do not use Git to change anything.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-project-docs/project-docs-explainer]]](C:/mybizz/mybizz-config-docs/mb-project-docs/project-docs-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-project-docs/project-docs-config]]](C:/mybizz/mybizz-config-docs/mb-project-docs/project-docs-config.md) (current state); [[[mybizz-config-docs:mb-project-docs/project-docs-learnings]]](C:/mybizz/mybizz-config-docs/mb-project-docs/project-docs-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) (repositories and sources).
+- **Topics:** documents; PDLF.

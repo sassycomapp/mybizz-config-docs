@@ -1,7 +1,7 @@
 ---
 title: "opencode-config"
 doc-id: "mb-c7616d53"
-updated: "2026-12-12"
+updated: "2026-12-28"
 ---
 # OpenCode Configuration
 
@@ -123,3 +123,8 @@ GBrain's own settings and version live in the gbrain suite: [[[mybizz-config-doc
 ## Open items
 
 None.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:opencode/opencode-explainer]]](C:/mybizz/mybizz-config-docs/opencode/opencode-explainer.md) (what the system is and why); [[[mybizz-config-docs:opencode/opencode-reference]]](C:/mybizz/mybizz-config-docs/opencode/opencode-reference.md) (procedures and commands); [[[mybizz-config-docs:opencode/opencode-learnings]]](C:/mybizz/mybizz-config-docs/opencode/opencode-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (rules enforced on the agent); [[[mybizz-config-docs:gbrain/gbrain-config]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-config.md) (GBrain access).
+- **Topics:** PDLF; AI and voice.

@@ -1,7 +1,7 @@
 ---
 title: "commit-all-config"
 doc-id: "mb-67ad2aee"
-updated: "2026-12-23"
+updated: "2026-12-28"
 ---
 # commit-all — Config
 
@@ -68,3 +68,8 @@ Settings of the `commit-all` script, governed by [[[mybizz-config-docs:mb-sysdoc
 ## Open items
 
 None.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:commit-all/commit-all-explainer]]](C:/mybizz/mybizz-config-docs/commit-all/commit-all-explainer.md) (what the system is and why); [[[mybizz-config-docs:commit-all/commit-all-reference]]](C:/mybizz/mybizz-config-docs/commit-all/commit-all-reference.md) (procedures and commands); [[[mybizz-config-docs:commit-all/commit-all-learnings]]](C:/mybizz/mybizz-config-docs/commit-all/commit-all-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) (repositories and sources); [[[mybizz-os-docs:operating-procedures/commit-all-repositories]]](C:/mybizz/mybizz-os-docs/operating-procedures/commit-all-repositories.md) (the commit procedure).
+- **Topics:** documents; PDLF.

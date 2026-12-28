@@ -1,7 +1,7 @@
 ---
 title: "gbrain-config"
 doc-id: "mb-b677b7b4"
-updated: "2026-12-15"
+updated: "2026-12-28"
 ---
 # GBrain — Configuration
 
@@ -259,3 +259,8 @@ re-decided per run.
 ## Open items
 
 None.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:gbrain/gbrain-explainer]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-explainer.md) (what the system is and why); [[[mybizz-config-docs:gbrain/gbrain-reference]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-reference.md) (procedures and commands); [[[mybizz-config-docs:gbrain/gbrain-learnings]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/memory-master-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md) (how the memory parts fit); [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) (repositories and sources); [[[mybizz-config-docs:postgresql/postgresql-config]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-config.md) (the database).
+- **Topics:** documents; database.

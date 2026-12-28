@@ -1,7 +1,7 @@
 ---
 title: "postgresql-config"
 doc-id: "mb-a8b414df"
-updated: "2026-12-15"
+updated: "2026-12-28"
 ---
 # PostgreSQL — Configuration
 
@@ -120,3 +120,8 @@ procedures: [[[mybizz-config-docs:postgresql/postgresql-reference|Reference]]](C
 ## Open items
 
 None.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:postgresql/postgresql-explainer]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-explainer.md) (what the system is and why); [[[mybizz-config-docs:postgresql/postgresql-reference]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-reference.md) (procedures and commands); [[[mybizz-config-docs:postgresql/postgresql-learnings]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-learnings.md) (what differs and why); [[[mybizz-config-docs:memory-governor/memory-governor-config]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-config.md) (one database user); [[[mybizz-config-docs:gbrain/gbrain-config]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-config.md) (GBrain database); [[[default:security-global/infrastructure/sec-database-access-control]]](C:/dev/project-library-global/security-global/infrastructure/sec-database-access-control.md) (role per database).
+- **Topics:** database; security.

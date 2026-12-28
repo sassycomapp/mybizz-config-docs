@@ -1,7 +1,7 @@
 ---
 title: "opencode-learnings"
 doc-id: "mb-cecab1e4"
-updated: "2026-10-31"
+updated: "2026-12-28"
 ---
 # OpenCode — Learnings
 
@@ -18,3 +18,8 @@ What differs from, or adds to, the standard in the MyBizz setup, and why. Read i
 | L7 | The plugin folder loads only `.js` files; the `plugin` config list accepts folder paths, and a file path in it is rejected. The MyBizz setup carries no `plugin` list entry and relies on folder auto-loading. | Prevents re-introducing a rejected `plugin` entry or a file the loader ignores. | Developer-stated correction; live global config |
 | L8 | This OpenCode version writes no plugin-load log lines; plugin checks are made inside OpenCode. | Prevents building verification on log lines that do not exist. | Developer-stated correction |
 | L9 | Bash runs `*: allow` for the Build agent — in the global config and in every app-repo config — with the 13 deny patterns kept; the Plan agent has bash `*: ask`. | `ask` prompted the developer before every command; Cupcake still guards writes, secrets, network, commits and gates. | live configs; developer decision |
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:opencode/opencode-explainer]]](C:/mybizz/mybizz-config-docs/opencode/opencode-explainer.md) (what the system is and why); [[[mybizz-config-docs:opencode/opencode-config]]](C:/mybizz/mybizz-config-docs/opencode/opencode-config.md) (current state); [[[mybizz-config-docs:opencode/opencode-reference]]](C:/mybizz/mybizz-config-docs/opencode/opencode-reference.md) (procedures and commands).
+- **Topics:** PDLF; AI and voice.

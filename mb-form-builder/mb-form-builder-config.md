@@ -1,7 +1,7 @@
 ---
 title: "mb-form-builder-config"
 doc-id: "mb-364826fa"
-updated: "2026-12-02"
+updated: "2026-12-28"
 ---
 
 # mb-form-builder — Configuration
@@ -75,3 +75,8 @@ procedure in
 1. The repository has no commit: the GBrain source shows 0 pages / never synced; the first commit-all assigns the spec's doc-id (frontmatter is title-only) and gives the source its first page.
 2. The installed skill enters OpenCode's skill catalog at the next session start; this session's catalog predates the install.
 3. Works (end to end): the first real run on a feature is developer-side (Reference §Checks).
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-form-builder/mb-form-builder-explainer]]](C:/mybizz/mybizz-config-docs/mb-form-builder/mb-form-builder-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-form-builder/mb-form-builder-reference]]](C:/mybizz/mybizz-config-docs/mb-form-builder/mb-form-builder-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-form-builder/mb-form-builder-learnings]]](C:/mybizz/mybizz-config-docs/mb-form-builder/mb-form-builder-learnings.md) (what differs and why); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (form rules); [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) (how forms are built); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (rules).
+- **Topics:** screens; PDLF.

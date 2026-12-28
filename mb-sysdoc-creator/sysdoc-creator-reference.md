@@ -1,7 +1,7 @@
 ---
 title: "sysdoc-creator-reference"
 doc-id: "mb-04e4093c"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # sysdoc-creator — Reference
 
@@ -57,3 +57,8 @@ restatement here.
 - Do not restate the skill's procedure in this suite; the canonical source is its only home.
 - Do not rename any of the four documents.
 - Do not commit — the developer runs commit-all.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-sysdoc-creator/sysdoc-creator-explainer]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/sysdoc-creator-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-sysdoc-creator/sysdoc-creator-config]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/sysdoc-creator-config.md) (current state); [[[mybizz-config-docs:mb-sysdoc-creator/sysdoc-creator-learnings]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/sysdoc-creator-learnings.md) (what differs and why); [[[mybizz-config-docs:mb-sysdoc-creator/doc-suite-specification]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/doc-suite-specification.md) (the document suite standard); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) (repositories and sources).
+- **Topics:** documents.

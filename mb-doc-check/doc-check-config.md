@@ -95,6 +95,8 @@ Not covered: the code repositories, the Anvil clone and the memory governor's fo
 | A link you just typed names several documents | Stopped; the message lists the exact `[[source-id:name]]` links you can write |
 | Damaged frontmatter | Stopped; the message names the file |
 | A new or renamed document is called `schema.md`, `readme.md`, `index.md`, `log.md` or `resolver.md`, in capitals or not | Stopped, because GBrain skips such names; the message gives the name to use, with the folder's name in front. Hidden folders are left alone |
+| A new document has no `## Links` section, or its section names no topic | Stopped; the message names the document and the rule. A document that is only renamed or moved is not new. The files that carry no Links section are left alone. The line `@links = required` in `mb-doc-check.sources` switches the check of the Links section on |
+| The `## Links` section of a new or changed document has a kind or topic that is not on the list, more than four topics, or stands twice | Stopped, when the fault was not there before |
 | A commit deletes documents and adds new ones at once, and links point to a deleted one | Stopped, because the program cannot tell a rename from a deletion. `MB_DELETE_OK=1` overrides it |
 | The only difference in a staged document is its `updated` date | The document is put back exactly as committed; the message says "NOTHING TO COMMIT" |
 
@@ -108,3 +110,8 @@ Problems that already existed before the commit are reported but never stop it.
 ## Open items
 
 None.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-doc-check/doc-check-explainer]]](C:/mybizz/mybizz-config-docs/mb-doc-check/doc-check-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-doc-check/doc-check-reference]]](C:/mybizz/mybizz-config-docs/mb-doc-check/doc-check-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-doc-check/doc-check-learnings]]](C:/mybizz/mybizz-config-docs/mb-doc-check/doc-check-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/documentation-linking-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/documentation-linking-explainer.md) (linking between documents); [[[mybizz-os-docs:operating-procedures/commit-all-repositories]]](C:/mybizz/mybizz-os-docs/operating-procedures/commit-all-repositories.md) (the commit procedure).
+- **Topics:** documents.

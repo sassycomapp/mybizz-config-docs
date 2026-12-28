@@ -1,7 +1,7 @@
 ---
 title: "sentinel-learnings"
 doc-id: "mb-90730783"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 
 # sentinel — Learnings
@@ -17,3 +17,8 @@ their own suites, not here.
 
 | ID | Learning | Why it holds | Source |
 |---|---|---|---|
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-sentinel-review/sentinel-explainer]]](C:/mybizz/mybizz-config-docs/mb-sentinel-review/sentinel-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-sentinel-review/sentinel-config]]](C:/mybizz/mybizz-config-docs/mb-sentinel-review/sentinel-config.md) (current state); [[[mybizz-config-docs:mb-sentinel-review/sentinel-reference]]](C:/mybizz/mybizz-config-docs/mb-sentinel-review/sentinel-reference.md) (procedures and commands).
+- **Topics:** security; PDLF.

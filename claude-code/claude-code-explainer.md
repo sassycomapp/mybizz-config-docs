@@ -1,6 +1,6 @@
 ---
 title: "claude-code-explainer"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-17d7736d"
 ---
 # Claude Code — Explainer
@@ -53,3 +53,8 @@ Claude Code is governed by its own built-in controls: permission rules in its se
 - Every skill PDLF calls is installed for Claude Code by `install-claude-skills.sh` and passes `verify-claude-skills.sh` before a PDLF run starts. A skill is linked, never copied, so OpenCode and Claude Code always run the same text.
 - `commit-all.sh` runs only while Claude is idle.
 - After any change to the controls, the governance proof test is run again in a new session.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md) (current state); [[[mybizz-config-docs:claude-code/claude-code-reference]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-reference.md) (procedures and commands); [[[mybizz-config-docs:claude-code/claude-code-learnings]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-learnings.md) (what differs and why); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (rules enforced on the agent); [[[mybizz-config-docs:postgresql/postgresql-reference]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-reference.md) (database access).
+- **Topics:** PDLF; AI and voice.

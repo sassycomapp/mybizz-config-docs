@@ -1,7 +1,7 @@
 ---
 title: "postgresql-explainer"
 doc-id: "mb-e4410ed0"
-updated: "2026-12-13"
+updated: "2026-12-28"
 ---
 # PostgreSQL — Explainer
 
@@ -142,3 +142,8 @@ credential files and `pgpass` stores, never in documents.
 [[[mybizz-config-docs:postgresql/postgresql-reference|Reference]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-reference.md) (commands and procedures),
 [[[mybizz-config-docs:postgresql/postgresql-learnings|Learnings]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-learnings.md) (what differs from the standard). The
 ledger contract: [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) (PDLF).*
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:postgresql/postgresql-config]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-config.md) (current state); [[[mybizz-config-docs:postgresql/postgresql-reference]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-reference.md) (procedures and commands); [[[mybizz-config-docs:postgresql/postgresql-learnings]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-learnings.md) (what differs and why); [[[mybizz-config-docs:memory-governor/memory-governor-config]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-config.md) (one database user); [[[mybizz-config-docs:gbrain/gbrain-config]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-config.md) (GBrain database); [[[default:security-global/infrastructure/sec-database-access-control]]](C:/dev/project-library-global/security-global/infrastructure/sec-database-access-control.md) (role per database).
+- **Topics:** database; security.

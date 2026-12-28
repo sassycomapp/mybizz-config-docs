@@ -1,7 +1,7 @@
 ---
 title: "postgresql-reference"
 doc-id: "mb-5bad908d"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # PostgreSQL — Reference
 
@@ -340,3 +340,8 @@ on. Direct `psql` access is appropriate specifically when:
 - Do not work around a denied destructive-SQL command — the two guard layers blocking it are the system working.
 - Do not hard-code record, chunk or table counts from this suite as constants in other tools or checks — re-derive counts live with the queries above.
 - Do not quote a password or path value into any command output — reference credentials by variable name only, always.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:postgresql/postgresql-explainer]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-explainer.md) (what the system is and why); [[[mybizz-config-docs:postgresql/postgresql-config]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-config.md) (current state); [[[mybizz-config-docs:postgresql/postgresql-learnings]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-learnings.md) (what differs and why); [[[mybizz-config-docs:memory-governor/memory-governor-config]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-config.md) (one database user); [[[mybizz-config-docs:gbrain/gbrain-config]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-config.md) (GBrain database); [[[default:security-global/infrastructure/sec-database-access-control]]](C:/dev/project-library-global/security-global/infrastructure/sec-database-access-control.md) (role per database).
+- **Topics:** database; security.

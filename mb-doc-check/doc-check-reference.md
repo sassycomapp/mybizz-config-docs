@@ -1,7 +1,7 @@
 ---
 title: "doc-check-reference"
 doc-id: "mb-08c8ef59"
-updated: "2026-10-31"
+updated: "2026-12-28"
 ---
 # mb-doc-check — Reference: Commands, Messages, Procedures, Troubleshooting
 
@@ -110,3 +110,8 @@ python3 /mnt/c/mybizz/scripts/mb-doc-check.py sources-check
 - Do not run `rollout`, `fix-broken` or `eol` with `--force` unless you know why the repository has uncommitted changes.
 - Do not delete or reorder lines in `mb-doc-check.sources` without running `sources-check`.
 - Do not name a frontmatter field `date`.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-doc-check/doc-check-explainer]]](C:/mybizz/mybizz-config-docs/mb-doc-check/doc-check-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-doc-check/doc-check-config]]](C:/mybizz/mybizz-config-docs/mb-doc-check/doc-check-config.md) (current state); [[[mybizz-config-docs:mb-doc-check/doc-check-learnings]]](C:/mybizz/mybizz-config-docs/mb-doc-check/doc-check-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/documentation-linking-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/documentation-linking-explainer.md) (linking between documents); [[[mybizz-os-docs:operating-procedures/commit-all-repositories]]](C:/mybizz/mybizz-os-docs/operating-procedures/commit-all-repositories.md) (the commit procedure).
+- **Topics:** documents.

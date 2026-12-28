@@ -1,7 +1,7 @@
 ---
 title: "opencode-reference"
 doc-id: "mb-2a5a7cdf"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # OpenCode Reference
 
@@ -92,3 +92,8 @@ There is no reload mechanism — plugin and config changes are read only at proc
 - Do not work around a deny pattern by disguising intent — rephrase only when the text match is incidental; if the match is on the action's real substance, stop.
 - Do not schedule `opencode-db-cleanup.sh` — folder-existence checks can false-positive on a temporarily unmounted drive.
 - Do not rely on the agent's own refusal as proof of enforcement — the proof is the enforcement layer's own evaluation.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:opencode/opencode-explainer]]](C:/mybizz/mybizz-config-docs/opencode/opencode-explainer.md) (what the system is and why); [[[mybizz-config-docs:opencode/opencode-config]]](C:/mybizz/mybizz-config-docs/opencode/opencode-config.md) (current state); [[[mybizz-config-docs:opencode/opencode-learnings]]](C:/mybizz/mybizz-config-docs/opencode/opencode-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (rules enforced on the agent); [[[mybizz-config-docs:gbrain/gbrain-config]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-config.md) (GBrain access).
+- **Topics:** PDLF; AI and voice.

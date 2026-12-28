@@ -1,7 +1,7 @@
 ---
 title: "gstack-reference"
 doc-id: "mb-c02446bd"
-updated: "2026-12-16"
+updated: "2026-12-28"
 ---
 # GStack Reference
 
@@ -431,3 +431,8 @@ it as the live GBrain version — refresh it by re-running
   standalone command.
 - Do not type the `gstack-` prefix — bare names, except `/gstack-upgrade`
   and `/gstack`.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:gstack/gstack-explainer]]](C:/mybizz/mybizz-config-docs/gstack/gstack-explainer.md) (what the system is and why); [[[mybizz-config-docs:gstack/gstack-config]]](C:/mybizz/mybizz-config-docs/gstack/gstack-config.md) (current state); [[[mybizz-config-docs:gstack/gstack-learnings]]](C:/mybizz/mybizz-config-docs/gstack/gstack-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md) (the harness); [[[mybizz-config-docs:opencode/opencode-config]]](C:/mybizz/mybizz-config-docs/opencode/opencode-config.md) (the other harness).
+- **Topics:** PDLF; testing.

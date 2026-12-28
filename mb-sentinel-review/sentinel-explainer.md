@@ -1,7 +1,7 @@
 ---
 title: "sentinel-explainer"
 doc-id: "mb-d54f779d"
-updated: "2026-11-10"
+updated: "2026-12-28"
 ---
 # Sentinel — What It Is and Why It Works This Way
 
@@ -146,3 +146,8 @@ must exist first.
 - Sentinel is untested against a real feature; the first real PDLF-run
   feature is the test that matters — expected naturally at PDLF build time,
   with no special effort.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-sentinel-review/sentinel-config]]](C:/mybizz/mybizz-config-docs/mb-sentinel-review/sentinel-config.md) (current state); [[[mybizz-config-docs:mb-sentinel-review/sentinel-reference]]](C:/mybizz/mybizz-config-docs/mb-sentinel-review/sentinel-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-sentinel-review/sentinel-learnings]]](C:/mybizz/mybizz-config-docs/mb-sentinel-review/sentinel-learnings.md) (what differs and why); [[[default:security-global/requirements/sec-requirements-server-function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) (baseline checks); [[[default:security-global/requirements/sec-requirements-data-table-creation]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-data-table-creation.md) (table checks); [[[default:security-global/requirements/sec-requirements-architecture-review]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-architecture-review.md) (trust boundaries).
+- **Topics:** security; PDLF.

@@ -1,7 +1,7 @@
 ---
 title: "config-manager-register"
 doc-id: "mb-6ce71949"
-updated: "2026-11-12"
+updated: "2026-12-28"
 ---
 # mb-config-manager — Register
 
@@ -33,3 +33,8 @@ One row per MyBizz skill and system. Written only by mb-config-manager, with the
 | namecheap | service | `namecheap` | | | | Deferred |
 | opencode | application | `opencode` | | | | Active |
 | postgresql | application | `postgresql` | | | | Active |
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-config-manager/config-manager-explainer]]](C:/mybizz/mybizz-config-docs/mb-config-manager/config-manager-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-config-manager/config-manager-config]]](C:/mybizz/mybizz-config-docs/mb-config-manager/config-manager-config.md) (current state); [[[mybizz-config-docs:mb-config-manager/config-manager-reference]]](C:/mybizz/mybizz-config-docs/mb-config-manager/config-manager-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-sysdoc-creator/doc-suite-specification]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/doc-suite-specification.md) (the documentation standard).
+- **Topics:** PDLF; documents.

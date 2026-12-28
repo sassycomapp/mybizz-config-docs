@@ -55,3 +55,8 @@ of sync. Concretely, this shows up as:
 The repository's documents are kept accurate by /mb-project-docs during
 close-out (close-out-process); the documentation repositories listed in [[[mybizz-os-docs:operating-procedures/commit-all-repositories]]](C:/mybizz/mybizz-os-docs/operating-procedures/commit-all-repositories.md) are committed,
 GBrain-updated and pushed by commit-all.sh ([[[mybizz-os-docs:operating-procedures/commit-all-repositories]]](C:/mybizz/mybizz-os-docs/operating-procedures/commit-all-repositories.md)).
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:gbrain/gbrain-reference]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-reference.md) (GBrain procedures); [[[mybizz-config-docs:opencode/opencode-reference]]](C:/mybizz/mybizz-config-docs/opencode/opencode-reference.md) (OpenCode procedures); [[[mybizz-config-docs:postgresql/postgresql-reference]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-reference.md) (database procedures); [[[mybizz-config-docs:mb-sysdoc-creator/doc-suite-specification]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/doc-suite-specification.md) (the documentation standard); [[[mybizz-os-docs:operating-procedures/commit-all-repositories]]](C:/mybizz/mybizz-os-docs/operating-procedures/commit-all-repositories.md) (the commit procedure).
+- **Topics:** documents.

@@ -1,7 +1,7 @@
 ---
 title: "graphify-reference"
 doc-id: "mb-eda396e1"
-updated: "2026-11-14"
+updated: "2026-12-28"
 ---
 # Graphify Reference
 
@@ -237,3 +237,8 @@ Full deterministic rebuild (code-only):
   [[[mybizz-config-docs:graphify/graphify-explainer|Graphify Explainer]]](C:/mybizz/mybizz-config-docs/graphify/graphify-explainer.md)).
 - Do not prompt for an API key for code-only work — none exists, none is
   needed (L1).
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:graphify/graphify-explainer]]](C:/mybizz/mybizz-config-docs/graphify/graphify-explainer.md) (what the system is and why); [[[mybizz-config-docs:graphify/graphify-config]]](C:/mybizz/mybizz-config-docs/graphify/graphify-config.md) (current state); [[[mybizz-config-docs:graphify/graphify-learnings]]](C:/mybizz/mybizz-config-docs/graphify/graphify-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md) (the harness).
+- **Topics:** documents.

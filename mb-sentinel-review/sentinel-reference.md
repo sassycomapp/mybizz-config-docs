@@ -1,7 +1,7 @@
 ---
 title: "sentinel-reference"
 doc-id: "mb-a075fac8"
-updated: "2026-12-13"
+updated: "2026-12-28"
 ---
 # Sentinel Reference — Usage, Invocation, and Worked Examples
 
@@ -176,3 +176,8 @@ Live counts and state: the config's Operational status section.
 - Do not implement a fix, resolve a row, or resubmit to force an outcome — flag and propose; PDLF's cycle implements.
 - Do not reason from a document's title or category — read the matched document in full before judging, and never mark a run CLEAR otherwise.
 - Do not write a new security-global document without first checking whether the category, or the specific fact, already exists elsewhere in `project-library-global`.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-sentinel-review/sentinel-explainer]]](C:/mybizz/mybizz-config-docs/mb-sentinel-review/sentinel-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-sentinel-review/sentinel-config]]](C:/mybizz/mybizz-config-docs/mb-sentinel-review/sentinel-config.md) (current state); [[[mybizz-config-docs:mb-sentinel-review/sentinel-learnings]]](C:/mybizz/mybizz-config-docs/mb-sentinel-review/sentinel-learnings.md) (what differs and why); [[[default:security-global/requirements/sec-requirements-server-function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) (baseline checks); [[[default:security-global/requirements/sec-requirements-data-table-creation]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-data-table-creation.md) (table checks); [[[default:security-global/requirements/sec-requirements-architecture-review]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-architecture-review.md) (trust boundaries).
+- **Topics:** security; PDLF.

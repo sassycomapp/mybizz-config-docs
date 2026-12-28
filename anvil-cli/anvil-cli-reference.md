@@ -1,7 +1,7 @@
 ---
 title: "anvil-cli-reference"
 doc-id: "mb-c30890dd"
-updated: "2026-10-22"
+updated: "2026-12-28"
 ---
 
 # anvil-cli — Reference
@@ -88,3 +88,8 @@ Syntax below is from the installed 0.7.7 `anvil --help` unless a source is named
   it can delete tables, columns or data.
 - Do not run `anvil config reset` — it clears saved logins.
 - Do not read `authTokens` through any command or file dump.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:anvil-cli/anvil-cli-explainer]]](C:/mybizz/mybizz-config-docs/anvil-cli/anvil-cli-explainer.md) (what the system is and why); [[[mybizz-config-docs:anvil-cli/anvil-cli-config]]](C:/mybizz/mybizz-config-docs/anvil-cli/anvil-cli-config.md) (current state); [[[mybizz-config-docs:anvil-cli/anvil-cli-learnings]]](C:/mybizz/mybizz-config-docs/anvil-cli/anvil-cli-learnings.md) (what differs and why); [[[default:anvil-docs/using-another-ide/_index]]](C:/dev/project-library-global/anvil-docs/using-another-ide/_index.md) (working outside the editor); [[[default:anvil-docs/using-another-ide/commands]]](C:/dev/project-library-global/anvil-docs/using-another-ide/commands.md) (CLI commands).
+- **Topics:** hosting; screens.

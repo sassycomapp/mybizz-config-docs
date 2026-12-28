@@ -1,7 +1,7 @@
 ---
 title: "commit-all-reference"
 doc-id: "mb-52b1ef35"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # commit-all — Reference
 
@@ -48,3 +48,8 @@ bash /mnt/c/mybizz/scripts/commit-all.sh --status     # read-only preview — ag
 - Do not force a push.
 - Do not interrupt a run; the GBrain phase can take minutes.
 - Do not edit the `REPOS` array without the matching [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) row, nor the register without the array; the full order is in [[[mybizz-os-docs:operating-procedures/commit-all-repositories]]](C:/mybizz/mybizz-os-docs/operating-procedures/commit-all-repositories.md), "Adding a new documentation repository".
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:commit-all/commit-all-explainer]]](C:/mybizz/mybizz-config-docs/commit-all/commit-all-explainer.md) (what the system is and why); [[[mybizz-config-docs:commit-all/commit-all-config]]](C:/mybizz/mybizz-config-docs/commit-all/commit-all-config.md) (current state); [[[mybizz-config-docs:commit-all/commit-all-learnings]]](C:/mybizz/mybizz-config-docs/commit-all/commit-all-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) (repositories and sources); [[[mybizz-os-docs:operating-procedures/commit-all-repositories]]](C:/mybizz/mybizz-os-docs/operating-procedures/commit-all-repositories.md) (the commit procedure).
+- **Topics:** documents; PDLF.

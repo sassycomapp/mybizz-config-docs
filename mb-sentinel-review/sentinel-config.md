@@ -1,7 +1,7 @@
 ---
 title: "sentinel-config"
 doc-id: "mb-967f5148"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Sentinel Configuration
 
@@ -113,3 +113,8 @@ updated: "2026-12-26"
 ## Open items
 
 None.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-sentinel-review/sentinel-explainer]]](C:/mybizz/mybizz-config-docs/mb-sentinel-review/sentinel-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-sentinel-review/sentinel-reference]]](C:/mybizz/mybizz-config-docs/mb-sentinel-review/sentinel-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-sentinel-review/sentinel-learnings]]](C:/mybizz/mybizz-config-docs/mb-sentinel-review/sentinel-learnings.md) (what differs and why); [[[default:security-global/requirements/sec-requirements-server-function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) (baseline checks); [[[default:security-global/requirements/sec-requirements-data-table-creation]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-data-table-creation.md) (table checks); [[[default:security-global/requirements/sec-requirements-architecture-review]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-architecture-review.md) (trust boundaries).
+- **Topics:** security; PDLF.

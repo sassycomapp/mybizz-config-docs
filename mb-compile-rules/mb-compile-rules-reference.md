@@ -1,7 +1,7 @@
 ---
 title: "mb-compile-rules-reference"
 doc-id: "mb-c2e50820"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # mb-compile-rules — Reference
 
@@ -118,3 +118,8 @@ belong here:
   silently in the live engine.
 - Do not leave a failed or rejected file in a scanned policy folder —
   remove it immediately.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-compile-rules/mb-compile-rules-explainer]]](C:/mybizz/mybizz-config-docs/mb-compile-rules/mb-compile-rules-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-compile-rules/mb-compile-rules-config]]](C:/mybizz/mybizz-config-docs/mb-compile-rules/mb-compile-rules-config.md) (current state); [[[mybizz-config-docs:mb-compile-rules/mb-compile-rules-learnings]]](C:/mybizz/mybizz-config-docs/mb-compile-rules/mb-compile-rules-learnings.md) (what differs and why); [[[mybizz-config-docs:cupcake/cupcake-reference]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-reference.md) (how rules load); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (rules state).
+- **Topics:** security; PDLF.

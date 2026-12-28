@@ -1,7 +1,7 @@
 ---
 title: "memory-governor-config"
 doc-id: "mb-63bdf286"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # Memory Governor Configuration
 
@@ -117,3 +117,8 @@ procedures in [[[mybizz-config-docs:memory-governor/memory-governor-reference|Re
 ## Open items
 
 None.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:memory-governor/memory-governor-explainer]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-explainer.md) (what the system is and why); [[[mybizz-config-docs:memory-governor/memory-governor-reference]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-reference.md) (procedures and commands); [[[mybizz-config-docs:memory-governor/memory-governor-learnings]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/memory-master-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md) (how the memory parts fit); [[[mybizz-config-docs:postgresql/postgresql-config]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-config.md) (the database); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (rules).
+- **Topics:** database; documents.

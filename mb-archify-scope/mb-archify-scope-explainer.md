@@ -1,7 +1,7 @@
 ---
 title: "mb-archify-scope-explainer"
 doc-id: "mb-b249e1f5"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 
 # mb-archify-scope — Explainer
@@ -152,3 +152,8 @@ and the archify suite's component documentation
 [[[mybizz-config-docs:archify/archify-explainer|Archify Explainer]]](C:/mybizz/mybizz-config-docs/archify/archify-explainer.md)).*
 
 *End of document*
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-archify-scope/mb-archify-scope-config]]](C:/mybizz/mybizz-config-docs/mb-archify-scope/mb-archify-scope-config.md) (current state); [[[mybizz-config-docs:mb-archify-scope/mb-archify-scope-reference]]](C:/mybizz/mybizz-config-docs/mb-archify-scope/mb-archify-scope-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-archify-scope/mb-archify-scope-learnings]]](C:/mybizz/mybizz-config-docs/mb-archify-scope/mb-archify-scope-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-config-docs:archify/archify-reference]]](C:/mybizz/mybizz-config-docs/archify/archify-reference.md) (the drawing tool).
+- **Topics:** documents.

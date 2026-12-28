@@ -1,7 +1,7 @@
 ---
 title: "memory-governor-learnings"
 doc-id: "mb-7a408578"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # Memory Governor — Learnings
 
@@ -16,3 +16,8 @@ Read in full before any research, examination or proposal for this system.
 | L4 | GBrain's dream cycle is structurally ungovernable; the standing control is the manual discipline — real `dream`, then `gbrain eval suspected-contradictions`, then review. | No interception point exists in GBrain's dream cycle; forking GBrain — a permanent re-merge obligation — is rejected. | [[[mybizz-config-docs:memory-governor/memory-governor-explainer\|Explainer]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-explainer.md), Why it works this way |
 | L5 | `anvil-agent-references` syncs into GBrain the ordinary way and never passes through the governor API. | Permanent, deliberate exception: reference material need not be fact-checked against itself. | Developer decision |
 | L6 | The memory-governor repository is committed by hand; `commit-all` does not cover it. | Separate upstream repository with its own push flow; the worker itself commits and pushes register changes. | Developer decision |
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:memory-governor/memory-governor-explainer]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-explainer.md) (what the system is and why); [[[mybizz-config-docs:memory-governor/memory-governor-config]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-config.md) (current state); [[[mybizz-config-docs:memory-governor/memory-governor-reference]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-reference.md) (procedures and commands).
+- **Topics:** database; documents.

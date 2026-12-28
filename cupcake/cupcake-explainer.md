@@ -1,7 +1,7 @@
 ---
 title: "cupcake-explainer"
 doc-id: "mb-258b7bd2"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # Cupcake — Mechanical Policy Enforcement for AI Coding Agents
 
@@ -132,3 +132,8 @@ confirmed to fail silently in the compiled engine.
   must be denied.
 - The reference's Checks keep the enforcement claim verified; denials
   received during work double as liveness evidence.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (current state); [[[mybizz-config-docs:cupcake/cupcake-reference]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-reference.md) (procedures and commands); [[[mybizz-config-docs:cupcake/cupcake-learnings]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-learnings.md) (what differs and why); [[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md) (the harness it guards); [[[mybizz-config-docs:opencode/opencode-config]]](C:/mybizz/mybizz-config-docs/opencode/opencode-config.md) (the other harness).
+- **Topics:** security; PDLF.

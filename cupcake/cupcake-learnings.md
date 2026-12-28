@@ -1,7 +1,7 @@
 ---
 title: "cupcake-learnings"
 doc-id: "mb-a3fa7539"
-updated: "2026-12-25"
+updated: "2026-12-28"
 ---
 # Cupcake — Learnings
 
@@ -21,3 +21,8 @@ Read in full before any research, examination or proposal for this system.
 | L11 | A session started in `/home/dev-p`, above the skills folder, still has an ungranted write into `~/.config/opencode/skills/` blocked. | The skills-folder protection holds whatever folder the session starts in. | Developer check |
 | L12 | The sensitive-data builtin is amended by MyBizz: its secret keywords and data patterns match on the file name only — never on folders, never on documents or code; "auth" and "private" are not keywords; a Bash command is blocked only when a whole-word read command (cat, less, more, head, tail, grep, awk, sed) names a real secret file path. | Plain word matching blocked security documents, the sessions folder, the /cso scan and a ledger INSERT; a file name that describes a subject does not hold a value. | live builtin sensitive_data_protection.rego; developer-stated reason |
 | L13 | The block on test-runner settings (`pytest.ini`) stays as it is, with no exception for the copy made at PDLF Step 11. | Step 11 runs in Claude Code, which Cupcake does not govern. | Developer decision |
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:cupcake/cupcake-explainer]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-explainer.md) (what the system is and why); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (current state); [[[mybizz-config-docs:cupcake/cupcake-reference]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-reference.md) (procedures and commands).
+- **Topics:** security; PDLF.

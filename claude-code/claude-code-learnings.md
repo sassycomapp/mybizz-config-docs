@@ -1,6 +1,6 @@
 ---
 title: "claude-code-learnings"
-updated: "2026-12-14"
+updated: "2026-12-28"
 doc-id: "mb-e49b6f72"
 ---
 # Claude Code — Learnings
@@ -18,3 +18,8 @@ What differs from, or adds to, the standard in the MyBizz setup, and why. Read i
 | L7 | Windows programs cannot start inside the sandbox ("UtilBindVsockAnyPort: socket failed"). Anything that needs Windows, such as the ledger, runs through an excluded script. | The sandbox blocks the socket WSL uses to start Windows programs; this keeps Windows from being a route around the fence. | Live test, 2026-12-11 |
 | L8 | When the developer denies an approval, Claude Code stops and waits for the next message. It is not frozen. | A denial ends the turn. | Governance proof test, 2026-12-11 |
 | L9 | In Accept edits mode, Claude Code (2.1.345) writes inside the session's folders without asking, even where an ask rule applies; deny rules hold. A project workspace therefore denies, never asks, file writes outside its project, and a PreToolUse hook (`protected-files-hook.sh`) refuses every agent write to `CLAUDE.md` or `AGENTS.md`. A hook that answers "ask" is not reliable either: in two proof tests on 2026-12-14 (Projects-FDA and Projects-Subs) the app recorded the approval as given by the user without David answering. | A probe `AGENTS.md`, covered by an ask rule, was written without a question; the Write tool reached `C:\pdlf` from `Projects-CS`. | Governance proof test and probe, 2026-12-14 |
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:claude-code/claude-code-explainer]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-explainer.md) (what the system is and why); [[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md) (current state); [[[mybizz-config-docs:claude-code/claude-code-reference]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-reference.md) (procedures and commands).
+- **Topics:** PDLF; AI and voice.

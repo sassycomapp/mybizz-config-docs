@@ -1,7 +1,7 @@
 ---
 title: "memory-governor-reference"
 doc-id: "mb-38660a2f"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # Memory Governor Reference — Usage, Invocation, and Incident Response
 
@@ -348,3 +348,8 @@ Agents never use Git. The worker itself commits and pushes register changes.
 - Do not kill with a `pkill -f` pattern that appears in your own command
   line — kill by PID.
 - Do not leave `sources.default` naming a source that does not exist.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:memory-governor/memory-governor-explainer]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-explainer.md) (what the system is and why); [[[mybizz-config-docs:memory-governor/memory-governor-config]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-config.md) (current state); [[[mybizz-config-docs:memory-governor/memory-governor-learnings]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/memory-master-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md) (how the memory parts fit); [[[mybizz-config-docs:postgresql/postgresql-config]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-config.md) (the database); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (rules).
+- **Topics:** database; documents.

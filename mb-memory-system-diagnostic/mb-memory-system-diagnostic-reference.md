@@ -1,7 +1,7 @@
 ---
 title: "mb-memory-system-diagnostic-reference"
 doc-id: "mb-b0ec721d"
-updated: "2026-12-15"
+updated: "2026-12-28"
 ---
 # mb-memory-system-diagnostic — Reference: Invocation, Sections, Gates, Reporting
 
@@ -369,3 +369,8 @@ echo it.
 - Do not auto-run the ADR's `gh repo create` remediation — developer-approved first (it creates a real GitHub repository).
 - Do not hold section results unwritten — append to the report file as each section closes.
 - Do not auto-trigger this skill — invocation is explicit only.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-memory-system-diagnostic/mb-memory-system-diagnostic-explainer]]](C:/mybizz/mybizz-config-docs/mb-memory-system-diagnostic/mb-memory-system-diagnostic-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-memory-system-diagnostic/mb-memory-system-diagnostic-config]]](C:/mybizz/mybizz-config-docs/mb-memory-system-diagnostic/mb-memory-system-diagnostic-config.md) (current state); [[[mybizz-config-docs:mb-memory-system-diagnostic/mb-memory-system-diagnostic-learnings]]](C:/mybizz/mybizz-config-docs/mb-memory-system-diagnostic/mb-memory-system-diagnostic-learnings.md) (what differs and why); [[[mybizz-config-docs:memory-governor/memory-governor-reference]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-reference.md) (the governor); [[[mybizz-config-docs:gbrain/gbrain-reference]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-reference.md) (GBrain checks); [[[mybizz-os-docs:os-reference-docs/memory-master-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md) (how the memory parts fit).
+- **Topics:** database; testing.

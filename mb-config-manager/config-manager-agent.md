@@ -1,7 +1,7 @@
 ---
 title: "config-manager-agent"
 doc-id: "mb-4855d95c"
-updated: "2026-10-14"
+updated: "2026-12-28"
 ---
 # mb-config-manager
 
@@ -133,3 +133,8 @@ Apply each approved correction, one at a time, under hard rule 5.
 - **DONE:** every approved correction applied and checked, and the register row updated.
 - **BLOCKED:** waiting on a developer-run command, an upgrade, or a mb-sysdoc-creator run.
 - **PERMISSION_REQUIRED:** a policy blocked an action. State the block and the grant line needed.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-config-manager/config-manager-explainer]]](C:/mybizz/mybizz-config-docs/mb-config-manager/config-manager-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-config-manager/config-manager-config]]](C:/mybizz/mybizz-config-docs/mb-config-manager/config-manager-config.md) (current state); [[[mybizz-config-docs:mb-config-manager/config-manager-reference]]](C:/mybizz/mybizz-config-docs/mb-config-manager/config-manager-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-sysdoc-creator/doc-suite-specification]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/doc-suite-specification.md) (the documentation standard).
+- **Topics:** PDLF; documents.

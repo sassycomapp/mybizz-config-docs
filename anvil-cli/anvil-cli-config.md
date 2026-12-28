@@ -1,7 +1,7 @@
 ---
 title: "anvil-cli-config"
 doc-id: "mb-a95719e6"
-updated: "2026-10-22"
+updated: "2026-12-28"
 ---
 
 # anvil-cli — Config
@@ -63,3 +63,8 @@ Anvil's command-line tool for working on Anvil apps from a local IDE.
 ## Open items
 
 None.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:anvil-cli/anvil-cli-explainer]]](C:/mybizz/mybizz-config-docs/anvil-cli/anvil-cli-explainer.md) (what the system is and why); [[[mybizz-config-docs:anvil-cli/anvil-cli-reference]]](C:/mybizz/mybizz-config-docs/anvil-cli/anvil-cli-reference.md) (procedures and commands); [[[mybizz-config-docs:anvil-cli/anvil-cli-learnings]]](C:/mybizz/mybizz-config-docs/anvil-cli/anvil-cli-learnings.md) (what differs and why); [[[default:anvil-docs/using-another-ide/_index]]](C:/dev/project-library-global/anvil-docs/using-another-ide/_index.md) (working outside the editor); [[[default:anvil-docs/using-another-ide/commands]]](C:/dev/project-library-global/anvil-docs/using-another-ide/commands.md) (CLI commands).
+- **Topics:** hosting; screens.

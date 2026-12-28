@@ -1,7 +1,7 @@
 ---
 title: "gbrain-dream-cycle-explainer"
 doc-id: "mb-957d54e7"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # GBrain Dream Cycle — Explainer
 
@@ -156,3 +156,8 @@ differentiator.
 (procedures and post-run verification),
 [[[mybizz-config-docs:gbrain-dream-cycle/gbrain-dream-cycle-learnings|Learnings]]](C:/mybizz/mybizz-config-docs/gbrain-dream-cycle/gbrain-dream-cycle-learnings.md) (what differs and why).
 Cross-component framing: [[[mybizz-os-docs:os-reference-docs/memory-master-explainer|Master Explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md) §4.*
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:gbrain-dream-cycle/gbrain-dream-cycle-config]]](C:/mybizz/mybizz-config-docs/gbrain-dream-cycle/gbrain-dream-cycle-config.md) (current state); [[[mybizz-config-docs:gbrain-dream-cycle/gbrain-dream-cycle-reference]]](C:/mybizz/mybizz-config-docs/gbrain-dream-cycle/gbrain-dream-cycle-reference.md) (procedures and commands); [[[mybizz-config-docs:gbrain-dream-cycle/gbrain-dream-cycle-learnings]]](C:/mybizz/mybizz-config-docs/gbrain-dream-cycle/gbrain-dream-cycle-learnings.md) (what differs and why); [[[mybizz-config-docs:gbrain/gbrain-config]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-config.md) (GBrain state); [[[mybizz-os-docs:os-reference-docs/memory-master-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md) (how the memory parts fit).
+- **Topics:** documents; database.

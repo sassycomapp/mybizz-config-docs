@@ -1,7 +1,7 @@
 ---
 title: "gbrain-explainer"
 doc-id: "mb-3187a352"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # GBrain — Explainer
 
@@ -314,3 +314,8 @@ Related: [[[mybizz-config-docs:gbrain-dream-cycle/gbrain-dream-cycle-explainer|D
 [[[mybizz-os-docs:os-reference-docs/memory-master-explainer|Master Explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md) (the cross-component system).*
 
 *End of document*
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:gbrain/gbrain-config]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-config.md) (current state); [[[mybizz-config-docs:gbrain/gbrain-reference]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-reference.md) (procedures and commands); [[[mybizz-config-docs:gbrain/gbrain-learnings]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/memory-master-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md) (how the memory parts fit); [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) (repositories and sources); [[[mybizz-config-docs:postgresql/postgresql-config]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-config.md) (the database).
+- **Topics:** documents; database.

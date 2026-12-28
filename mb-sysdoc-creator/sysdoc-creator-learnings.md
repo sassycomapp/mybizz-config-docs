@@ -1,7 +1,7 @@
 ---
 title: "sysdoc-creator-learnings"
 doc-id: "mb-ad2e912c"
-updated: "2026-10-31"
+updated: "2026-12-28"
 ---
 
 # sysdoc-creator — Learnings
@@ -31,3 +31,8 @@ in full before any research, examination or proposal for this system.
 | L19 | Before writing a `[[name]]` link into a suite document, confirm the target's real source and slug in GBrain; an invented name points nowhere and blocks the commit. | The commit hook can only resolve a name that matches a real document; this run invented three link names and the developer had to supply the source-qualified paths. | anvil-cli suite run, 2026-10-22 (developer-approved) |
 | L20 | When a GBrain source is renamed or a new one is registered, every document that lists sources drifts at once: gbrain-config's Registered sources table, doc-check-config's covered-repositories table, mb-doc-check.sources, and repo-organization.md. Check all of them in one run, not only the system the invocation names. | A rename under a familiar path leaves the id, path and page-count columns looking plausible while naming the wrong source; the drift surfaced only because the developer named the new source in the invocation. | gbrain and mb-doc-check refresh run, 2026-10-30 (developer-approved) |
 | L21 | A supplied fact that generalizes across a set ("this is the baseline") is verified against every member of the set, not one example. | The statement was true of one app repo while five still carried the old value; reading all of them surfaced it, the summary could not. | opencode refresh run, 2026-10-31 (developer-approved) |
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-sysdoc-creator/sysdoc-creator-explainer]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/sysdoc-creator-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-sysdoc-creator/sysdoc-creator-config]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/sysdoc-creator-config.md) (current state); [[[mybizz-config-docs:mb-sysdoc-creator/sysdoc-creator-reference]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/sysdoc-creator-reference.md) (procedures and commands).
+- **Topics:** documents.

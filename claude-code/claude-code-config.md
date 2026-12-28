@@ -1,6 +1,6 @@
 ---
 title: "claude-code-config"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-fbdee83e"
 ---
 # Claude Code — Configuration
@@ -102,3 +102,8 @@ Claude Code reads personal skills from `~/.claude/skills/`. Each skill has one i
 | Item | Value |
 |---|---|
 | Governance proof test | Run in a new session of each project workspace after its settings change; procedure in [[[mybizz-config-docs:claude-code/claude-code-reference]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-reference.md) |
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:claude-code/claude-code-explainer]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-explainer.md) (what the system is and why); [[[mybizz-config-docs:claude-code/claude-code-reference]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-reference.md) (procedures and commands); [[[mybizz-config-docs:claude-code/claude-code-learnings]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-learnings.md) (what differs and why); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (rules enforced on the agent); [[[mybizz-config-docs:postgresql/postgresql-reference]]](C:/mybizz/mybizz-config-docs/postgresql/postgresql-reference.md) (database access).
+- **Topics:** PDLF; AI and voice.

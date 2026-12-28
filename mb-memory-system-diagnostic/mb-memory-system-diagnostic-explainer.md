@@ -1,7 +1,7 @@
 ---
 title: "mb-memory-system-diagnostic-explainer"
 doc-id: "mb-dd98962e"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # mb-memory-system-diagnostic — What It Is, What It Does, and Why It Is Built This Way
 
@@ -229,3 +229,8 @@ artifact in its own repository `C:\mybizz\mb-memory-system-diagnostic\mb-memory-
 `archify/output/memory-ecosystem-project/memory-ecosystem-scope.md`.*
 
 *End of document*
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-memory-system-diagnostic/mb-memory-system-diagnostic-config]]](C:/mybizz/mybizz-config-docs/mb-memory-system-diagnostic/mb-memory-system-diagnostic-config.md) (current state); [[[mybizz-config-docs:mb-memory-system-diagnostic/mb-memory-system-diagnostic-reference]]](C:/mybizz/mybizz-config-docs/mb-memory-system-diagnostic/mb-memory-system-diagnostic-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-memory-system-diagnostic/mb-memory-system-diagnostic-learnings]]](C:/mybizz/mybizz-config-docs/mb-memory-system-diagnostic/mb-memory-system-diagnostic-learnings.md) (what differs and why); [[[mybizz-config-docs:memory-governor/memory-governor-reference]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-reference.md) (the governor); [[[mybizz-config-docs:gbrain/gbrain-reference]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-reference.md) (GBrain checks); [[[mybizz-os-docs:os-reference-docs/memory-master-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md) (how the memory parts fit).
+- **Topics:** database; testing.

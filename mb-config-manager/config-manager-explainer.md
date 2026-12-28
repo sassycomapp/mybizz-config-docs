@@ -1,7 +1,7 @@
 ---
 title: "config-manager-explainer"
 doc-id: "mb-c28cb8f9"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # mb-config-manager — Explainer
 
@@ -65,3 +65,8 @@ every upgrade), or committing (the developer runs commit-all).
   repositories with commit-all.
 - Learnings stay current: a rejected finding the developer wants kept, and every
   rebuild decision, becomes an entry.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-config-manager/config-manager-config]]](C:/mybizz/mybizz-config-docs/mb-config-manager/config-manager-config.md) (current state); [[[mybizz-config-docs:mb-config-manager/config-manager-reference]]](C:/mybizz/mybizz-config-docs/mb-config-manager/config-manager-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-config-manager/config-manager-learnings]]](C:/mybizz/mybizz-config-docs/mb-config-manager/config-manager-learnings.md) (what differs and why); [[[mybizz-config-docs:mb-sysdoc-creator/doc-suite-specification]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/doc-suite-specification.md) (the document suite standard).
+- **Topics:** PDLF; documents.

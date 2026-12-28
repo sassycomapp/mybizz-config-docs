@@ -1,7 +1,7 @@
 ---
 title: "mb-form-builder-reference"
 doc-id: "mb-d971c150"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 
 # mb-form-builder — Reference
@@ -129,3 +129,8 @@ feature `bookings`"). Model-invoked: the description carries the trigger
 - Do not commit.
 - Do not guess a missing fact — the gate stops and reports instead.
 - Do not proceed past the gate while any condition fails.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-form-builder/mb-form-builder-explainer]]](C:/mybizz/mybizz-config-docs/mb-form-builder/mb-form-builder-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-form-builder/mb-form-builder-config]]](C:/mybizz/mybizz-config-docs/mb-form-builder/mb-form-builder-config.md) (current state); [[[mybizz-config-docs:mb-form-builder/mb-form-builder-learnings]]](C:/mybizz/mybizz-config-docs/mb-form-builder/mb-form-builder-learnings.md) (what differs and why); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (form rules); [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) (how forms are built); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (rules).
+- **Topics:** screens; PDLF.

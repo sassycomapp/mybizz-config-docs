@@ -1,7 +1,7 @@
 ---
 title: "doc-suite-specification"
 doc-id: "mb-f4adba8c"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # Doc Suite Specification — config / reference / explainer / learnings
 
@@ -143,3 +143,8 @@ Every fact exists in exactly one document. A fact written twice drifts. If a fac
 - No dates, no history, no narrative.
 
 **Placement test:** a line belongs here when losing it would make an agent set up or examine this system wrongly.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-sysdoc-creator/sysdoc-creator-explainer]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/sysdoc-creator-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-sysdoc-creator/sysdoc-creator-config]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/sysdoc-creator-config.md) (current state); [[[mybizz-config-docs:mb-sysdoc-creator/sysdoc-creator-reference]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/sysdoc-creator-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-sysdoc-creator/sysdoc-creator-learnings]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/sysdoc-creator-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) (repositories and sources).
+- **Topics:** documents.

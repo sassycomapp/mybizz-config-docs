@@ -1,7 +1,7 @@
 ---
 title: "mb-memory-system-diagnostic-run-report"
 doc-id: "mb-9c32dd94"
-updated: "2026-12-13"
+updated: "2026-12-28"
 ---
 # Memory System Diagnostic — Run Report
 
@@ -202,3 +202,8 @@ Developer decision: approved 2026-12-13 (heavyweight gate)
 2. Stale ANTHROPIC_API_KEY still exported in the shell environment — overrides gbrain's config key; worked around this run with `env -u`. Permanent fix (update/remove the export) remains open.
 3. Lint debt on the default checkout grows slowly (904 remaining vs 870 at the 2026-12-04 run).
 4. gbrain upgrade available (0.59.18.0 → 0.60.843.0) — notification mode.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-memory-system-diagnostic/mb-memory-system-diagnostic-explainer]]](C:/mybizz/mybizz-config-docs/mb-memory-system-diagnostic/mb-memory-system-diagnostic-explainer.md) (what the system is and why); [[[mybizz-config-docs:mb-memory-system-diagnostic/mb-memory-system-diagnostic-config]]](C:/mybizz/mybizz-config-docs/mb-memory-system-diagnostic/mb-memory-system-diagnostic-config.md) (current state); [[[mybizz-config-docs:mb-memory-system-diagnostic/mb-memory-system-diagnostic-reference]]](C:/mybizz/mybizz-config-docs/mb-memory-system-diagnostic/mb-memory-system-diagnostic-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-memory-system-diagnostic/mb-memory-system-diagnostic-learnings]]](C:/mybizz/mybizz-config-docs/mb-memory-system-diagnostic/mb-memory-system-diagnostic-learnings.md) (what differs and why); [[[mybizz-config-docs:memory-governor/memory-governor-reference]]](C:/mybizz/mybizz-config-docs/memory-governor/memory-governor-reference.md) (the governor); [[[mybizz-config-docs:gbrain/gbrain-reference]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-reference.md) (GBrain checks); [[[mybizz-os-docs:os-reference-docs/memory-master-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md) (how the memory parts fit); [[[mybizz-config-docs:mb-sysdoc-creator/doc-suite-specification]]](C:/mybizz/mybizz-config-docs/mb-sysdoc-creator/doc-suite-specification.md) (the documentation standard).
+- **Topics:** database; testing.

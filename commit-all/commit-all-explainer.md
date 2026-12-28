@@ -1,7 +1,7 @@
 ---
 title: "commit-all-explainer"
 doc-id: "mb-a85c9c4f"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # commit-all — Explainer
 
@@ -28,3 +28,8 @@ One message covers all repositories because real work usually spans several, and
 ## What has to happen
 
 The developer runs it after work — agents never do, by standing policy. A PDLF run saves its own project's repositories with `pdlf-commit.sh` instead, which refuses to start while `commit-all` runs. Every repository on the list keeps its mb-doc-check hook. A new repository is added in the documented order: GitHub, GBrain, the hook, the register row, then the script's list — so the register and the script never disagree. The how-to page is updated whenever the script's behaviour changes. mb-close-out keeps calling it as its last step, and its documents point here for commit-all's own behaviour.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:commit-all/commit-all-config]]](C:/mybizz/mybizz-config-docs/commit-all/commit-all-config.md) (current state); [[[mybizz-config-docs:commit-all/commit-all-reference]]](C:/mybizz/mybizz-config-docs/commit-all/commit-all-reference.md) (procedures and commands); [[[mybizz-config-docs:commit-all/commit-all-learnings]]](C:/mybizz/mybizz-config-docs/commit-all/commit-all-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) (repositories and sources); [[[mybizz-os-docs:operating-procedures/commit-all-repositories]]](C:/mybizz/mybizz-os-docs/operating-procedures/commit-all-repositories.md) (the commit procedure).
+- **Topics:** documents; PDLF.

@@ -1,7 +1,7 @@
 ---
 title: "gstack-config"
 doc-id: "mb-41c80bdf"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # GStack Configuration
 
@@ -73,3 +73,8 @@ the others are not: [[[mybizz-os-docs:os-reference-docs/skills-catalog|Skills Ca
 ## Open items
 
 None.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:gstack/gstack-explainer]]](C:/mybizz/mybizz-config-docs/gstack/gstack-explainer.md) (what the system is and why); [[[mybizz-config-docs:gstack/gstack-reference]]](C:/mybizz/mybizz-config-docs/gstack/gstack-reference.md) (procedures and commands); [[[mybizz-config-docs:gstack/gstack-learnings]]](C:/mybizz/mybizz-config-docs/gstack/gstack-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md) (the harness); [[[mybizz-config-docs:opencode/opencode-config]]](C:/mybizz/mybizz-config-docs/opencode/opencode-config.md) (the other harness).
+- **Topics:** PDLF; testing.

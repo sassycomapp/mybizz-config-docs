@@ -1,7 +1,7 @@
 ---
 title: "gbrain-dream-cycle-reference"
 doc-id: "mb-afe3a341"
-updated: "2026-12-14"
+updated: "2026-12-28"
 ---
 # GBrain Dream Cycle — Reference: Invocation, Verification, Diagnostics
 
@@ -177,3 +177,8 @@ directly.
   by hand weekly, after the weekly backup (L2).
 - Do not count `--dry-run` as a dream run for the governor discipline, and do
   not follow doctor's autopilot remediation suggestion (L1, L2).
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:gbrain-dream-cycle/gbrain-dream-cycle-explainer]]](C:/mybizz/mybizz-config-docs/gbrain-dream-cycle/gbrain-dream-cycle-explainer.md) (what the system is and why); [[[mybizz-config-docs:gbrain-dream-cycle/gbrain-dream-cycle-config]]](C:/mybizz/mybizz-config-docs/gbrain-dream-cycle/gbrain-dream-cycle-config.md) (current state); [[[mybizz-config-docs:gbrain-dream-cycle/gbrain-dream-cycle-learnings]]](C:/mybizz/mybizz-config-docs/gbrain-dream-cycle/gbrain-dream-cycle-learnings.md) (what differs and why); [[[mybizz-config-docs:gbrain/gbrain-config]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-config.md) (GBrain state); [[[mybizz-os-docs:os-reference-docs/memory-master-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md) (how the memory parts fit).
+- **Topics:** documents; database.

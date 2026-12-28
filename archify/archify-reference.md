@@ -1,7 +1,7 @@
 ---
 title: "archify-reference"
 doc-id: "mb-c9f14557"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # Archify — Reference
 
@@ -205,3 +205,8 @@ minimum, then stop.
 - Do not read renderer/validator source before the first candidate.
 - Do not download, install, or execute updates — the user owns update decisions.
 - Do not counterfeit viewport passes with `overflow: hidden`, clipping, internal scrollers, or shrunken typography.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:archify/archify-explainer]]](C:/mybizz/mybizz-config-docs/archify/archify-explainer.md) (what the system is and why); [[[mybizz-config-docs:archify/archify-config]]](C:/mybizz/mybizz-config-docs/archify/archify-config.md) (current state); [[[mybizz-config-docs:archify/archify-learnings]]](C:/mybizz/mybizz-config-docs/archify/archify-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-config-docs:mb-archify-scope/mb-archify-scope-reference]]](C:/mybizz/mybizz-config-docs/mb-archify-scope/mb-archify-scope-reference.md) (scoping before a drawing).
+- **Topics:** documents.

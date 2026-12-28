@@ -1,7 +1,7 @@
 ---
 title: "graphify-explainer"
 doc-id: "mb-c1bcfdd3"
-updated: "2026-12-12"
+updated: "2026-12-28"
 ---
 # Graphify Explainer
 
@@ -155,3 +155,8 @@ answer.
 state), [[[mybizz-config-docs:graphify/graphify-reference|Graphify Reference]]](C:/mybizz/mybizz-config-docs/graphify/graphify-reference.md) (commands and rules),
 [[[mybizz-config-docs:graphify/graphify-learnings|Graphify Learnings]]](C:/mybizz/mybizz-config-docs/graphify/graphify-learnings.md) (differences and why).
 Cross-component reasoning: [[[mybizz-os-docs:os-reference-docs/memory-master-explainer|Master Explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/memory-master-explainer.md).*
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:graphify/graphify-config]]](C:/mybizz/mybizz-config-docs/graphify/graphify-config.md) (current state); [[[mybizz-config-docs:graphify/graphify-reference]]](C:/mybizz/mybizz-config-docs/graphify/graphify-reference.md) (procedures and commands); [[[mybizz-config-docs:graphify/graphify-learnings]]](C:/mybizz/mybizz-config-docs/graphify/graphify-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md) (the harness).
+- **Topics:** documents.

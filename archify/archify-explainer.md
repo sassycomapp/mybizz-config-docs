@@ -1,7 +1,7 @@
 ---
 title: "archify-explainer"
 doc-id: "mb-7923ad74"
-updated: "2026-10-20"
+updated: "2026-12-28"
 ---
 # Archify — Explainer
 
@@ -101,3 +101,8 @@ standing policy pointer is [[[mybizz-config-docs:cupcake/cupcake-config|Cupcake 
 | [[[mybizz-config-docs:archify/archify-learnings\|Learnings]]](C:/mybizz/mybizz-config-docs/archify/archify-learnings.md) | What differs from the standard in this setup, and why |
 | [[[mb-archify-scope:mb-archify-scope\|Scoping Skill Specification]]](C:/mybizz/mb-archify-scope/mb-archify-scope.md) | The scoping skill's canonical specification |
 | `archify/output/` | Runtime output — one folder per project slug |
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:archify/archify-config]]](C:/mybizz/mybizz-config-docs/archify/archify-config.md) (current state); [[[mybizz-config-docs:archify/archify-reference]]](C:/mybizz/mybizz-config-docs/archify/archify-reference.md) (procedures and commands); [[[mybizz-config-docs:archify/archify-learnings]]](C:/mybizz/mybizz-config-docs/archify/archify-learnings.md) (what differs and why); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-config-docs:mb-archify-scope/mb-archify-scope-reference]]](C:/mybizz/mybizz-config-docs/mb-archify-scope/mb-archify-scope-reference.md) (scoping before a drawing).
+- **Topics:** documents.

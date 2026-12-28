@@ -1,7 +1,7 @@
 ---
 title: "anvil-cli-explainer"
 doc-id: "mb-5488f725"
-updated: "2026-10-22"
+updated: "2026-12-28"
 ---
 
 # anvil-cli — Explainer
@@ -71,3 +71,8 @@ current stable release; the developer decides on any update, and the pre-release
 stays uninstalled. The vendor clone `anvil-agent-references` stays pinned at commit
 14b1967; it changes only by the developer's decision. The policy blocks on manifest
 writes stay in force.
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:anvil-cli/anvil-cli-config]]](C:/mybizz/mybizz-config-docs/anvil-cli/anvil-cli-config.md) (current state); [[[mybizz-config-docs:anvil-cli/anvil-cli-reference]]](C:/mybizz/mybizz-config-docs/anvil-cli/anvil-cli-reference.md) (procedures and commands); [[[mybizz-config-docs:anvil-cli/anvil-cli-learnings]]](C:/mybizz/mybizz-config-docs/anvil-cli/anvil-cli-learnings.md) (what differs and why); [[[default:anvil-docs/using-another-ide/_index]]](C:/dev/project-library-global/anvil-docs/using-another-ide/_index.md) (working outside the editor); [[[default:anvil-docs/using-another-ide/commands]]](C:/dev/project-library-global/anvil-docs/using-another-ide/commands.md) (CLI commands).
+- **Topics:** hosting; screens.

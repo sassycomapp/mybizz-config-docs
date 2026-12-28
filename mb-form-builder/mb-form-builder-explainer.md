@@ -1,7 +1,7 @@
 ---
 title: "mb-form-builder-explainer"
 doc-id: "mb-6a95aa88"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 
 # mb-form-builder — Explainer
@@ -126,3 +126,8 @@ and the canonical spec
 ([[[mb-form-builder:mb-form-builder|Form-Builder Skill Specification]]](C:/mybizz/mb-form-builder/mb-form-builder.md), repo).*
 
 *End of document*
+
+## Links
+
+- **Uses:** [[[mybizz-config-docs:mb-form-builder/mb-form-builder-config]]](C:/mybizz/mybizz-config-docs/mb-form-builder/mb-form-builder-config.md) (current state); [[[mybizz-config-docs:mb-form-builder/mb-form-builder-reference]]](C:/mybizz/mybizz-config-docs/mb-form-builder/mb-form-builder-reference.md) (procedures and commands); [[[mybizz-config-docs:mb-form-builder/mb-form-builder-learnings]]](C:/mybizz/mybizz-config-docs/mb-form-builder/mb-form-builder-learnings.md) (what differs and why); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (form rules); [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) (how forms are built); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills list); [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) (rules).
+- **Topics:** screens; PDLF.
