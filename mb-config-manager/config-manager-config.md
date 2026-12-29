@@ -2,6 +2,9 @@
 title: "config-manager-config"
 doc-id: "mb-48323f1a"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "documents"]
+aliases: ["mb-48323f1a"]
 ---
 # mb-config-manager — Configuration
 

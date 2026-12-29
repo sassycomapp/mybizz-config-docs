@@ -2,6 +2,9 @@
 title: "mb-close-out-reference"
 doc-id: "mb-4b40508e"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "documents"]
+aliases: ["mb-4b40508e"]
 ---
 # mb-close-out — Reference
 

@@ -2,6 +2,9 @@
 title: "gbrain-dream-cycle-learnings"
 doc-id: "mb-b03f3642"
 updated: "2026-12-28"
+type: system
+tags: ["documents", "database"]
+aliases: ["mb-b03f3642"]
 ---
 # GBrain Dream Cycle — Learnings
 

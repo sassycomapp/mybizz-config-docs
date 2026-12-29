@@ -2,6 +2,9 @@
 title: "anvil-cli-explainer"
 doc-id: "mb-5488f725"
 updated: "2026-12-28"
+type: system
+tags: ["hosting", "screens"]
+aliases: ["mb-5488f725"]
 ---
 
 # anvil-cli — Explainer

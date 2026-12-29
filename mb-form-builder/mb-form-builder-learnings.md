@@ -2,6 +2,9 @@
 title: "mb-form-builder-learnings"
 doc-id: "mb-e892477f"
 updated: "2026-12-28"
+type: system
+tags: ["screens", "PDLF"]
+aliases: ["mb-e892477f"]
 ---
 
 # mb-form-builder — Learnings

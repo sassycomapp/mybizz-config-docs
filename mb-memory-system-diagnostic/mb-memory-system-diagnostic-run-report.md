@@ -2,6 +2,9 @@
 title: "mb-memory-system-diagnostic-run-report"
 doc-id: "mb-9c32dd94"
 updated: "2026-12-28"
+type: system
+tags: ["database", "testing"]
+aliases: ["mb-9c32dd94"]
 ---
 # Memory System Diagnostic — Run Report
 

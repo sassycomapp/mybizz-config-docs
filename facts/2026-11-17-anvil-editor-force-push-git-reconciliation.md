@@ -2,6 +2,8 @@
 title: "2026-11-17-anvil-editor-force-push-git-reconciliation"
 doc-id: "mb-f6a2984f"
 updated: "2026-11-17"
+type: record
+aliases: ["mb-f6a2984f"]
 ---
 # Anvil editor git commits force-push: reconcile a divergent pull
 

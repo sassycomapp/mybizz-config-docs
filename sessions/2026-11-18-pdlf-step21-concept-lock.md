@@ -2,6 +2,8 @@
 title: "2026-11-18-pdlf-step21-concept-lock"
 doc-id: "mb-3d57e4f8"
 updated: "2026-11-18"
+type: record
+aliases: ["mb-3d57e4f8"]
 ---
 # PDLF Step 21 — concept check and concept-locked (mb-3-cs, run app1)
 

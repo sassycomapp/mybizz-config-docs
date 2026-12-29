@@ -2,6 +2,8 @@
 title: "2026-09-16-011-magdoub-wireframe-config-mgmt"
 doc-id: "mb-c10b1e79"
 updated: "2026-11-06"
+type: record
+aliases: ["mb-c10b1e79"]
 ---
 # Session 011 — magdoub-wireframe config-management suite
 

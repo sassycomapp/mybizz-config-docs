@@ -2,6 +2,9 @@
 title: "memory-governor-explainer"
 doc-id: "mb-47216ab9"
 updated: "2026-12-28"
+type: system
+tags: ["database", "documents"]
+aliases: ["mb-47216ab9"]
 ---
 # Memory Governor — Explainer
 

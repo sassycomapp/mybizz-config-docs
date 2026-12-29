@@ -2,6 +2,9 @@
 title: "mb-archify-scope-learnings"
 doc-id: "mb-083dbb4b"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-083dbb4b"]
 ---
 
 # mb-archify-scope — Learnings

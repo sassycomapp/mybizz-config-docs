@@ -2,6 +2,9 @@
 title: "graphify-explainer"
 doc-id: "mb-c1bcfdd3"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-c1bcfdd3"]
 ---
 # Graphify Explainer
 

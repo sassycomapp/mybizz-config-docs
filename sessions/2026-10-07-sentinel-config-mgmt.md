@@ -2,6 +2,8 @@
 title: "2026-10-07-sentinel-config-mgmt"
 doc-id: "mb-ca9e9d9f"
 updated: "2026-10-07"
+type: record
+aliases: ["mb-ca9e9d9f"]
 ---
 # Session 2026-10-07 — mb-sentinel-review config-management build-out + run #1
 

@@ -330,6 +330,25 @@ class Lock(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stdout)
         self.good(self.run_as("work", "main", "check", self.sheet))
 
+    def test_the_step_progress_log(self):
+        os.environ["MB_PROGRESS_HOME"] = self.at
+        self.addCleanup(os.environ.pop, "MB_PROGRESS_HOME", None)
+        log = lambda: open(self.at + "/step-progress-log.md", encoding="utf-8").read()
+        self.started()
+        self.assertIn("🔄 Being done", log())
+        self.assertIn("0 of 1 tasks done", log())
+        self.worked()
+        self.verdicts()
+        self.assertIn("🔄 Checked, being closed", log())
+        self.good(self.run_as("work", "main", "close", self.sheet))
+        self.assertIn("✅ Done", log())
+        self.assertIn("1 of 1 tasks done", log())
+        self.psql("postgres", "INSERT INTO tasks (project_slug, run, step_number, task_no, title, created_at) "
+                              "VALUES ('mb-1-fda', 'app1', '34', 1, 'The next step', now() + interval '1 minute')")
+        self.good(self.run_as("work", "main", "progress", "mb-1-fda"))
+        self.assertIn("The next step", log())
+        self.assertNotIn("✅", log())                       # the list of the step before is cleared
+
     def test_steps_closed_before_the_lock_and_entries(self):
         self.psql("postgres", "ALTER TABLE steps DISABLE TRIGGER steps_guard; INSERT INTO steps (project_slug, step_number, run, status) VALUES ('mb-1-fda','22','app1','complete'); ALTER TABLE steps ENABLE TRIGGER steps_guard")
         self.assertEqual(self.agent("UPDATE steps SET notes_for_next_session = 'x' WHERE step_number = '22'").returncode, 0)

@@ -1,7 +1,10 @@
 ---
 title: "gbrain-reference"
 doc-id: "mb-bb4cbd8d"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: system
+tags: ["documents", "database"]
+aliases: ["mb-bb4cbd8d"]
 ---
 # GBrain — Reference: Commands, Mechanics, Incidents, Troubleshooting
 
@@ -73,11 +76,14 @@ Dream Cycle, Memory Governor, the authority model):
 
 | Command | Description |
 |---|---|
-| `gbrain search "<terms>"` | Keyword search (full-text) |
-| `gbrain query "<question>"` | Hybrid search (vector + keyword + expansion) |
-| `gbrain query "<q>" --source <id>` | Scope to one source |
-| `gbrain query "<q>" --limit N` / `--lang <lang>` / `--near-symbol <name>` | Limit / language filter / symbol anchor |
-| `gbrain query "<q>" --adaptive-return` | Tight result set for lookup questions |
+| `gbrain search "<terms>"` | The search Mybizz uses: words and meaning together, then reranked. No outside AI rewords the question |
+| `gbrain search "<terms>" --types policy,decision` | Only documents of these types |
+| `gbrain search "<terms>" --source <id>` | Only one source |
+| `gbrain search "<terms>" --limit N` | At most N results |
+| `gbrain list --type <type>` / `--tag <topic>` | Every document of a type or topic; nothing is paid |
+| `gbrain query` | Not used. The same search, with a paid AI rewording each question first |
+
+How a search is worded: [[[default:specifications-global/spec-search-lexicon]]](C:/dev/project-library-global/specifications-global/spec-search-lexicon.md).
 
 ### Code Analysis
 
@@ -140,10 +146,9 @@ itself tolerates their absence (it has fallbacks and can infer `type`);
 `tags` is optional (missing becomes `[]`); a custom field such as `doc-id`
 is safe — unknown frontmatter fields are preserved.
 
-**Lint on Mybizz documents:** Mybizz front matter is `title`, `doc-id` and
-`updated` only, so `gbrain lint` reports `missing-type` and `missing-created`
-on every Mybizz page; both are expected and never fixed. The parser infers
-`type` and needs no `created`. Only the other warning types are read:
+**Lint on Mybizz documents:** Mybizz front matter is `title`, `doc-id`,
+`updated`, `type`, `tags` and `aliases`, so `gbrain lint` reports
+`missing-created` on every Mybizz page; it is expected and never fixed. Only the other warning types are read:
 `placeholder-date` in a document that shows the date format, `huge-page` on
 large canonical documents and the Anvil documentation mirror, and any warning
 in `anvil-docs` (a read-only vendor mirror) are expected too.

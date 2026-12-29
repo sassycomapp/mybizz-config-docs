@@ -1,7 +1,10 @@
 ---
 title: "gbrain-learnings"
 doc-id: "mb-26f4e9cf"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: system
+tags: ["documents", "database"]
+aliases: ["mb-26f4e9cf"]
 ---
 # GBrain — Learnings
 
@@ -18,6 +21,10 @@ in full before any research, examination or proposal for this system.
 | L6 | The Voyage payment method sits on the organization that holds the API key. | Voyage limits keys in any organization without one to 3 requests a minute. | Voyage rate-limits documentation |
 | L7 | `gbrain delete` and every other command-line page write are refused with `owner_unavailable`, from WSL, OpenCode and Claude Code alike. A page with no file behind it is removed in two rounds. A full resync of its source writes the page out as a file, commit-all commits that file, then the file is deleted, committed, and the source is fully resynced again. Ownership is never claimed. | The writer and ownership model is not adopted (gbrain-config standing decision); claiming a source stops ordinary sync until activation is complete, so it waits for the next planned GBrain upgrade. The refusal comes from GBrain itself, so changing the tool that sends the command changes nothing. GBrain keeps a page that was never committed, rather than deleting it, and the first resync writes it out as a file. | `gbrain delete` refusal and the skills-catalog v3 to v5 removal, 2026-12-13; `gbrain-config.md` standing decision |
 | L8 | Claude Code reaches GBrain through the `gbrain` MCP server registered once at user scope (`claude mcp add --scope user`), with `OPENAI_API_KEY`, `VOYAGE_API_KEY` and `GBRAIN_QUERY_EMBED_TIMEOUT_MS` in the server's environment. A conversation gets the GBrain tools only when it starts. | Claude Code's own shell does not run `~/.bashrc` past its non-interactive guard, so the `gbrain` command run there has no keys and falls back to keyword search; a server registered for one folder only is missing in every other folder. | `claude mcp list` "gbrain ✔ Connected", 2026-12-13; `~/.bashrc` lines 6 to 8 |
+| L9 | Searches use `search`, not `query`. The agent words the question itself, from `spec-search-lexicon`. | `query` pays `gpt-5.2` to reword every question, about twenty times the cost of the search itself. | GBrain `src/core/ops/search.ts` |
+| L10 | Every document carries an explicit `type`. | GBrain guesses a type from folder names made for people and companies, so almost every Mybizz document became `concept`, and some became `note` or `email`, types it queues for a paid AI to read. | GBrain `src/core/facts/eligibility.ts`; the database |
+| L11 | The kinds of link are followed with `map-links.py`, not in GBrain. | GBrain's search uses kinds of link only for questions about people and companies, and its front matter links do not cross sources. | GBrain `src/core/search/relational-intent.ts`; `src/core/link-extraction.ts` |
+| L12 | Front matter is not searched as text. A name counts only in `aliases`, and only when it is the whole search. | Only the title and the body are indexed. | GBrain `src/core/search/hybrid.ts` |
 
 ## Links
 

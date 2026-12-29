@@ -2,6 +2,9 @@
 title: "config-manager-learnings"
 doc-id: "mb-8c382f68"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "documents"]
+aliases: ["mb-8c382f68"]
 ---
 # mb-config-manager — Learnings
 

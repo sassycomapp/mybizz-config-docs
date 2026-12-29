@@ -2,6 +2,9 @@
 title: "doc-suite-specification"
 doc-id: "mb-f4adba8c"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-f4adba8c"]
 ---
 # Doc Suite Specification — config / reference / explainer / learnings
 

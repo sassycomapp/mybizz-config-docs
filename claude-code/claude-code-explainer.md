@@ -2,6 +2,9 @@
 title: "claude-code-explainer"
 updated: "2026-12-28"
 doc-id: "mb-17d7736d"
+type: system
+tags: ["PDLF", "AI and voice"]
+aliases: ["mb-17d7736d"]
 ---
 # Claude Code — Explainer
 

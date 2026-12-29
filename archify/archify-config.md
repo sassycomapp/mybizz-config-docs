@@ -2,6 +2,9 @@
 title: "archify-config"
 doc-id: "mb-61a8f528"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-61a8f528"]
 ---
 # Archify — Configuration
 

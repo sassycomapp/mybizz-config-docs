@@ -2,6 +2,8 @@
 title: "2026-10-29-cupcake-no-agent-gate-approval"
 doc-id: "mb-18935479"
 updated: "2026-10-29"
+type: record
+aliases: ["mb-18935479"]
 ---
 Compiled the developer-authored rule no_agent_gate_approval into a live, tested Cupcake policy: agent bash calls may not run pdlf-gate.sh in any form except a whole shell segment ending `pdlf-gate.sh --check`, and may not write to the PDLF ledger's gates table by SQL; SELECT stays free for the orchestrator's approval checks.
 

@@ -2,6 +2,9 @@
 title: "sysdoc-creator-explainer"
 doc-id: "mb-1b1e5218"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-1b1e5218"]
 ---
 # sysdoc-creator — Explainer
 

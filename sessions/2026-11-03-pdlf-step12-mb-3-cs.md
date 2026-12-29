@@ -2,6 +2,8 @@
 title: "2026-11-03-pdlf-step12-mb-3-cs"
 doc-id: "mb-7fb7e700"
 updated: "2026-11-03"
+type: record
+aliases: ["mb-7fb7e700"]
 ---
 # PDLF Step 12 complete for mb-3-cs run app1 — design doc approved, /office-hours proven
 

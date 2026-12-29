@@ -2,6 +2,9 @@
 title: "memory-governor-config"
 doc-id: "mb-63bdf286"
 updated: "2026-12-28"
+type: system
+tags: ["database", "documents"]
+aliases: ["mb-63bdf286"]
 ---
 # Memory Governor Configuration
 

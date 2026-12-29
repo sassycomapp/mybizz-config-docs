@@ -2,6 +2,8 @@
 title: "2026-09-13-001-network-grants-and-session-memory"
 doc-id: "mb-7c41f10c"
 updated: "2026-10-07"
+type: record
+aliases: ["mb-7c41f10c"]
 ---
 # Session 001 — Network Grants and the Session Close-Out Design
 

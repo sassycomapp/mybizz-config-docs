@@ -2,6 +2,9 @@
 title: "postgresql-config"
 doc-id: "mb-a8b414df"
 updated: "2026-12-28"
+type: system
+tags: ["database", "security"]
+aliases: ["mb-a8b414df"]
 ---
 # PostgreSQL — Configuration
 

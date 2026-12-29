@@ -2,6 +2,8 @@
 title: "2026-11-18-psql-bridge-quoting"
 doc-id: "mb-b230ca1f"
 updated: "2026-11-18"
+type: record
+aliases: ["mb-b230ca1f"]
 ---
 # Ledger SQL through the WSL→PowerShell psql bridge: no embedded double quotes, no literal backslashes
 

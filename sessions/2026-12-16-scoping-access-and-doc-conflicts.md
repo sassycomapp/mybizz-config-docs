@@ -2,6 +2,8 @@
 title: "2026-12-16-scoping-access-and-doc-conflicts"
 doc-id: "mb-c3c46ee7"
 updated: "2026-12-16"
+type: record
+aliases: ["mb-c3c46ee7"]
 ---
 # Session 2026-12-16 — Scoping access across projects, and four document conflicts
 

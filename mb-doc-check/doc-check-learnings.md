@@ -2,6 +2,9 @@
 title: "doc-check-learnings"
 doc-id: "mb-0321e5b1"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-0321e5b1"]
 ---
 # mb-doc-check — Learnings
 

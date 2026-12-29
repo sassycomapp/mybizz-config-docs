@@ -2,6 +2,8 @@
 title: "2026-10-07-doc-anomalies-tasklist-v2"
 doc-id: "mb-3df77977"
 updated: "2026-10-07"
+type: record
+aliases: ["mb-3df77977"]
 ---
 # Session — 7 October 2026 — Documentation anomalies task list rebuilt
 

@@ -2,6 +2,9 @@
 title: "mb-close-out-learnings"
 doc-id: "mb-07f09f8b"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "documents"]
+aliases: ["mb-07f09f8b"]
 ---
 # mb-close-out — Learnings
 

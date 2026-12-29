@@ -2,6 +2,8 @@
 title: "2026-09-16-008-gstack-config-mgmt"
 doc-id: "mb-5e0b36c4"
 updated: "2026-10-14"
+type: record
+aliases: ["mb-5e0b36c4"]
 ---
 # Session 2026-09-16 — Configuration Management: gstack
 

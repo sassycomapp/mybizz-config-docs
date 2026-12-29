@@ -2,6 +2,9 @@
 title: "anvil-cli-learnings"
 doc-id: "mb-f4847222"
 updated: "2026-12-28"
+type: system
+tags: ["hosting", "screens"]
+aliases: ["mb-f4847222"]
 ---
 
 # anvil-cli — Learnings

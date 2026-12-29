@@ -2,6 +2,9 @@
 title: "postgresql-learnings"
 doc-id: "mb-9b586d8e"
 updated: "2026-12-28"
+type: system
+tags: ["database", "security"]
+aliases: ["mb-9b586d8e"]
 ---
 # PostgreSQL — Learnings
 

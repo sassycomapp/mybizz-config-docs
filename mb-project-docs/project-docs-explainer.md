@@ -2,6 +2,9 @@
 title: "project-docs-explainer"
 doc-id: "mb-9730dd51"
 updated: "2026-12-28"
+type: system
+tags: ["documents", "PDLF"]
+aliases: ["mb-9730dd51"]
 ---
 # mb-project-docs — Explainer
 

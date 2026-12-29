@@ -2,6 +2,9 @@
 title: "memory-governor-learnings"
 doc-id: "mb-7a408578"
 updated: "2026-12-28"
+type: system
+tags: ["database", "documents"]
+aliases: ["mb-7a408578"]
 ---
 # Memory Governor — Learnings
 

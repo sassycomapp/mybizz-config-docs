@@ -2,6 +2,9 @@
 title: "gstack-explainer"
 doc-id: "mb-b80e9856"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "testing"]
+aliases: ["mb-b80e9856"]
 ---
 # GStack Explainer
 

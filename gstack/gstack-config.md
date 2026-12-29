@@ -2,6 +2,9 @@
 title: "gstack-config"
 doc-id: "mb-41c80bdf"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "testing"]
+aliases: ["mb-41c80bdf"]
 ---
 # GStack Configuration
 

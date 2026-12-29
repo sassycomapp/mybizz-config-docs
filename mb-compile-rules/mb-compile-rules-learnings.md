@@ -2,6 +2,9 @@
 title: "mb-compile-rules-learnings"
 doc-id: "mb-5bf18b53"
 updated: "2026-12-28"
+type: system
+tags: ["security", "PDLF"]
+aliases: ["mb-5bf18b53"]
 ---
 # mb-compile-rules — Learnings
 

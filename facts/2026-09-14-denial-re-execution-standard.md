@@ -2,6 +2,8 @@
 title: "2026-09-14-denial-re-execution-standard"
 doc-id: "mb-c8b52248"
 updated: "2026-10-01"
+type: record
+aliases: ["mb-c8b52248"]
 ---
 # Durable fact — Developer standard on guard denials (2026-09-14)
 

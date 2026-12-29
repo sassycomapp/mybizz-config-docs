@@ -2,6 +2,8 @@
 title: "2026-11-17-mb-3-cs-step19-tickets"
 doc-id: "mb-9250a7d3"
 updated: "2026-11-17"
+type: record
+aliases: ["mb-9250a7d3"]
 ---
 # mb-3-cs: Step 19 (run app1) — 52 tickets and 28 flow diagrams
 

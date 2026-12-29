@@ -2,6 +2,9 @@
 title: "gbrain-dream-cycle-config"
 doc-id: "mb-c6df61ed"
 updated: "2026-12-28"
+type: system
+tags: ["documents", "database"]
+aliases: ["mb-c6df61ed"]
 ---
 # GBrain Dream Cycle — Configuration
 

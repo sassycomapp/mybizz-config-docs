@@ -2,6 +2,9 @@
 title: "cupcake-learnings"
 doc-id: "mb-a3fa7539"
 updated: "2026-12-28"
+type: system
+tags: ["security", "PDLF"]
+aliases: ["mb-a3fa7539"]
 ---
 # Cupcake — Learnings
 

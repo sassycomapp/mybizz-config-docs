@@ -1,7 +1,10 @@
 ---
 title: "doc-check-reference"
 doc-id: "mb-08c8ef59"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: system
+tags: ["documents"]
+aliases: ["mb-08c8ef59"]
 ---
 # mb-doc-check — Reference: Commands, Messages, Procedures, Troubleshooting
 
@@ -43,6 +46,7 @@ All are read-only; the agent runs every one.
 | `sources-check` | Compares `mb-doc-check.sources` with `gbrain sources list` | No |
 | `slug-selftest` | Compares the page-name rule with GBrain's own. `--paths FILE` uses a list of paths instead of the documents | No |
 | `install-hook --repo REPO` | Installs the pre-commit hook. It never overwrites an existing hook; it prints the line to add | Writes the hook |
+| `fields` | Counts the documents whose `type`, `tags` or `aliases` are not as they should be, and the documents of each type. With `--write` it corrects them; dates stay as they are. `--root REPO` limits it to one repository. Run it after the list of types changes | With `--write` |
 | `migrate --root REPO` | Counts documents lacking a code, title or date. With `--write` it adds them | With `--write` |
 | `rollout --repo REPO` | Puts every link of one repository in the standard form. Without `--write` it only reports. It refuses a repository with uncommitted changes unless `--force` | With `--write` |
 | `fix-broken --repo REPO` | Turns every link that points to nothing into plain words. `--include-ambiguous` also handles shared names | With `--write` |
@@ -106,7 +110,7 @@ python3 /mnt/c/mybizz/scripts/mb-doc-check.py sources-check
 ## Do not
 
 - Do not commit with `git commit --no-verify`, and do not commit from a Windows program. Both skip the hook.
-- Do not write the long link form, `doc-id` or `updated` by hand.
+- Do not write the long link form, `doc-id`, `updated`, `type` or `tags` by hand.
 - Do not run `rollout`, `fix-broken` or `eol` with `--force` unless you know why the repository has uncommitted changes.
 - Do not delete or reorder lines in `mb-doc-check.sources` without running `sources-check`.
 - Do not name a frontmatter field `date`.

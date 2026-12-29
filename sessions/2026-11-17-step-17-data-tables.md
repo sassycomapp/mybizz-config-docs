@@ -2,6 +2,8 @@
 title: "2026-11-17-step-17-data-tables"
 doc-id: "mb-107fd445"
 updated: "2026-11-17"
+type: record
+aliases: ["mb-107fd445"]
 ---
 # Step 17 ran: the app's tables now match the authoritative schema
 

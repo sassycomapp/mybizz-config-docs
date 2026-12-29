@@ -2,6 +2,9 @@
 title: "commit-all-explainer"
 doc-id: "mb-a85c9c4f"
 updated: "2026-12-28"
+type: system
+tags: ["documents", "PDLF"]
+aliases: ["mb-a85c9c4f"]
 ---
 # commit-all — Explainer
 

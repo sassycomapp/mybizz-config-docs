@@ -2,6 +2,8 @@
 title: "2026-11-17-no-upgrades-in-pdlf"
 doc-id: "mb-fe0f982b"
 updated: "2026-11-18"
+type: record
+aliases: ["mb-fe0f982b"]
 ---
 # No upgrades inside PDLF steps
 

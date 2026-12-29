@@ -2,6 +2,8 @@
 title: "2026-09-15-archify-scope-pre-work"
 doc-id: "mb-9ea4afb2"
 updated: "2026-10-04"
+type: record
+aliases: ["mb-9ea4afb2"]
 ---
 # Durable fact — Archify scoping skill pre-work
 

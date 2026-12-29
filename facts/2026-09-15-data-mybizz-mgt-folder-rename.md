@@ -2,6 +2,8 @@
 title: "2026-09-15-data-mybizz-mgt-folder-rename"
 doc-id: "mb-186553e0"
 updated: "2026-10-01"
+type: record
+aliases: ["mb-186553e0"]
 ---
 # Fact — data-mybizz-mgt folder rename (underscore dropped)
 

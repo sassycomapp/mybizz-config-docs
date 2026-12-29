@@ -1,7 +1,10 @@
 ---
 title: "gbrain-config"
 doc-id: "mb-b677b7b4"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: system
+tags: ["documents", "database"]
+aliases: ["mb-b677b7b4"]
 ---
 # GBrain — Configuration
 
@@ -78,6 +81,8 @@ dumps together with the old code.
 | Installed packs on disk | `gbrain-everything` only |
 | Bundled, not installed | `gbrain-base`, `gbrain-recommended`, `gbrain-creator`, `gbrain-investor`, `gbrain-engineer`, `gbrain-base-v2` |
 
+**Document types.** The types of Mybizz are written in each document's front matter by `mb-doc-check`, not declared in a pack. GBrain keeps an explicit `type` and filters on it. The list is in [[[default:adr-global/adr-document-frontmatter-and-identity]]](C:/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md).
+
 Known permanent limitation: no bundled pack extracts code-symbol call-graph
 edges (`code` type is `extractable: false` in every pack); `code-callers`/
 `code-callees` cannot resolve to defining chunks. Graphify's `get_neighbors`
@@ -111,6 +116,8 @@ gbrain-everything`, `mcp.publish_skills: true`.
 | `search.reranker.model` | `voyage:rerank-2.5` |
 | `search.reranker.timeout_ms` | `20000` |
 | `GBRAIN_QUERY_EMBED_TIMEOUT_MS` | `15000`, set in `~/.bashrc` and in the `gbrain` MCP environment in `~/.config/opencode/opencode.jsonc` |
+| Search tool used | `search`, never `query`; the wording comes from [[[default:specifications-global/spec-search-lexicon]]](C:/dev/project-library-global/specifications-global/spec-search-lexicon.md) |
+| Cost of a search | About 0.05p, nearly all of it reranking (estimate from the published price) |
 | Voyage account | Payment method on the organization that holds the API key (standard limits for `rerank-2.5`: 2000 requests and 2M tokens per minute) |
 | `/etc/gai.conf` | `precedence ::ffff:0:0/96  100` (IPv4 addresses are tried first) |
 | `systemd-timesyncd` in WSL | Disabled; Windows keeps the WSL clock |

@@ -2,6 +2,9 @@
 title: "mb-form-builder-config"
 doc-id: "mb-364826fa"
 updated: "2026-12-28"
+type: system
+tags: ["screens", "PDLF"]
+aliases: ["mb-364826fa"]
 ---
 
 # mb-form-builder — Configuration

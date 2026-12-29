@@ -1,7 +1,10 @@
 ---
 title: "doc-check-config"
 doc-id: "mb-e7e60242"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: system
+tags: ["documents"]
+aliases: ["mb-e7e60242"]
 ---
 # mb-doc-check — Configuration
 
@@ -28,7 +31,7 @@ Canonical current-state record of the `mb-doc-check` program. Agent-facing. What
 | How it runs | — | As a git `pre-commit` hook in each of the covered repositories listed in [[[mybizz-os-docs:operating-procedures/commit-all-repositories]]](C:/mybizz/mybizz-os-docs/operating-procedures/commit-all-repositories.md): `python3 /mnt/c/mybizz/scripts/mb-doc-check.py hook`. A commit made in WSL runs it; a commit made from a Windows program does not | [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) | |
 | Failure behavior | — | If the program itself fails with an internal error, it prints "skipped because of an internal problem" and lets the commit through. A bug never blocks work. The skipped documents are corrected at their next commit | `mb-doc-check.py` at `20afe8c` | |
 | Network and GBrain | — | None, except two commands: `sources-check` calls the `gbrain` command, and `slug-selftest` runs GBrain's own page-name function with `bun` | `mb-doc-check.py` at `20afe8c` | |
-| Tests | — | 156 automated tests (Python `unittest`), stored in `mybizz-config-docs\mb-doc-check\tests` and run with `bash /mnt/c/mybizz/mybizz-config-docs/mb-doc-check/tests/run-tests.sh`. It ends with `OK` | live run | |
+| Tests | — | 193 automated tests (Python `unittest`), stored in `mybizz-config-docs\mb-doc-check\tests` and run with `bash /mnt/c/mybizz/mybizz-config-docs/mb-doc-check/tests/run-tests.sh`. It ends with `OK` | live run | |
 
 ## Settings — covered repositories
 
@@ -65,7 +68,7 @@ Not covered: the code repositories, the Anvil clone and the memory governor's fo
 | `@eol` in `mb-doc-check.sources` | — | `lf`. Every committed document is stored with LF line endings. Without the line the endings are left as they are | `mb-doc-check.sources` | |
 | Stored link form | — | `[[[source-id:page-name|Shown text]]](C:/full/windows/path.md)`. Without shown text, the part from the pipe to the closing brackets is absent. Inside a markdown table row, the pipe before the shown text is written with a backslash in front of it, so the table keeps its columns. A link to a document outside the C: drive has no path part: `[[source-id:page-name]]`, because no clickable path exists | [[[mybizz-os-docs:os-reference-docs/documentation-linking-explainer]]](C:/mybizz/mybizz-os-docs/os-reference-docs/documentation-linking-explainer.md) | |
 | Page name | GBrain's rule | The path from the repository root in lower case, spaces as hyphens, accents removed, without `.md`. A port of GBrain's own rule | `slug-selftest`, read live (0 differences) | |
-| Frontmatter | — | `title` (the file name without `.md`, quoted), `doc-id` (`mb-` and eight hexadecimal characters, permanent) and `updated` (`"YYYY-MM-DD"`, the date of the last real change). Other fields are left alone | [[[mybizz-os-docs:os-reference-docs/frontmatter-conventions]]](C:/mybizz/mybizz-os-docs/os-reference-docs/frontmatter-conventions.md) | |
+| Frontmatter | — | `title` (the file name without `.md`, quoted), `doc-id` (`mb-` and eight hexadecimal characters, permanent) `updated` (`"YYYY-MM-DD"`, the date of the last real change), and for searches `type` (from the folder), `tags` (the topics) and `aliases` (the `doc-id` and any name an author added). `README.md`, `AGENTS.md`, `CLAUDE.md` and `SKILL.md` get no search fields. Other fields are left alone | [[[mybizz-os-docs:os-reference-docs/frontmatter-conventions]]](C:/mybizz/mybizz-os-docs/os-reference-docs/frontmatter-conventions.md) | |
 | Environment variables | — | `MB_DELETE_OK=1` lets a commit that deletes and adds documents at once go through (see the reference). `MB_DOC_CHECK_SOURCES` and `MB_DOC_CHECK_ROOTS` replace the two settings files. `MB_GBRAIN_DIR` and `MB_GBRAIN_BIN` point `slug-selftest` and `sources-check` at a different GBrain. `MB_DOC_CHECK_TODAY`, `MB_DOC_CHECK_ANYPATH` and `MB_DOC_CHECK_KEEP_SOURCES` exist for the automated tests only | `mb-doc-check.py` at `20afe8c` | |
 
 ## What it reads and writes

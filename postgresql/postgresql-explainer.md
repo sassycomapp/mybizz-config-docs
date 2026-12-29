@@ -2,6 +2,9 @@
 title: "postgresql-explainer"
 doc-id: "mb-e4410ed0"
 updated: "2026-12-28"
+type: system
+tags: ["database", "security"]
+aliases: ["mb-e4410ed0"]
 ---
 # PostgreSQL — Explainer
 

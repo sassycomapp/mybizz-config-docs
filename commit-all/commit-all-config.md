@@ -2,6 +2,9 @@
 title: "commit-all-config"
 doc-id: "mb-67ad2aee"
 updated: "2026-12-28"
+type: system
+tags: ["documents", "PDLF"]
+aliases: ["mb-67ad2aee"]
 ---
 # commit-all — Config
 

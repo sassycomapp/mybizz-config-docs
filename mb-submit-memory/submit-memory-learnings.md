@@ -2,6 +2,9 @@
 title: "submit-memory-learnings"
 doc-id: "mb-57436ffa"
 updated: "2026-12-28"
+type: system
+tags: ["database", "PDLF"]
+aliases: ["mb-57436ffa"]
 ---
 # mb-submit-memory — Learnings
 

@@ -2,6 +2,9 @@
 title: "commit-all-learnings"
 doc-id: "mb-439453fe"
 updated: "2026-12-28"
+type: system
+tags: ["documents", "PDLF"]
+aliases: ["mb-439453fe"]
 ---
 # commit-all — Learnings
 

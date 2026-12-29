@@ -2,6 +2,9 @@
 title: "mb-submit-memory-reference"
 doc-id: "mb-c96f4742"
 updated: "2026-12-28"
+type: system
+tags: ["database", "PDLF"]
+aliases: ["mb-c96f4742"]
 ---
 # mb-submit-memory — Reference: Usage, Invocation, and the Full Cycle
 

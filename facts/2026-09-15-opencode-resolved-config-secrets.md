@@ -2,6 +2,8 @@
 title: "2026-09-15-opencode-resolved-config-secrets"
 doc-id: "mb-1e29eb49"
 updated: "2026-10-14"
+type: record
+aliases: ["mb-1e29eb49"]
 ---
 # Fact — OpenCode resolved-config stdout is secret-bearing
 

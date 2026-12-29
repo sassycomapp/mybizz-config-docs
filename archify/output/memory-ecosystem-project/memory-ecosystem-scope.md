@@ -2,6 +2,8 @@
 title: "memory-ecosystem-scope"
 doc-id: "mb-8f007ac3"
 updated: "2026-10-05"
+type: system
+aliases: ["mb-8f007ac3"]
 ---
 # Scope Card — memory-ecosystem
 

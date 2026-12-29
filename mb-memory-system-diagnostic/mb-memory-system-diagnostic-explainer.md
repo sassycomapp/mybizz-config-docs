@@ -2,6 +2,9 @@
 title: "mb-memory-system-diagnostic-explainer"
 doc-id: "mb-dd98962e"
 updated: "2026-12-28"
+type: system
+tags: ["database", "testing"]
+aliases: ["mb-dd98962e"]
 ---
 # mb-memory-system-diagnostic — What It Is, What It Does, and Why It Is Built This Way
 

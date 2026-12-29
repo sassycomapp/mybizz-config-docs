@@ -2,6 +2,9 @@
 title: "opencode-learnings"
 doc-id: "mb-cecab1e4"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "AI and voice"]
+aliases: ["mb-cecab1e4"]
 ---
 # OpenCode — Learnings
 

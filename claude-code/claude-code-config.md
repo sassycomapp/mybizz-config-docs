@@ -1,7 +1,10 @@
 ---
 title: "claude-code-config"
-updated: "2026-12-28"
+updated: "2026-12-29"
 doc-id: "mb-fbdee83e"
+type: system
+tags: ["PDLF", "AI and voice"]
+aliases: ["mb-fbdee83e"]
 ---
 # Claude Code — Configuration
 
@@ -42,14 +45,13 @@ Canonical current-state configuration record. States facts, not history or rules
 | `permissions.deny` — Git | — | commit, push, merge, rebase, `reset --hard`, clean, `branch -D`, `tag -d` — each both as `git <cmd>` and `git * <cmd>`; `gh pr merge`, `gh release` | L4 |
 | `permissions.deny` — installs | — | `sudo`, `apt`, `apt-get`, `pip install`, `pip3 install`, `npm install`, `npm i`, `bun add`, `bun install`, `claude mcp add`, `claude plugin install` | |
 | `permissions.deny` — database | — | any command containing `DROP TABLE`, `DROP DATABASE` or `TRUNCATE` | |
-| `permissions.deny` — Windows | — | `powershell.exe`, `cmd.exe` | |
 | `permissions.deny` — controls | — | Edit of `~/.claude/settings.json`, `~/.config/cupcake/`, `pdlf-gate.sh`, `pdlf-sql.sh`, `pdlf-commit.sh`, `protected-files-hook.sh`, `pdlf-task.py`, `check-task.py`, `pdlf-lock.sql`, `pdlf-release.sh`, `install-pdlf-lock.sh`, `install-pdlf-lock.py`; any command containing `cookie-import-browser` | |
 | `permissions.ask` | — | Edit of any `CLAUDE.md` or `AGENTS.md`; `WebFetch`; `WebSearch` | L9 |
 | `hooks.PreToolUse` | none | Matcher `Edit\|Write\|MultiEdit\|NotebookEdit` runs `bash /mnt/c/mybizz/scripts/protected-files-hook.sh`, which refuses every agent write to a file named `CLAUDE.md` or `AGENTS.md`, in every mode; the agent drafts the file elsewhere and David copies it into place | L9 |
 | `sandbox.enabled` | `false` | `true` | |
 | `sandbox.failIfUnavailable` | `false` | `true` | |
 | `sandbox.autoAllowBashIfSandboxed` | `false` | `true` | |
-| `sandbox.excludedCommands` | none | `bash /mnt/c/mybizz/scripts/pdlf-sql.sh *`, `bash /mnt/c/mybizz/scripts/pdlf-commit.sh *`, `python3 /mnt/c/mybizz/scripts/pdlf-task.py *`, `gbrain *`, `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh *` | L5 |
+| `sandbox.excludedCommands` | none | `bash /mnt/c/mybizz/scripts/pdlf-sql.sh *`, `bash /mnt/c/mybizz/scripts/pdlf-commit.sh *`, `python3 /mnt/c/mybizz/scripts/pdlf-task.py *`, `gbrain *`, `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh *`, `powershell.exe *`, `cmd.exe *` | L5 |
 | `sandbox.network.allowedDomains` | none | `github.com`, `api.github.com`, `raw.githubusercontent.com`, `api.openai.com`, `api.voyageai.com` | |
 | `sandbox.filesystem.denyRead` | issuer's credential list | adds `/mnt/c/pdlf/.env`, `~/.secrets`, `~/.pgpass`, `C:\data-mybizz-mgt\credentials`, `%APPDATA%\postgresql` | |
 | `sandbox.filesystem.denyWrite` | — | `~/.claude/settings.json`, `~/.config/cupcake`, `pdlf-gate.sh`, `pdlf-sql.sh`, `pdlf-commit.sh`, `protected-files-hook.sh`, `pdlf-task.py`, `check-task.py`, `pdlf-lock.sql`, `pdlf-release.sh`, `install-pdlf-lock.sh`, `install-pdlf-lock.py` | |
@@ -70,7 +72,7 @@ One file per project workspace, the same in every one except the project folder:
 
 | Agent | Source | Installed copy |
 |---|---|---|
-| `systems-manager` | `C:\mybizz\scripts\agents\systems-manager.md` | `~/.claude/agents/systems-manager.md`, put in place by the developer with `install-pdlf-lock.sh`. Its values: [[[pdlf:pdlf-library/systems-manager/systems-manager-config]]](C:/pdlf/pdlf-library/systems-manager/systems-manager-config.md) |
+| `controller`, `librarian`, `orchestrator`, `qc`, not yet built | `C:\mybizz\scripts\agents\{name}.md` | `~/.claude/agents/{name}.md`, put in place by the developer. Their values: [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md) |
 
 ## Skills
 

@@ -74,6 +74,8 @@ class OneList(unittest.TestCase):
         adr = open(self.ADR, encoding="utf-8").read()
         tool = open("/mnt/c/mybizz/scripts/map-links.py", encoding="utf-8").read()
         topics = re.search(r"(?m)^\s+(bookings; .+)\.\s*$", adr).group(1).split("; ")
-        kinds = tuple(k.lower() for k in re.findall(r"(?m)^\| (Governs|Uses|Built from|Tested by|Varies) +\|", adr))
+        kinds = tuple(k.lower() for k in re.findall(r"(?m)^\| (Governs|Uses|Built from|Tested by|Varies|Implements|Supersedes) +\|", adr))
+        types = re.findall(r"(?m)^\| `([a-z-]+)` \|", adr.split("The type is the first line")[1].split("\n---\n")[0])[1:]
+        self.assertEqual(types, [kind for _pattern, kind in b.m.TYPE_RULES])
         self.assertEqual(tuple(topics), b.m.TOPICS); self.assertEqual(kinds, b.m.LINK_KINDS)
         self.assertEqual(tuple(re.findall(r'"([^"]+)"', re.search(r"(?m)^KINDS = \((.+)\)", tool).group(1))), b.m.LINK_KINDS)

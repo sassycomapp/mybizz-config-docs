@@ -2,6 +2,9 @@
 title: "mb-memory-system-diagnostic-reference"
 doc-id: "mb-b0ec721d"
 updated: "2026-12-28"
+type: system
+tags: ["database", "testing"]
+aliases: ["mb-b0ec721d"]
 ---
 # mb-memory-system-diagnostic — Reference: Invocation, Sections, Gates, Reporting
 

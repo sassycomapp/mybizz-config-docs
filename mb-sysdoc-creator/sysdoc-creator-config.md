@@ -2,6 +2,9 @@
 title: "sysdoc-creator-config"
 doc-id: "mb-7688c176"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-7688c176"]
 ---
 # sysdoc-creator — Config
 

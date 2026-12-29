@@ -2,6 +2,9 @@
 title: "mb-form-builder-reference"
 doc-id: "mb-d971c150"
 updated: "2026-12-28"
+type: system
+tags: ["screens", "PDLF"]
+aliases: ["mb-d971c150"]
 ---
 
 # mb-form-builder — Reference

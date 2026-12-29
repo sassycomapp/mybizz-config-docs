@@ -47,7 +47,7 @@ class Hook(Repo):
         m.SOURCES = m.SourceMap({"s": self.d}, eol="keep")
         self.w("a.md", self.FM); self.commit("2030-01-02"); self.assertIn(b"\r\n", self.r("a.md"))
     def test_lf_documents_are_untouched(self):
-        raw = b'---\ntitle: "a"\ndoc-id: "mb-00000001"\nupdated: "2030-01-02"\n---\nbody\n'; self.w("a.md", raw); self.commit("2030-01-02"); self.assertEqual(self.r("a.md"), raw)
+        raw = b'---\ntitle: "a"\ndoc-id: "mb-00000001"\nupdated: "2030-01-02"\ntype: system\naliases: ["mb-00000001"]\n---\nbody\n'; self.w("a.md", raw); self.commit("2030-01-02"); self.assertEqual(self.r("a.md"), raw)
 
 class Command(Repo):
     def run_(self, *a):

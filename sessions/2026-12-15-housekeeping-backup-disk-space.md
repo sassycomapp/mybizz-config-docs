@@ -2,6 +2,8 @@
 title: "2026-12-15-housekeeping-backup-disk-space"
 doc-id: "mb-ddd63f32"
 updated: "2026-12-15"
+type: record
+aliases: ["mb-ddd63f32"]
 ---
 # Session 2026-12-15 — Housekeeping: temporary folders, Google Drive sync, backup, disk space
 

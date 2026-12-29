@@ -2,6 +2,9 @@
 title: "cupcake-explainer"
 doc-id: "mb-258b7bd2"
 updated: "2026-12-28"
+type: system
+tags: ["security", "PDLF"]
+aliases: ["mb-258b7bd2"]
 ---
 # Cupcake — Mechanical Policy Enforcement for AI Coding Agents
 

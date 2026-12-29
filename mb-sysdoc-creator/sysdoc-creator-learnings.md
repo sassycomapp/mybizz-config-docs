@@ -2,6 +2,9 @@
 title: "sysdoc-creator-learnings"
 doc-id: "mb-ad2e912c"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-ad2e912c"]
 ---
 
 # sysdoc-creator — Learnings

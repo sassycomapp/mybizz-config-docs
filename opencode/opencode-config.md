@@ -2,6 +2,9 @@
 title: "opencode-config"
 doc-id: "mb-c7616d53"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "AI and voice"]
+aliases: ["mb-c7616d53"]
 ---
 # OpenCode Configuration
 

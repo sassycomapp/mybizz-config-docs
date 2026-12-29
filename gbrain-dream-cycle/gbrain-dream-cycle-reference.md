@@ -2,6 +2,9 @@
 title: "gbrain-dream-cycle-reference"
 doc-id: "mb-afe3a341"
 updated: "2026-12-28"
+type: system
+tags: ["documents", "database"]
+aliases: ["mb-afe3a341"]
 ---
 # GBrain Dream Cycle — Reference: Invocation, Verification, Diagnostics
 

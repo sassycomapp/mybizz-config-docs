@@ -2,6 +2,8 @@
 title: "2026-11-07-pdlf-step15-mb-3-cs"
 doc-id: "mb-09b6dec2"
 updated: "2026-12-16"
+type: record
+aliases: ["mb-09b6dec2"]
 ---
 # PDLF Step 15 — engineering review, mb-3-cs run app1
 

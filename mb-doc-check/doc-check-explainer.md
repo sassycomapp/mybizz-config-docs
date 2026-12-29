@@ -2,6 +2,9 @@
 title: "doc-check-explainer"
 doc-id: "mb-632b78c3"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-632b78c3"]
 ---
 # mb-doc-check — Explainer
 

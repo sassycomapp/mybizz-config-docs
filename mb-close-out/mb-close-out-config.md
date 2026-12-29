@@ -2,6 +2,9 @@
 title: "mb-close-out-config"
 doc-id: "mb-e1c4d0bf"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "documents"]
+aliases: ["mb-e1c4d0bf"]
 ---
 # mb-close-out — Config
 

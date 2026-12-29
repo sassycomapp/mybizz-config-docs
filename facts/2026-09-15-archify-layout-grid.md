@@ -2,6 +2,8 @@
 title: "2026-09-15-archify-layout-grid"
 doc-id: "mb-8b7e83cc"
 updated: "2026-10-04"
+type: record
+aliases: ["mb-8b7e83cc"]
 ---
 # Durable fact — Archify dataflow grid budget and the corridor wall
 

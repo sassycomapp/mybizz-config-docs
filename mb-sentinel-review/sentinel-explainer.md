@@ -2,6 +2,9 @@
 title: "sentinel-explainer"
 doc-id: "mb-d54f779d"
 updated: "2026-12-28"
+type: system
+tags: ["security", "PDLF"]
+aliases: ["mb-d54f779d"]
 ---
 # Sentinel — What It Is and Why It Works This Way
 

@@ -2,6 +2,9 @@
 title: "opencode-reference"
 doc-id: "mb-2a5a7cdf"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "AI and voice"]
+aliases: ["mb-2a5a7cdf"]
 ---
 # OpenCode Reference
 

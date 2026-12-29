@@ -2,6 +2,8 @@
 title: "2026-09-14-002-graphify-config-mgmt"
 doc-id: "mb-2bb59395"
 updated: "2026-10-05"
+type: record
+aliases: ["mb-2bb59395"]
 ---
 # Session 2026-09-14 — Configuration Management: graphify
 

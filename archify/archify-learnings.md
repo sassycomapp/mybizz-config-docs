@@ -2,6 +2,9 @@
 title: "archify-learnings"
 doc-id: "mb-98ffa11b"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-98ffa11b"]
 ---
 # Archify — Learnings
 

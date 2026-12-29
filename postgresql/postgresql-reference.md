@@ -1,7 +1,10 @@
 ---
 title: "postgresql-reference"
 doc-id: "mb-5bad908d"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: system
+tags: ["database", "security"]
+aliases: ["mb-5bad908d"]
 ---
 # PostgreSQL — Reference
 
@@ -75,7 +78,7 @@ The brackets keep the `.env` values out of the developer's terminal.
 
 ### The lock — developer-run
 
-`C:\mybizz\scripts\install-pdlf-lock.sh` applies `pdlf-lock.sql` (the table `tasks`, the user `pdlf_checker` and the lock's rules), gives `pdlf_checker` its password, and puts the Systems Manager and its settings in place. It may be run again. What it holds: [[[pdlf:pdlf-library/systems-manager/systems-manager-config]]](C:/pdlf/pdlf-library/systems-manager/systems-manager-config.md).
+`C:\mybizz\scripts\install-pdlf-lock.sh` applies `pdlf-lock.sql` (the table `tasks`, the user `pdlf_checker` and the lock's rules), gives `pdlf_checker` its password, and puts the PDLF agent file and the settings in place. It may be run again. What it holds: [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md).
 
 ```bash
 bash /mnt/c/mybizz/scripts/install-pdlf-lock.sh

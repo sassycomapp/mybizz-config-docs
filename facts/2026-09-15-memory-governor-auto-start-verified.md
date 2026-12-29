@@ -2,6 +2,8 @@
 title: "2026-09-15-memory-governor-auto-start-verified"
 doc-id: "mb-a782c00a"
 updated: "2026-10-01"
+type: record
+aliases: ["mb-a782c00a"]
 ---
 # Fact — memory governor auto-start installed and verified
 

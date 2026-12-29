@@ -2,6 +2,9 @@
 title: "project-docs-learnings"
 doc-id: "mb-e633e576"
 updated: "2026-12-28"
+type: system
+tags: ["documents", "PDLF"]
+aliases: ["mb-e633e576"]
 ---
 # mb-project-docs — Learnings
 

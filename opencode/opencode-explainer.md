@@ -2,6 +2,9 @@
 title: "opencode-explainer"
 doc-id: "mb-4e022a9c"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "AI and voice"]
+aliases: ["mb-4e022a9c"]
 ---
 # OpenCode Explainer
 

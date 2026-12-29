@@ -1,7 +1,10 @@
 ---
 title: "gbrain-explainer"
 doc-id: "mb-3187a352"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: system
+tags: ["documents", "database"]
+aliases: ["mb-3187a352"]
 ---
 # GBrain — Explainer
 
@@ -66,8 +69,11 @@ wrapper is not followed by this version.
 
 Search is hybrid: exact keyword matching combined with vector-based semantic
 matching (content embedded via an external model, so meaning-similar text is
-mathematically close even with zero shared words), optionally expanded by an
-LLM to catch related phrasings. **Schema packs govern what structure gets
+mathematically close even with zero shared words). GBrain can also have an LLM
+reword each question; Mybizz does not use that, because the agent that asks can
+word the question itself at no cost. Each document carries a type, so a search
+can be limited to policies, features or manual pages.
+**Schema packs govern what structure gets
 extracted** — a page type marked `extractable: false` in the active pack is
 indexed for search but nothing more is ever built from it; this single
 mechanic is the entire reason the code call-graph doesn't work through GBrain
@@ -81,7 +87,7 @@ re-explaining — not competing with the first source of truth.
 ## What it can do
 
 - **Persistent cross-session memory** — documents, decisions, ADRs, and code stored as searchable content that survives every session boundary.
-- **Hybrid semantic search** — keyword + vector + LLM query expansion, so queries find conceptually related content with different wording.
+- **Hybrid semantic search** — keyword and vector together, so a search finds related content with different wording, limited to a type of document where that helps.
 - **Source-scoped or federated retrieval** — per-project scoping by default, explicit cross-source reach, and federated sources for shared material.
 - **Code-symbol lookup** — definition and reference finding (`code-def`/`code-refs`) across indexed code sources.
 - **Structured extraction governed by schema packs** — page types, link types, and per-type extractability determining what becomes queryable structure.

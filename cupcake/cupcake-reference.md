@@ -2,6 +2,9 @@
 title: "cupcake-reference"
 doc-id: "mb-e79d3d01"
 updated: "2026-12-28"
+type: system
+tags: ["security", "PDLF"]
+aliases: ["mb-e79d3d01"]
 ---
 # Cupcake — Reference
 

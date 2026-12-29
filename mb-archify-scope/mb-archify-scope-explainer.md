@@ -2,6 +2,9 @@
 title: "mb-archify-scope-explainer"
 doc-id: "mb-b249e1f5"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-b249e1f5"]
 ---
 
 # mb-archify-scope — Explainer

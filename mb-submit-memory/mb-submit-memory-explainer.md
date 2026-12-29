@@ -2,6 +2,9 @@
 title: "mb-submit-memory-explainer"
 doc-id: "mb-91eb637f"
 updated: "2026-12-28"
+type: system
+tags: ["database", "PDLF"]
+aliases: ["mb-91eb637f"]
 ---
 # mb-submit-memory — Explainer
 

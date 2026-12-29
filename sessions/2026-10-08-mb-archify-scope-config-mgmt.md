@@ -2,6 +2,8 @@
 title: "2026-10-08 — mb-archify-scope config-management build-out + run #1"
 doc-id: "mb-306abebe"
 updated: "2026-10-08"
+type: record
+aliases: ["mb-306abebe"]
 ---
 
 # Session — mb-archify-scope config-management build-out + run #1 (2026-10-07/08)

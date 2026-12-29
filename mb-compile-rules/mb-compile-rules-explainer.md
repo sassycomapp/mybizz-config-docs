@@ -2,6 +2,9 @@
 title: "mb-compile-rules-explainer"
 doc-id: "mb-3c93f17d"
 updated: "2026-12-28"
+type: system
+tags: ["security", "PDLF"]
+aliases: ["mb-3c93f17d"]
 ---
 # mb-compile-rules — Explainer
 

@@ -2,6 +2,9 @@
 title: "anvil-cli-reference"
 doc-id: "mb-c30890dd"
 updated: "2026-12-28"
+type: system
+tags: ["hosting", "screens"]
+aliases: ["mb-c30890dd"]
 ---
 
 # anvil-cli — Reference

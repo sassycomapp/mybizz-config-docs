@@ -2,6 +2,9 @@
 title: "claude-code-reference"
 updated: "2026-12-28"
 doc-id: "mb-489b1d74"
+type: system
+tags: ["PDLF", "AI and voice"]
+aliases: ["mb-489b1d74"]
 ---
 # Claude Code — Reference
 

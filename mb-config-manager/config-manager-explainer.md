@@ -2,6 +2,9 @@
 title: "config-manager-explainer"
 doc-id: "mb-c28cb8f9"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "documents"]
+aliases: ["mb-c28cb8f9"]
 ---
 # mb-config-manager — Explainer
 

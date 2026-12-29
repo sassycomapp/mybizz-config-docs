@@ -2,6 +2,9 @@
 title: "config-manager-agent"
 doc-id: "mb-4855d95c"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "documents"]
+aliases: ["mb-4855d95c"]
 ---
 # mb-config-manager
 

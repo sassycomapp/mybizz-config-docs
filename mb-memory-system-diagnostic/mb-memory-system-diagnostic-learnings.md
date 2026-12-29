@@ -2,6 +2,9 @@
 title: "mb-memory-system-diagnostic-learnings"
 doc-id: "mb-dde12f3e"
 updated: "2026-12-28"
+type: system
+tags: ["database", "testing"]
+aliases: ["mb-dde12f3e"]
 ---
 # mb-memory-system-diagnostic — Learnings
 

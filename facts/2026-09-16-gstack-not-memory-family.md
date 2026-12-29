@@ -2,6 +2,8 @@
 title: "2026-09-16-gstack-not-memory-family"
 doc-id: "mb-6ed01780"
 updated: "2026-10-01"
+type: record
+aliases: ["mb-6ed01780"]
 ---
 # Fact — GStack is not a memory-family member
 

@@ -2,6 +2,9 @@
 title: "config-manager-register"
 doc-id: "mb-6ce71949"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "documents"]
+aliases: ["mb-6ce71949"]
 ---
 # mb-config-manager — Register
 

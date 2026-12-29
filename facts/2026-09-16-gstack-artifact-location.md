@@ -2,6 +2,8 @@
 title: "2026-09-16-gstack-artifact-location"
 doc-id: "mb-3ba82a94"
 updated: "2026-10-01"
+type: record
+aliases: ["mb-3ba82a94"]
 ---
 # Fact — GStack artifact location and the missing gstack-outputs lane
 

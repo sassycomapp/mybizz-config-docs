@@ -2,6 +2,9 @@
 title: "project-docs-reference"
 doc-id: "mb-6950e749"
 updated: "2026-12-28"
+type: system
+tags: ["documents", "PDLF"]
+aliases: ["mb-6950e749"]
 ---
 # mb-project-docs — Reference
 

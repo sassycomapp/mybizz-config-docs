@@ -1,7 +1,10 @@
 ---
 title: "commit-all-reference"
 doc-id: "mb-52b1ef35"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: system
+tags: ["documents", "PDLF"]
+aliases: ["mb-52b1ef35"]
 ---
 # commit-all — Reference
 
@@ -21,7 +24,7 @@ bash /mnt/c/mybizz/scripts/commit-all.sh --status     # read-only preview — ag
 | The script (the issuer standard) | `C:\mybizz\scripts\commit-all.sh` | `6dd62c8` | 2026-10-20 |
 | Repository register | [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) — section "Commit hook and `commit-all.sh`" | — | 2026-10-20 |
 | Developer how-to | [[[mybizz-os-docs:operating-procedures/commit-all-repositories]]](C:/mybizz/mybizz-os-docs/operating-procedures/commit-all-repositories.md) | — | 2026-10-20 |
-| Governing policy for who runs it | [[[default:rules-cupcake-global/no_autonomous_commits_pushes_merges_releases_or_deployments]]](C:/dev/project-library-global/rules-cupcake-global/no_autonomous_commits_pushes_merges_releases_or_deployments.md) · [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) §Operational status | — | 2026-10-20 |
+| Governing policy for who runs it | [[default:rules-cupcake-global/no_autonomous_commits_pushes_merges_releases_or_deployments]] · [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md) §Operational status | — | 2026-10-20 |
 
 ## Checks
 

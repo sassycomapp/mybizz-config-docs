@@ -2,6 +2,8 @@
 title: "2026-10-31-pdlf-step11-mb-3-cs"
 doc-id: "mb-c5110c70"
 updated: "2026-10-31"
+type: record
+aliases: ["mb-c5110c70"]
 ---
 # PDLF Step 11 completed — mb-3-cs (run app1)
 

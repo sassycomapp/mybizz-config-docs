@@ -2,6 +2,9 @@
 title: "config-manager-reference"
 doc-id: "mb-8ddcefac"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "documents"]
+aliases: ["mb-8ddcefac"]
 ---
 # mb-config-manager — Reference
 

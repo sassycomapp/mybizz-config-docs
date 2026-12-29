@@ -2,6 +2,9 @@
 title: "mb-form-builder-explainer"
 doc-id: "mb-6a95aa88"
 updated: "2026-12-28"
+type: system
+tags: ["screens", "PDLF"]
+aliases: ["mb-6a95aa88"]
 ---
 
 # mb-form-builder — Explainer

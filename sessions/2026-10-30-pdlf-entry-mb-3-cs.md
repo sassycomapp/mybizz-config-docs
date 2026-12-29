@@ -2,6 +2,8 @@
 title: "2026-10-30-pdlf-entry-mb-3-cs"
 doc-id: "mb-c7d02dbf"
 updated: "2026-10-30"
+type: record
+aliases: ["mb-c7d02dbf"]
 ---
 # PDLF entry — mb-3-cs registered through entry 03 (new-app-with-context)
 

@@ -2,6 +2,8 @@
 title: "2026-12-14-final-readiness-audit-go"
 doc-id: "mb-7461a43c"
 updated: "2026-12-14"
+type: record
+aliases: ["mb-7461a43c"]
 ---
 # Session 2026-12-14 — Final readiness audit: PDLF and all four projects GO
 

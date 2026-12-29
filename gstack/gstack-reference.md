@@ -2,6 +2,9 @@
 title: "gstack-reference"
 doc-id: "mb-c02446bd"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "testing"]
+aliases: ["mb-c02446bd"]
 ---
 # GStack Reference
 

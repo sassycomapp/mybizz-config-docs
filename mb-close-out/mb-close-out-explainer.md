@@ -2,6 +2,9 @@
 title: "mb-close-out-explainer"
 doc-id: "mb-a72cf175"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "documents"]
+aliases: ["mb-a72cf175"]
 ---
 # mb-close-out — Explainer
 

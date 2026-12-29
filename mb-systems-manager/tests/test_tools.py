@@ -78,7 +78,7 @@ class Tools(unittest.TestCase):
                 user = json.load(f)
             with open(space + "/settings.local.json", encoding="utf-8") as f:
                 after = json.load(f)
-            self.assertEqual(user["permissions"]["allow"], ["Read", f"Bash(python3 {SCRIPTS}/pdlf-task.py:*)"])
+            self.assertEqual(user["permissions"]["allow"], ["Read", "Bash(python3 /mnt/c/mybizz/scripts/pdlf-task.py:*)"])
             self.assertEqual(user["permissions"]["deny"][0], "Bash(sudo:*)")
             self.assertEqual(after["permissions"]["deny"], ["Edit(//mnt/c/pdlf/**)"])
             self.assertEqual(after["sandbox"]["filesystem"], {"allowWrite": ["/mnt/c/dev/dev-mb-x", hub], "denyWrite": ["/mnt/c/pdlf"]})

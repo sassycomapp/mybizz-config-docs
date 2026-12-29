@@ -2,6 +2,9 @@
 title: "graphify-config"
 doc-id: "mb-765e162c"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-765e162c"]
 ---
 # Graphify Configuration
 

@@ -2,6 +2,8 @@
 title: "2026-09-14-memory-family"
 doc-id: "mb-c48dfae1"
 updated: "2026-10-04"
+type: record
+aliases: ["mb-c48dfae1"]
 ---
 # Durable fact — The memory family
 

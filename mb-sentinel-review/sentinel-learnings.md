@@ -2,6 +2,9 @@
 title: "sentinel-learnings"
 doc-id: "mb-90730783"
 updated: "2026-12-28"
+type: system
+tags: ["security", "PDLF"]
+aliases: ["mb-90730783"]
 ---
 
 # sentinel — Learnings

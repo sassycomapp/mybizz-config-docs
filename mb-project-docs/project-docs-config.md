@@ -2,6 +2,9 @@
 title: "project-docs-config"
 doc-id: "mb-f7c435e5"
 updated: "2026-12-28"
+type: system
+tags: ["documents", "PDLF"]
+aliases: ["mb-f7c435e5"]
 ---
 # mb-project-docs — Config
 

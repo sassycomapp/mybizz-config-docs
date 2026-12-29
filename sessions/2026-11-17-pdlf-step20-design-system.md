@@ -2,6 +2,8 @@
 title: "2026-11-17-pdlf-step20-design-system"
 doc-id: "mb-a636f57b"
 updated: "2026-11-18"
+type: record
+aliases: ["mb-a636f57b"]
 ---
 # PDLF Step 20 — Design System (run app1) — 2026-11-17
 

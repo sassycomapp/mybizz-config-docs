@@ -2,6 +2,8 @@
 title: "2026-09-15-001-data-mybizz-mgt-repo-registration"
 doc-id: "mb-7c925181"
 updated: "2026-10-05"
+type: record
+aliases: ["mb-7c925181"]
 ---
 # Session 2026-09-15 — data-mybizz-mgt repo + GBrain + opencode registration
 

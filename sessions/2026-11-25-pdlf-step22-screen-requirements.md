@@ -2,6 +2,8 @@
 title: "2026-11-25-pdlf-step22-screen-requirements"
 doc-id: "mb-dd03d0ae"
 updated: "2026-11-25"
+type: record
+aliases: ["mb-dd03d0ae"]
 ---
 # Session — 2026-11-25 — PDLF Step 22 resumed after a credit stop (mb-3-cs app1)
 

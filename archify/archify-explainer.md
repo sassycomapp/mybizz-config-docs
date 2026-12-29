@@ -2,6 +2,9 @@
 title: "archify-explainer"
 doc-id: "mb-7923ad74"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-7923ad74"]
 ---
 # Archify — Explainer
 

@@ -2,6 +2,9 @@
 title: "mb-archify-scope-reference"
 doc-id: "mb-09517645"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-09517645"]
 ---
 
 # mb-archify-scope — Reference

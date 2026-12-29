@@ -2,6 +2,9 @@
 title: "graphify-learnings"
 doc-id: "mb-372fad08"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-372fad08"]
 ---
 # Graphify — Learnings
 

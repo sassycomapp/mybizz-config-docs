@@ -2,6 +2,8 @@
 title: "2026-11-17-mb-3-cs-step18-pull-local"
 doc-id: "mb-bd9aa763"
 updated: "2026-11-17"
+type: record
+aliases: ["mb-bd9aa763"]
 ---
 # mb-3-cs: Step 18 (run app1) — pull to local verified
 

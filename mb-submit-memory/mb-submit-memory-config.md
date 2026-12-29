@@ -2,6 +2,9 @@
 title: "mb-submit-memory-config"
 doc-id: "mb-e76d96dd"
 updated: "2026-12-28"
+type: system
+tags: ["database", "PDLF"]
+aliases: ["mb-e76d96dd"]
 ---
 # mb-submit-memory — Configuration
 

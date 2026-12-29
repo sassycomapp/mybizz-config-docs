@@ -2,6 +2,9 @@
 title: "graphify-reference"
 doc-id: "mb-eda396e1"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-eda396e1"]
 ---
 # Graphify Reference
 

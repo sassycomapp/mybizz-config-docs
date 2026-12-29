@@ -2,6 +2,9 @@
 title: "cupcake-config"
 doc-id: "mb-afd0ad78"
 updated: "2026-12-28"
+type: system
+tags: ["security", "PDLF"]
+aliases: ["mb-afd0ad78"]
 ---
 # Cupcake — Configuration
 

@@ -2,6 +2,9 @@
 title: "gbrain-dream-cycle-explainer"
 doc-id: "mb-957d54e7"
 updated: "2026-12-28"
+type: system
+tags: ["documents", "database"]
+aliases: ["mb-957d54e7"]
 ---
 # GBrain Dream Cycle — Explainer
 

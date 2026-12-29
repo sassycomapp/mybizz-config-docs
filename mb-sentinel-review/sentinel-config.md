@@ -2,6 +2,9 @@
 title: "sentinel-config"
 doc-id: "mb-967f5148"
 updated: "2026-12-28"
+type: system
+tags: ["security", "PDLF"]
+aliases: ["mb-967f5148"]
 ---
 # Sentinel Configuration
 

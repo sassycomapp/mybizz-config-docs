@@ -2,6 +2,9 @@
 title: "claude-code-learnings"
 updated: "2026-12-28"
 doc-id: "mb-e49b6f72"
+type: system
+tags: ["PDLF", "AI and voice"]
+aliases: ["mb-e49b6f72"]
 ---
 # Claude Code — Learnings
 

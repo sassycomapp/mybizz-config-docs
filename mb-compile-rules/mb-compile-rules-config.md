@@ -2,6 +2,9 @@
 title: "mb-compile-rules-config"
 doc-id: "mb-9fcb2ee6"
 updated: "2026-12-28"
+type: system
+tags: ["security", "PDLF"]
+aliases: ["mb-9fcb2ee6"]
 ---
 # mb-compile-rules — Configuration
 

@@ -2,6 +2,8 @@
 title: "2026-09-15-006-archify-scope-skill"
 doc-id: "mb-6c56787b"
 updated: "2026-11-06"
+type: record
+aliases: ["mb-6c56787b"]
 ---
 # Session 006 — mb-archify-scope
 

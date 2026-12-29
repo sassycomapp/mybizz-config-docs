@@ -2,6 +2,9 @@
 title: "archify-reference"
 doc-id: "mb-c9f14557"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-c9f14557"]
 ---
 # Archify — Reference
 

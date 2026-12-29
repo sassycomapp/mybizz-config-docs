@@ -2,6 +2,9 @@
 title: "anvil-cli-config"
 doc-id: "mb-a95719e6"
 updated: "2026-12-28"
+type: system
+tags: ["hosting", "screens"]
+aliases: ["mb-a95719e6"]
 ---
 
 # anvil-cli — Config

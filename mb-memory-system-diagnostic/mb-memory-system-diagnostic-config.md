@@ -2,6 +2,9 @@
 title: "mb-memory-system-diagnostic-config"
 doc-id: "mb-2b9404b5"
 updated: "2026-12-28"
+type: system
+tags: ["database", "testing"]
+aliases: ["mb-2b9404b5"]
 ---
 # mb-memory-system-diagnostic — Configuration
 

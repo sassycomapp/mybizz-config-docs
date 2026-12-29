@@ -2,6 +2,9 @@
 title: "mb-archify-scope-config"
 doc-id: "mb-694acd5e"
 updated: "2026-12-28"
+type: system
+tags: ["documents"]
+aliases: ["mb-694acd5e"]
 ---
 
 # mb-archify-scope — Configuration

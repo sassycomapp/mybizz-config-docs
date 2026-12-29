@@ -2,6 +2,8 @@
 title: "2026-09-15-clarity-discipline-amendment"
 doc-id: "mb-b90f73cd"
 updated: "2026-10-05"
+type: record
+aliases: ["mb-b90f73cd"]
 ---
 # Fact — clarity-discipline amendment (config-setup-prompt.md)
 

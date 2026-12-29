@@ -2,6 +2,8 @@
 title: "2026-11-04-pdlf-step14-mb-3-cs"
 doc-id: "mb-bf52f027"
 updated: "2026-11-04"
+type: record
+aliases: ["mb-bf52f027"]
 ---
 # PDLF Step 14 — CEO review, mb-3-cs run app1
 

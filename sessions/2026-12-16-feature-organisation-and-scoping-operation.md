@@ -2,6 +2,8 @@
 title: "2026-12-16-feature-organisation-and-scoping-operation"
 doc-id: "mb-52737465"
 updated: "2026-12-16"
+type: record
+aliases: ["mb-52737465"]
 ---
 # Session 2026-12-16 — Feature organisation standard and the scoping operation
 

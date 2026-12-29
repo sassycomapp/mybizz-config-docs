@@ -2,6 +2,9 @@
 title: "memory-governor-reference"
 doc-id: "mb-38660a2f"
 updated: "2026-12-28"
+type: system
+tags: ["database", "documents"]
+aliases: ["mb-38660a2f"]
 ---
 # Memory Governor Reference — Usage, Invocation, and Incident Response
 
