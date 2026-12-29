@@ -81,7 +81,7 @@ dumps together with the old code.
 | Installed packs on disk | `gbrain-everything` only |
 | Bundled, not installed | `gbrain-base`, `gbrain-recommended`, `gbrain-creator`, `gbrain-investor`, `gbrain-engineer`, `gbrain-base-v2` |
 
-**Document types.** The types of Mybizz are written in each document's front matter by `mb-doc-check`, not declared in a pack. GBrain keeps an explicit `type` and filters on it. The list is in [[[default:adr-global/adr-document-frontmatter-and-identity]]](C:/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md).
+**Document types.** The types of Mybizz are written in each document's front matter by `mb-doc-check`, not declared in a pack. GBrain keeps an explicit `type` and filters on it, so no pack of Mybizz's own is needed. The 17 types and their folders are in [[[default:adr-global/adr-document-frontmatter-and-identity]]](C:/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md).
 
 Known permanent limitation: no bundled pack extracts code-symbol call-graph
 edges (`code` type is `extractable: false` in every pack); `code-callers`/
@@ -116,8 +116,14 @@ gbrain-everything`, `mcp.publish_skills: true`.
 | `search.reranker.model` | `voyage:rerank-2.5` |
 | `search.reranker.timeout_ms` | `20000` |
 | `GBRAIN_QUERY_EMBED_TIMEOUT_MS` | `15000`, set in `~/.bashrc` and in the `gbrain` MCP environment in `~/.config/opencode/opencode.jsonc` |
-| Search tool used | `search`, never `query`; the wording comes from [[[default:specifications-global/spec-search-lexicon]]](C:/dev/project-library-global/specifications-global/spec-search-lexicon.md) |
+| Search tool used | `search`, never `query`; the wording and the types to name come from [[[default:specifications-global/spec-search-lexicon]]](C:/dev/project-library-global/specifications-global/spec-search-lexicon.md) |
+| What a document is found by | Its title and text (words and meaning); its `type`, as a filter; an `aliases` entry, when it is the whole search. `tags` only list documents |
+| Longest search that is looked up as a name | 6 words (`MAX_ALIAS_QUERY_TOKENS`) |
+| Ranking by folder at the root of a source | `originals/` 1.5, `concepts/` 1.3, `archive/` 0.5, `extracts/` 0.3 |
+| Folders at the root of a source that no search returns | `test/`, `attachments/`, `.raw/` |
 | Cost of a search | About 0.05p, nearly all of it reranking (estimate from the published price) |
+| Cost of an update | About 1p to 2p for a day's changes. Reading 1,900 changed documents again (3.5 million tokens) was estimated by GBrain at $0.46, about 35p |
+| `sync.cost_gate_min_usd` | Not set; GBrain's own value of $0.50 for one source applies. Above it, a sync started by a script leaves the embedding to a later step, and `gbrain embed --stale`, the last step of the standing script, does it |
 | Voyage account | Payment method on the organization that holds the API key (standard limits for `rerank-2.5`: 2000 requests and 2M tokens per minute) |
 | `/etc/gai.conf` | `precedence ::ffff:0:0/96  100` (IPv4 addresses are tried first) |
 | `systemd-timesyncd` in WSL | Disabled; Windows keeps the WSL clock |
@@ -132,36 +138,41 @@ gbrain-everything`, `mcp.publish_skills: true`.
 
 ## Database statistics (point-in-time; grows with every sync)
 
-- 2,244 pages / 6,384 chunks / 6,384 embedded (100%) / 2,695 links / 13 tags
-- By type: concept 1,404, atom 564, note 182, code 45, extract_receipt 32, email 5, session 4, media 4, session-summary 2, session-log 1, learning 1
+On 2026-12-29:
+
+- 2,647 pages, every one embedded / 9,522 embedded chunks / 12,023 links, of which 3,003 run between sources / 2,423 tags / 1,952 searchable names (`aliases`)
+- Documents by Mybizz type: feature 391, manual-page 326, record 276, step 205, system 176, test 142, marketing 81, security-rule 59, decision 58, project 55, specification 48, ticket 43, standard 28, procedure 23, business 21, policy 16, template 4
+- Pages with a type of GBrain's own: code 45; note 26 and concept 19, which are the Anvil clone, agent files, readmes and logs
+- Pages an AI wrote for GBrain, all in the source `default`: concept 269 (folder `concepts/`), atom 304 (`atoms/`), extract_receipt 32 (`extracts/`)
 - Current values: `gbrain stats`
 
-## Registered sources (20)
+## Registered sources (21)
 
 | Source ID | Path | Pages | Federation |
 |---|---|---|---|
-| `default` | `/mnt/c/dev/project-library-global` | 1,083 | **federated** |
+| `default` | `/mnt/c/dev/project-library-global` | 1,473 | **federated** |
 | `anvil-agent-references-code` | `/mnt/c/mybizz/anvil-agent-references` | 34 | isolated (explicit) |
-| `data-mybizz-mgt` | `/mnt/c/data-mybizz-mgt` | 14 | **federated** |
-| `mb-1-fda-project-library` | `/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library` | 9 | **federated** |
-| `mb-2-subs-project-library` | `/mnt/c/dev/dev-mb-2-subs/mb-2-subs-project-library` | 5 | **federated** |
-| `mb-3-cs-project-library` | `/mnt/c/dev/dev-mb-3-cs/mb-3-cs-project-library` | 51 | **federated** |
-| `mb-4-ecom-project-library` | `/mnt/c/dev/dev-mb-4-ecom/mb-4-ecom-project-library` | 3 | **federated** |
+| `data-mybizz-mgt` | `/mnt/c/data-mybizz-mgt` | 122 | **federated** |
+| `mb-1-fda-project-library` | `/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library` | 122 | **federated** |
+| `mb-2-subs-project-library` | `/mnt/c/dev/dev-mb-2-subs/mb-2-subs-project-library` | 25 | **federated** |
+| `mb-3-cs-project-library` | `/mnt/c/dev/dev-mb-3-cs/mb-3-cs-project-library` | 95 | **federated** |
+| `mb-4-ecom-project-library` | `/mnt/c/dev/dev-mb-4-ecom/mb-4-ecom-project-library` | 71 | **federated** |
+| `mb-5-mgmt-project-library` | `/mnt/c/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library` | 82 | **federated** |
 | `mb-archify-scope` | `/mnt/c/mybizz/mb-archify-scope` | 1 | **federated** |
 | `mb-close-out` | `/mnt/c/mybizz/mb-close-out` | 1 | **federated** |
 | `mb-compile-rules` | `/mnt/c/mybizz/mb-compile-rules` | 1 | **federated** |
-| `mb-form-builder` | `/mnt/c/mybizz/mb-form-builder` | 0 | **federated** |
+| `mb-form-builder` | `/mnt/c/mybizz/mb-form-builder` | 1 | **federated** |
 | `mb-memory-system-diagnostic` | `/mnt/c/mybizz/mb-memory-system-diagnostic` | 1 | **federated** |
 | `mb-project-docs` | `/mnt/c/mybizz/mb-project-docs` | 1 | **federated** |
 | `mb-sentinel-review` | `/mnt/c/mybizz/mb-sentinel-review` | 1 | **federated** |
 | `mb-submit-memory` | `/mnt/c/mybizz/mb-submit-memory` | 1 | **federated** |
 | `mb-sysdoc-creator` | `/mnt/c/mybizz/mb-sysdoc-creator` | 1 | **federated** |
 | `memory-governor-code` | `/home/dev-p/memory-governor` | 46 | unset |
-| `mybizz-config-docs` | `/mnt/c/mybizz/mybizz-config-docs` | 138 | **federated** |
-| `mybizz-os-docs` | `/mnt/c/mybizz/mybizz-os-docs` | 30 | **federated** |
-| `pdlf` | `/mnt/c/pdlf` | 329 | **federated** |
+| `mybizz-config-docs` | `/mnt/c/mybizz/mybizz-config-docs` | 164 | **federated** |
+| `mybizz-os-docs` | `/mnt/c/mybizz/mybizz-os-docs` | 36 | **federated** |
+| `pdlf` | `/mnt/c/pdlf` | 368 | **federated** |
 
-Counts are per-source as listed on the Last researched date (point-in-time;
+Counts are per source on 2026-12-29 (point-in-time;
 re-list with `gbrain sources list` for current values). One source exists per
 mb-* skill folder under `/mnt/c/mybizz/`.
 
@@ -215,7 +226,7 @@ environment's operational path; the custom script is.
 |---|---|
 | Autopilot | Off by decision — no GBrain schedule exists in crontab or anywhere else |
 | Dream cycle cadence | Runs by hand weekly, after the weekly backup, through the memory diagnostic (`mb-memory-system-diagnostic`); see [[[mybizz-config-docs:gbrain-dream-cycle/gbrain-dream-cycle-config\|Dream Cycle Configuration]]](C:/mybizz/mybizz-config-docs/gbrain-dream-cycle/gbrain-dream-cycle-config.md) |
-| Sync | Manual: `bash /mnt/c/mybizz/scripts/sync-gbrain.sh`, or as part of `commit-all.sh` (about two minutes, longer after many changes; log in `C:\mybizz\logs\gbrain-logs\sync-<timestamp>.log`) |
+| Sync | Manual: `bash /mnt/c/mybizz/scripts/sync-gbrain.sh`, or as part of `commit-all.sh` (about two minutes; 12 minutes after 1,900 changed documents; log in `C:\mybizz\logs\gbrain-logs\sync-<timestamp>.log`) |
 | GBrain job queue | No GBrain worker runs. The `facts-absorb` and `extract` jobs created by syncs wait and expire — see Job expiry above |
 
 ## OpenCode MCP integration

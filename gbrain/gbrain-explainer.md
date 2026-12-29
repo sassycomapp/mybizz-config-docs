@@ -35,8 +35,8 @@ and when it disagrees with an actual file, the file wins, always.**
 GBrain reads project repositories — documentation, ADRs, specifications, and
 where configured, source code — and stores them as searchable content in a
 PostgreSQL database. It organizes everything into **brains** (databases) and
-**sources** (registered repos inside a brain); this brain holds twenty
-sources, eighteen of them federated (participating in every other source's
+**sources** (registered repos inside a brain); this brain holds twenty-one
+sources, nineteen of them federated (participating in every other source's
 search by default). A query is scoped to its own project's sources unless told
 otherwise; federated sources are the mechanism by which shared cross-project
 material is reachable everywhere without being named.
@@ -158,6 +158,28 @@ Two WSL settings keep these calls reliable. Addresses are tried IPv4 first, beca
 
 Voyage only gives full speed to an account with a payment method on the organization that holds the API key. Without one, it allows three requests a minute, which a few searches use up.
 
+### How a document is made easy to find
+
+GBrain was built for people who keep notes on companies, meetings and contacts. Left to itself it files a document by folder names of that world, so nearly every Mybizz document became a "concept". Each document therefore says in its own front matter what it is, and `mb-doc-check` writes that from the folder, so nobody has to choose.
+
+Three fields do three different jobs:
+
+- **`type`** says what the document is: a policy, a feature, a manual page. It narrows a search to the kind of document that can hold the answer.
+- **`tags`** say what the document is about. They list every document on a topic. They do not change the order of search results.
+- **`aliases`** holds the document's permanent code, the `doc-id`, and any other name people use for it. A search for exactly that name brings the document up.
+
+The rest is wording. GBrain finds words and meanings, so a search in the documents' own words works best. The word list, [[[default:specifications-global/spec-search-lexicon]]](C:/dev/project-library-global/specifications-global/spec-search-lexicon.md), was made by counting the words in GBrain's index. It does free of charge what GBrain would pay an AI to do for every search.
+
+### The pages GBrain writes itself
+
+In the Dream Cycle an AI writes short summaries of some documents (`atom`) and joins them into themes (`concept`). They are not approved facts, and nobody at Mybizz wrote them. Many outlive the document they came from. They are kept, because a summary can still point to something forgotten, but a search reaches them only when the documents themselves gave no answer, and the document behind a summary is always opened. The approved facts of the memory governor are stored apart from these pages.
+
+The Dream Cycle reads only types of its own world, so it makes no new summaries of Mybizz documents. That is intended: the full documents are searched directly.
+
+### What GBrain costs
+
+A search costs about 0.05p, nearly all of it for reranking. An update costs a penny or two, because only changed text is read again. Rewording by a paid AI would cost about twenty times the search itself, so it is not used. `commit-all.sh`, and with it the update, runs once when a whole step is finished and checked.
+
 ### Upstream scope — a larger product than this environment runs
 
 Upstream (`github.com/garrytan/gbrain`, MIT, by Garry Tan) has grown into a
@@ -262,6 +284,14 @@ while GBrain remains healthy, and "completed successfully" means the sequence
 ended, not that every phase did meaningful work. See
 [[[mybizz-config-docs:gbrain-dream-cycle/gbrain-dream-cycle-explainer|Dream Cycle Explainer]]](C:/mybizz/mybizz-config-docs/gbrain-dream-cycle/gbrain-dream-cycle-explainer.md).
 
+**Naming the wrong type hides the right document.** Types are a hard filter. When a search finds nothing useful, wider types are named, then none.
+
+**Front matter is not searched as text.** Only the title and the body are. A name in `aliases` works only as the whole search.
+
+**The kinds of link are not used by GBrain's search.** It uses them for questions about people and companies. `map-links.py` follows them for Mybizz documents.
+
+**A search is a lead, not a proof.** No result does not prove that no document exists. Completeness can only be proved by counting the files.
+
 **The brain's mirror can lag its sources** — sync is commit-based; content is
 current only as of the last synced commit. The file wins.
 
@@ -288,8 +318,8 @@ with an error — the incident playbook is in the reference.
 
 ## S.W.O.T.
 
-**Strengths.** Division-wide memory at scale (2,244 pages with 100% embedding
-coverage at the last research); multi-source federation across every project
+**Strengths.** Division-wide memory at scale (2,647 pages, every one embedded, on
+2026-12-29); every document carries its type and permanent name; multi-source federation across every project
 repo; a scripted sync path that covers every registered source; a scripted,
 backed-up upgrade procedure; the schema-pack system pins structure (30/12)
 and is verified via cheap MCP calls.

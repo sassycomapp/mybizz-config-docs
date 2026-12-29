@@ -83,7 +83,43 @@ Dream Cycle, Memory Governor, the authority model):
 | `gbrain list --type <type>` / `--tag <topic>` | Every document of a type or topic; nothing is paid |
 | `gbrain query` | Not used. The same search, with a paid AI rewording each question first |
 
-How a search is worded: [[[default:specifications-global/spec-search-lexicon]]](C:/dev/project-library-global/specifications-global/spec-search-lexicon.md).
+How a search is worded, and which types to name: [[[default:specifications-global/spec-search-lexicon]]](C:/dev/project-library-global/specifications-global/spec-search-lexicon.md).
+
+**With the MCP tool** (the way of every agent): `search` with `query`, `types` as a list, `limit`, `source_id` set to `__all__` for every source, and `snippet_chars` (150 to 300) to keep the answer short. Then open the file that the result names.
+
+**What finds a document:**
+
+| Known | Way |
+|---|---|
+| Its `doc-id` | `python3 /mnt/c/mybizz/scripts/map-links.py mb-xxxxxxxx` gives its file and its links, free. A `search` for the `doc-id` alone also finds it |
+| Its subject | `search`, 3 to 8 words of the documents' own, with types |
+| Its type or topic only | `gbrain list --type <type>` or `--tag <topic>`, free |
+| A document linked to it | `map-links.py DOCUMENT`, with `--kind governs` and the other kinds |
+
+**How to read a result:**
+
+| Field | Meaning |
+|---|---|
+| `type`, `source_id`, `slug` | What the document is, its repository, and its path without `.md` |
+| `evidence` | `alias_hit`: the search was the document's own name. `keyword_exact`: the words are in the text. `weak_semantic`: found by meaning only |
+| `rerank_score` | How well the text answers the search. Above about 0.7 the right document is usually among the first; below about 0.6 for the first result, the wording or the types are probably wrong. No score at all: Voyage did not answer in time, and the results stand in GBrain's own order |
+
+**The search test.** After a change of types, wording or settings, run these with `search` and compare. It costs about 1p.
+
+| Search | Types | Right document |
+|---|---|---|
+| `commit-all when to run it` | procedure, policy, decision, standard | `commit-all-repositories` |
+| `mb-f5f31745` | none | `adr-document-frontmatter-and-identity` |
+| `shipping rates and labels Easyship` | feature, specification, decision | `shared-f-042` scope |
+| `second factor sign-in requirement` | policy, specification, standard, security-rule, decision, feature | `shared-f-001` scope |
+| `document front matter fields and permanent identity` | decision | `adr-document-frontmatter-and-identity` |
+| `Anvil background task start and progress` | manual-page | `anvil-docs/server/background-tasks` |
+| `Mybizz-CS subscription price per month and year` | business, marketing | `mb-3-cs-feature-list` |
+| `Librarian agent role in the Agency` | project, system | `agency-explainer`, `librarian-scope` |
+| `search lexicon words GBrain looks for` | specification | `spec-search-lexicon` |
+| `PDLF ticket run steps 35 to 38A` | step | A reference of Steps 35 to 39 |
+
+Pass: the right document is among the first three each time.
 
 ### Code Analysis
 
@@ -311,6 +347,31 @@ in detached HEAD on the release tag; `master` holds the prior release state.
 
 ## Incidents — symptom, cause, fix
 
+### `commit-all.sh` saves and pushes, but GBrain is not updated
+
+Symptom: the summary ends with `1 problem(s) with GBrain or the push`, and the
+sync log holds `gbrain: command not found` and `could not enumerate sources`.
+Cause: the script was started through `wsl.exe bash`, where `~/.bashrc` stops
+early and the GBrain program and its keys are missing. Nothing is damaged and
+nothing was paid. Fix, in a WSL terminal; the commits need no second run:
+```bash
+cd /mnt/c/mybizz/scripts && bash sync-gbrain.sh
+```
+Pass: the last line starts with `=== gbrain sync complete:` and holds no `FAILURE`.
+
+### A search returns unrelated documents
+
+Work through these in order:
+1. The types: name wider ones. The rules of one feature are in its `feature` documents.
+2. The words: take them from the word list, and add a word that was missing.
+3. The age: a document changed since the last `commit-all.sh` is found as it was then. Open the file.
+4. The summaries: a result of type `atom` or `concept` is an AI's summary. Open the document it came from (`source_slug` in its front matter).
+
+### The sync log shows many `[embed-retry]` lines
+
+Harmless in a large update: OpenAI slows the calls down and GBrain waits and
+tries again. The update passed if its last line holds no `FAILURE`.
+
 ### A registered code source never ingests `.py` files
 
 Symptom: `resolve_symbol_edges` reports nothing to resolve; page count far
@@ -471,6 +532,10 @@ directly instead.
 | Sync failure log | `~/.gbrain/sync-failures.jsonl` |
 | Migration error log | `~/.gbrain/upgrade-errors.jsonl` — exists only while a migration error is pending |
 | Standing sync script | `/mnt/c/mybizz/scripts/sync-gbrain.sh` |
+| Program that writes `type`, `tags` and `aliases` | `/mnt/c/mybizz/scripts/mb-doc-check.py` (at every commit; `fields --write` for all documents at once) |
+| Program that follows links | `/mnt/c/mybizz/scripts/map-links.py` |
+| Word list for searches | `C:\dev\project-library-global\specifications-global\spec-search-lexicon.md` |
+| Reranker failure log | `~/.gbrain/audit/rerank-failures-<year>-W<week>.jsonl` |
 
 ---
 
@@ -512,6 +577,9 @@ opencode web --hostname 0.0.0.0
 - Do not claim, activate or transfer a source's owner to delete a page — command-line deletes are refused with `owner_unavailable` by decision; remove the page's file and run a full resync of its source (learning L7).
 - Do not run `gbrain` from Claude Code's shell for semantic search — it has no keys there; use the `gbrain` MCP tools (learning L8).
 - Do not upgrade GBrain on version-newness alone — an upgrade is a developer decision and follows the procedure above.
+- Do not start `commit-all.sh` or `sync-gbrain.sh` through `wsl.exe bash` — GBrain is then not updated (learning L17).
+- Do not quote an `atom` or `concept` page as a source — it is an AI's summary and may be older than its document (learning L15).
+- Do not give a document a type that GBrain pays an AI to read — the list is in [[[default:adr-global/adr-document-frontmatter-and-identity]]](C:/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md).
 - Do not run a bare `gbrain sync` — it syncs only the source of the current folder; use `bash /mnt/c/mybizz/scripts/sync-gbrain.sh`.
 - Do not rely on `gbrain extract --stale` for links between repositories — use `gbrain extract links --source db`.
 - Do not use `gbrain upgrade`, `gbrain self-upgrade` or plain `gbrain apply-migrations --yes` for this install — use the procedure above.
