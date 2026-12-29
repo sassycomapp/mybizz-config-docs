@@ -1,7 +1,7 @@
 ---
 title: "cupcake-config"
 doc-id: "mb-afd0ad78"
-updated: "2026-12-28"
+updated: "2026-12-29"
 type: system
 tags: ["security", "PDLF"]
 aliases: ["mb-afd0ad78"]
@@ -28,19 +28,35 @@ history or rules — reasoning in [[[mybizz-config-docs:cupcake/cupcake-explaine
 | License | MIT (v0.3.0 LICENSE) | MIT | github.com/eqtylab/cupcake/blob/v0.3.0/LICENSE | |
 | Binary | — | `/home/dev-p/.cupcake/bin/cupcake`, symlinked at `/usr/local/bin/cupcake` | developer terminal verification | |
 | Underlying engine | OPA/Rego, compiled to WASM | OPA `1.19.1` at `/usr/local/bin/opa` (real file); `~/.cupcake/bin/opa` symlinks to it | `opa version`; v0.3.0 README | |
-| Harness | OpenCode fully supported, alongside Claude Code, Cursor, Factory AI | `opencode` only. Claude Code is not governed by Cupcake: it uses its own permission rules and sandbox ([[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md)) | v0.3.0 README harness table | |
+| Harness | OpenCode fully supported, alongside Claude Code, Cursor, Factory AI | OpenCode through the plugin, and Claude Code through the gate. Each has its own rules; neither reads the other's | v0.3.0 README harness table; live tests | |
 | Plugin file | `~/.config/opencode/plugins/cupcake/` (global) or `.opencode/plugins/cupcake/` (project); a project copy overrides the global one | `~/.config/opencode/plugin/cupcake.js` — exactly one copy, never a project-local copy or symlink | v0.3.0 `agents/opencode/plugin-reference.md`; plugin-load log check; liveness probe | L9 |
-| Global policy folder | — | `~/.config/cupcake/policies/opencode/` | live inventory | |
+| Global policy folder | — | OpenCode: `~/.config/cupcake/policies/opencode/`. Claude Code: `~/.config/cupcake/policies/claude/` | live inventory | |
 | Fallback home | — | `~/.config/cupcake/fallback/.cupcake/` — global-only skeleton: `policies/opencode/cup-noop-fallback.rego` (input-gated, never fires), `system/evaluate.rego`, `helpers/commands.rego`, `rulebook.yml` (enables the builtins `git_pre_check` echo validation, `git_block_no_verify`, `protected_paths` for `/etc/`, `/System/`, `~/.ssh/` and `rulebook_security_guardrails` for `.cupcake/`, `.git/hooks/`; identical in `~/.cupcake/rulebook.yml`), `opencode.json` | fallback `rulebook.yml`; live inventory | |
 | Evaluation failure default | `failMode` configurable per project; upstream default `closed` | `closed`: the plugin default; `~/.cupcake/opencode.json` and the fallback home's `opencode.json` also set `closed`; no project folder carries a skeleton that could override it | plugin source; v0.3.0 README security model; live fail-closed test | |
 | Skeleton initialization | optional | none in any project folder: every OpenCode project evaluates through the fallback home. The one skeleton is `~/.cupcake` (the binaries' folder, and the session folder of `/home/dev-p`), holding the fallback home's four evaluator files and `opencode.json` = `{ "failMode": "closed" }` | live evaluation: all 29 OpenCode project folders deny a non-allowlisted fetch; live probe in `mb-3-cs-app1` denied | |
 | Spawn cwd | — | the checker boots from the session's `.cupcake` skeleton dir when one exists, else from the fallback home; rules evaluate against the session cwd carried in the event | plugin source (spawn call) | |
 
-## Rule estate
+## Claude Code
+
+| Setting | Value |
+|---|---|
+| Connection | `hooks.PreToolUse` in `~/.claude/settings.json`, matcher `*`: `python3 /mnt/c/mybizz/scripts/cupcake-gate.py`, limit 60 seconds |
+| The gate | `C:\mybizz\scripts\cupcake-gate.py`. It adds the facts of the call (who acts, the project, what is written, read, started or contacted) and hands the call to Cupcake, limit 20 seconds. It passes on a refusal, stays silent on "allow", and refuses on anything else |
+| Rules in force | 18, with the shared file `cup-shared-facts.rego`, in `~/.config/cupcake/policies/claude/`. `rules.list` there names every file that must be present |
+| Rule sources | 27 `cup-(name).md` in `C:\dev\project-library-global\rules-cupcake-global\`; the compiled rules and `tests.json` in its folder `compiled\` |
+| Rules that wait | 9, until the four agents of the Agency are installed: `cup-agency-lines-of-command`, `cup-agent-skills`, `cup-controller-limits`, `cup-knowledge-graph-upkeep`, `cup-knowledge-through-the-librarian`, `cup-librarian-limits`, `cup-orchestrator-limits`, `cup-qc-limits`, `cup-subagent-limits` |
+| Switch and test program | `C:\mybizz\scripts\cupcake-switch.sh` (`install`, `on`, `off`, `status`) and `cupcake-test.py`; run by the developer alone |
+| Issuer's three builtins for Claude Code | Not in force; kept in `~/.config/cupcake/policies/bak/claude-builtins/`. The Mybizz rules cover their subjects |
+| Fallback home | `~/.config/cupcake/fallback/.cupcake/policies/claude/` holds `cup-noop-fallback.rego` alone |
+| Grants | None. The developer approves in the Claude app, or acts in the terminal |
+| Time added to one tool call | About 0.7 seconds |
+| Proof | 117 tests through Cupcake, 0 wrong; a refusal and a permitted action in a live session |
+
+## Rule estate (OpenCode)
 
 | Setting | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
-| Rule source location | — | `C:\dev\project-library-global\rules-cupcake-global\` — 22 `.md` source documents | live folder listing | |
+| Rule source location | — | OpenCode: `C:\dev\project-library-global\rules-cupcake-global-old\`. Claude Code: `C:\dev\project-library-global\rules-cupcake-global\`, below | live folder listing | |
 | Deployment target | `cupcake.policies.*` for project-local | all rules global — `cupcake.global.policies.*` package namespace | v0.3.0 docs structure; live files | |
 | Source↔deployed correspondence | — | 22 sources ↔ 21 deployed rule files, each with its source; the bash-governance source compiles into the cross-project rule file | live listings, both sides | |
 | cup-block-task-tool.rego | — | blocks the `task` tool and known spawn-tool equivalents (checked against the denylist) | deployed file; source doc | |

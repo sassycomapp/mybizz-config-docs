@@ -1,6 +1,6 @@
 ---
 title: "claude-code-explainer"
-updated: "2026-12-28"
+updated: "2026-12-29"
 doc-id: "mb-17d7736d"
 type: system
 tags: ["PDLF", "AI and voice"]
@@ -12,7 +12,7 @@ aliases: ["mb-17d7736d"]
 
 Claude Code is the AI coding agent that runs PDLF and Mybizz development work on the developer's PC, inside WSL, signed in with the developer's Claude subscription. It reads every local repository directly and reaches GBrain through its connector, so it works from the whole picture rather than from pasted extracts.
 
-Claude Code is governed by its own built-in controls: permission rules in its settings files and an operating-system sandbox around every terminal command. These replace Cupcake for Claude Code. Cupcake continues to govern OpenCode only. The PDLF gates are locked in the ledger database itself.
+Claude Code is governed by three controls: permission rules in its settings files, an operating-system sandbox around every terminal command, and Cupcake, which judges every tool call against compiled rules before it happens. The PDLF gates are locked in the ledger database itself.
 
 ## What it can do
 
@@ -32,7 +32,7 @@ Claude Code is governed by its own built-in controls: permission rules in its se
 
 ## Why it works this way
 
-**Built-in controls rather than Cupcake.** Claude Code's permission rules and sandbox are the issuer's own, mainstream mechanism. They cover the same ground as the Cupcake rules kept for Claude Code, with no plugin and no home-made grant tooling to maintain. Each rule has exactly one home.
+**Cupcake beside the built-in controls.** The permission rules and the sandbox are the issuer's own mechanism. They decide by place and by command. Cupcake knows who acts and in which project, so it can hold each agent to its own limits, and it answers with the reason. An action must pass all three.
 
 **A fence, not a list of forbidden words.** The sandbox restricts what a terminal command can physically write and which websites it can reach, whatever the command says. Word-matching rules can be worded around; a fence cannot. Windows programs cannot start inside the fence, which closes the route around it through Windows.
 
@@ -51,7 +51,7 @@ Claude Code is governed by its own built-in controls: permission rules in its se
 ## What has to happen
 
 - `bubblewrap` and `socat` stay installed in WSL; without them the sandbox cannot start and Claude Code refuses to run commands.
-- Only the developer changes `~/.claude/settings.json`, the two ledger scripts, `pdlf-commit.sh` and Cupcake's files; Claude is locked out of all of them.
+- Only the developer changes `~/.claude/settings.json`, the two ledger scripts, `pdlf-commit.sh` and Cupcake's files and programs; Claude is locked out of all of them.
 - Each project gets its run settings in its own workspace folder before its first PDLF run.
 - Every skill PDLF calls is installed for Claude Code by `install-claude-skills.sh` and passes `verify-claude-skills.sh` before a PDLF run starts. A skill is linked, never copied, so OpenCode and Claude Code always run the same text.
 - `commit-all.sh` runs only while Claude is idle.

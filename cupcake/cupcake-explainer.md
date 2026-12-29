@@ -1,7 +1,7 @@
 ---
 title: "cupcake-explainer"
 doc-id: "mb-258b7bd2"
-updated: "2026-12-28"
+updated: "2026-12-29"
 type: system
 tags: ["security", "PDLF"]
 aliases: ["mb-258b7bd2"]
@@ -22,8 +22,9 @@ way around it in the moment.
 Cupcake closes that gap. It is an open-source policy enforcement layer for AI
 coding agents, built by EQTYLab on OPA (Open Policy Agent) and its policy
 language, Rego, compiled to WebAssembly for sandboxed evaluation. It
-integrates with OpenCode as a plugin: every tool call an agent attempts is
-intercepted before it runs, converted into a structured event, and evaluated
+works in OpenCode through a plugin and in Claude Code through a gate, a small
+program that Claude Code runs before every tool call. Every tool call an agent
+attempts is intercepted before it runs, converted into a structured event, and evaluated
 against compiled policies. If any policy denies, the call is blocked with the
 policy's own message; if nothing denies it, the call proceeds.
 
@@ -60,7 +61,7 @@ client applications from attackers.
   unguarded.
 - Capabilities that ship with the engine but are unused in this setup:
   MCP-call governance, LLM-as-Judge review, guardrail libraries (NeMo,
-  Invariant), signals, Claude Code context injection, post-edit checks and
+  Invariant), signals, context injection, post-edit checks and
   rulebook actions with audit.
 
 ## Suitability
@@ -110,6 +111,13 @@ confirmed to fail silently in the compiled engine.
 - **Grants make approval mechanical.** The engine cannot see conversational
   approval, so the developer's approval takes the form of a bounded,
   expiring grant that the rules themselves can read.
+- **A gate in front of Cupcake for Claude Code.** Cupcake alone would let an
+  action through when it breaks, and would skip the developer's approval cards
+  when it allows. The gate refuses unless Cupcake gives a clear answer, and
+  leaves an allowed call to Claude Code's own controls.
+- **Facts, not words.** The gate works out what a command writes, reads, starts
+  and contacts, and who acts. A rule judges those facts, so another wording of
+  the same action meets the same answer.
 - **Exactly one plugin copy.** The loader does not deduplicate by file
   identity; a second copy, even a link to the same file, double-fires every
   hook.
@@ -126,6 +134,8 @@ confirmed to fail silently in the compiled engine.
 - The developer runs every real test and issues every grant. The agent
   requests grants and never self-grants, and never executes the guard's
   binary.
+- Rules for Claude Code are put in force only by `cupcake-switch.sh install`,
+  which connects Claude Code only when Cupcake has passed every test.
 - The plugin exists at exactly one path; plugin or configuration changes
   take effect only after a full restart.
 - No project folder carries a `.cupcake` skeleton. `~/.cupcake` keeps the

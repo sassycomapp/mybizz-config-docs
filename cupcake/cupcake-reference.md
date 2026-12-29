@@ -1,7 +1,7 @@
 ---
 title: "cupcake-reference"
 doc-id: "mb-e79d3d01"
-updated: "2026-12-28"
+updated: "2026-12-29"
 type: system
 tags: ["security", "PDLF"]
 aliases: ["mb-e79d3d01"]
@@ -11,44 +11,11 @@ aliases: ["mb-e79d3d01"]
 Execution only. Values live in [[[mybizz-config-docs:cupcake/cupcake-config|Cupcake Configuration]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md);
 reasons in [[[mybizz-config-docs:cupcake/cupcake-explainer|Mechanical Policy Enforcement for AI Coding Agents]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-explainer.md).
 
-## Invoking mb-compile-rules
+## Making or changing a rule
 
-```
-/mb-compile-rules (rule-name)
-```
+`/mb-compile-rules (rule-name)`. The skill holds the whole procedure: `C:\mybizz\mb-compile-rules\mb-compile-rules.md`. It makes rules for Claude Code. OpenCode's rules stay as they are.
 
-Requires a real Markdown source file already present at
-`C:\dev\project-library-global\rules-cupcake-global\(rule-name).md`, following
-the fixed structure: Harness, What to block, Decision, Message shown to the
-agent on block, Reason.
-
-## The decision flow — every rule, every time
-
-1. Read the source document in full.
-2. Draft the `.rego` file as a **single, complete write** — a helper must be
-   defined in the same write as any rule that calls it.
-3. Run `opa check` on the drafted file. Do not proceed on a non-zero exit.
-4. Think through realistic false-positive and false-negative risks before
-   finalizing test cases — exact-basename match, not substring, for
-   filenames; word-boundary edge cases (a hyphen ends a word just as
-   whitespace does); flag ordering in commands with multiple arguments.
-5. Place the file directly at its real, live location —
-   `~/.config/cupcake/policies/opencode/cup-(rule-name).rego` for a global
-   rule. There is no separate test-in-isolation step: evaluation only ever
-   sees what is present in the scanned policy folder.
-6. Immediately run a health check — a harmless `read` on any file. Anything
-   other than a clean `allow` is a live incident: the developer removes the
-   file directly, in their own terminal, before anything else proceeds.
-7. Run the real block-case and allow-case tests via real evaluation output,
-   run by the developer in their own terminal — never simulated, never
-   predicted from the drafted logic alone.
-8. Explicit keep/remove decision, stated plainly, only after real results
-   are confirmed against expectations.
-
-Any failure at any step: fix and re-verify from that step forward, or remove
-and start over.
-
-## Verified evaluation invocation syntax
+## Verified evaluation invocation syntax (OpenCode)
 
 ```
 echo '{"hook_event_name": "PreToolUse", "session_id": "test", "cwd": "'$(pwd)'", "tool": "(tool)", "args": {(camelCase fields)}}' | cupcake eval --harness opencode
@@ -112,6 +79,17 @@ Exactly one plugin line, from the global path only, in the most recent
 session's timestamp block, is correct. OpenCode's two-process architecture
 may produce two load lines in one log file — a logging artefact, not
 double registration.
+
+## Claude Code: connect, disconnect, recover
+
+The developer runs these in any terminal window. An agent is refused them.
+
+| Purpose | Command |
+|---|---|
+| Put the compiled rules in force: test all, and connect only when all pass | `wsl.exe bash /mnt/c/mybizz/scripts/cupcake-switch.sh install` |
+| Recover, when every action is refused with "CUPCAKE GAVE NO ANSWER" | `wsl.exe bash /mnt/c/mybizz/scripts/cupcake-switch.sh off`, then open a new session, in which Claude finds the cause |
+| Connect again | `wsl.exe bash /mnt/c/mybizz/scripts/cupcake-switch.sh on` |
+| See whether it is on | `wsl.exe bash /mnt/c/mybizz/scripts/cupcake-switch.sh status` |
 
 ## Recovering from a total evaluation crash
 
@@ -198,6 +176,8 @@ run the liveness probe: a fetch to a non-allowlisted domain must be denied.
 | Check | Method | Run by |
 |---|---|---|
 | Installed version | `cupcake --version` | developer |
+| Claude Code: connected, and all rules pass | `wsl.exe bash /mnt/c/mybizz/scripts/cupcake-switch.sh status`; for a full proof, `install` in its place | developer |
+| Claude Code: live | In a session, `pip install --dry-run --no-index mybizz-cupcake-proof` is refused with "Installing, connecting or upgrading anything is the developer's decision", and a read is allowed | agent |
 | Policy inventory | filesystem listing + Read-tool inventory of `~/.config/cupcake/policies/opencode/` | agent |
 | Rule estate correspondence | list the rule-source folder and the deployed `cup-*.rego` files; compare counts and names | agent |
 | Grant tools present | listing of `~/.config/cupcake/bin/` — by Read-tool inventory, never by naming the tools in bash | agent |
@@ -224,8 +204,8 @@ developer-run; Read/Glob/Grep tools are unaffected by text-match guards.
 - Do not construct an indirect path around an exec-protection block —
   wrapper script, shell function, or any other means, for any reason,
   including testing or diagnosis.
-- Do not treat an offline `opa eval` pass as sufficient — only real live
-  output, run by the developer, closes a rule.
+- Do not treat an offline `opa eval` pass, or a rehearsal with a stand-in, as
+  sufficient — only the real program, run by the developer, closes a rule.
 - Do not issue multiple dependent edits to the same drafted file in
   parallel.
 - Do not assume a package name is correct without confirming it matches the

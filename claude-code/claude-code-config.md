@@ -47,7 +47,7 @@ Canonical current-state configuration record. States facts, not history or rules
 | `permissions.deny` — database | — | any command containing `DROP TABLE`, `DROP DATABASE` or `TRUNCATE` | |
 | `permissions.deny` — controls | — | Edit of `~/.claude/settings.json`, `~/.config/cupcake/`, `pdlf-gate.sh`, `pdlf-sql.sh`, `pdlf-commit.sh`, `protected-files-hook.sh`, `pdlf-task.py`, `check-task.py`, `pdlf-lock.sql`, `pdlf-release.sh`, `install-pdlf-lock.sh`, `install-pdlf-lock.py`; any command containing `cookie-import-browser` | |
 | `permissions.ask` | — | Edit of any `CLAUDE.md` or `AGENTS.md`; `WebFetch`; `WebSearch` | L9 |
-| `hooks.PreToolUse` | none | Matcher `Edit\|Write\|MultiEdit\|NotebookEdit` runs `bash /mnt/c/mybizz/scripts/protected-files-hook.sh`, which refuses every agent write to a file named `CLAUDE.md` or `AGENTS.md`, in every mode; the agent drafts the file elsewhere and David copies it into place | L9 |
+| `hooks.PreToolUse` | none | Matcher `*` runs `python3 /mnt/c/mybizz/scripts/cupcake-gate.py`, limit 60 seconds: Cupcake judges every tool call ([[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md)). Matcher `Edit\|Write\|MultiEdit\|NotebookEdit` runs `bash /mnt/c/mybizz/scripts/protected-files-hook.sh`, which refuses every agent write to a file named `CLAUDE.md` or `AGENTS.md`, in every mode; the agent drafts the file elsewhere and David copies it into place | L9 |
 | `sandbox.enabled` | `false` | `true` | |
 | `sandbox.failIfUnavailable` | `false` | `true` | |
 | `sandbox.autoAllowBashIfSandboxed` | `false` | `true` | |
