@@ -1,6 +1,6 @@
 ---
 title: "claude-code-config"
-updated: "2026-12-29"
+updated: "2026-12-30"
 doc-id: "mb-fbdee83e"
 type: system
 tags: ["PDLF", "AI and voice"]
@@ -72,7 +72,7 @@ One file per project workspace, the same in every one except the project folder:
 
 | Agent | Source | Installed copy |
 |---|---|---|
-| `controller`, `librarian`, `orchestrator`, `qc`, not yet built | `C:\mybizz\scripts\agents\{name}.md` | `~/.claude/agents/{name}.md`, put in place by the developer. Their values: [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md) |
+| `librarian`; and `controller`, `orchestrator`, `qc`, not yet built | `C:\mybizz\scripts\agents\{name}.md` | `~/.claude/agents/{name}.md`, put in place by the developer. Their values: [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md) |
 
 ## Skills
 
