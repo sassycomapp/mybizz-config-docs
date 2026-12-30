@@ -1,7 +1,7 @@
 ---
 title: "cupcake-config"
 doc-id: "mb-afd0ad78"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: system
 tags: ["security", "PDLF"]
 aliases: ["mb-afd0ad78"]
@@ -41,16 +41,15 @@ history or rules — reasoning in [[[mybizz-config-docs:cupcake/cupcake-explaine
 | Setting | Value |
 |---|---|
 | Connection | `hooks.PreToolUse` in `~/.claude/settings.json`, matcher `*`: `python3 /mnt/c/mybizz/scripts/cupcake-gate.py`, limit 60 seconds |
-| The gate | `C:\mybizz\scripts\cupcake-gate.py`. It adds the facts of the call (who acts, the project, what is written, read, started or contacted) and hands the call to Cupcake, limit 20 seconds. It passes on a refusal, stays silent on "allow", and refuses on anything else |
-| Rules in force | 18, with the shared file `cup-shared-facts.rego`, in `~/.config/cupcake/policies/claude/`. `rules.list` there names every file that must be present |
+| The gate | `C:\mybizz\scripts\cupcake-gate.py`. It adds the facts of the call (who acts, the project, what is written, read, searched, started or contacted, and which agent a message goes to) and hands the call to Cupcake, limit 20 seconds. It passes on a refusal, stays silent on "allow", and refuses on anything else |
+| Rules in force | 27: 18 for every session and 9 for the agents of the Agency; with the shared file `cup-shared-facts.rego`, in `~/.config/cupcake/policies/claude/`. `rules.list` there names every file that must be present |
 | Rule sources | 27 `cup-(name).md` in `C:\dev\project-library-global\rules-cupcake-global\`; the compiled rules and `tests.json` in its folder `compiled\` |
-| Rules that wait | 9, until the four agents of the Agency are installed: `cup-agency-lines-of-command`, `cup-agent-skills`, `cup-controller-limits`, `cup-knowledge-graph-upkeep`, `cup-knowledge-through-the-librarian`, `cup-librarian-limits`, `cup-orchestrator-limits`, `cup-qc-limits`, `cup-subagent-limits` |
-| Switch and test program | `C:\mybizz\scripts\cupcake-switch.sh` (`install`, `on`, `off`, `status`) and `cupcake-test.py`; run by the developer alone |
+| Switch and test program | `C:\mybizz\scripts\cupcake-switch.sh` (`install`, `on`, `off`, `status`) and `cupcake-test.py`; `install-agency.sh` runs them with the rest of the Agency. Run by the developer alone |
 | Issuer's three builtins for Claude Code | Not in force; kept in `~/.config/cupcake/policies/bak/claude-builtins/`. The Mybizz rules cover their subjects |
 | Fallback home | `~/.config/cupcake/fallback/.cupcake/policies/claude/` holds `cup-noop-fallback.rego` alone |
 | Grants | None. The developer approves in the Claude app, or acts in the terminal |
 | Time added to one tool call | About 0.7 seconds |
-| Proof | 117 tests through Cupcake, 0 wrong; a refusal and a permitted action in a live session |
+| Proof | 318 tests, judged by Cupcake at every install; the rules are kept only when none is wrong; a refusal and a permitted action in a live session |
 
 ## Rule estate (OpenCode)
 

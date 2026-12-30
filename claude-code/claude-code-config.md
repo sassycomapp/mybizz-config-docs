@@ -38,6 +38,7 @@ Canonical current-state configuration record. States facts, not history or rules
 | Setting | Issuer standard | MyBizz value | Learning |
 |---|---|---|---|
 | `model` | — | `claude-sonnet-5-5` | |
+| `env.CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` | `3` | `4`: a review run by a helper of a subagent needs one level more | |
 | `permissions.disableAutoMode` | not set | `disable` | L2 |
 | `permissions.additionalDirectories` | none | `/mnt/c/dev`, `/mnt/c/pdlf`, `/mnt/c/mybizz`, `/mnt/c/data-mybizz-mgt` | |
 | `permissions.allow` | — | Read anywhere; `bash /mnt/c/mybizz/scripts/pdlf-sql.sh`; `bash /mnt/c/mybizz/scripts/pdlf-commit.sh`; `python3 /mnt/c/mybizz/scripts/pdlf-task.py`; `gbrain`; `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh` on a folder under `/mnt/c/dev/dev-*` with `start`, `stop`, `run` of `pytest`, `ts_signin.py` and `ts_load.py`, `run-hosted` of `ts_signin.py`, `browse`, `image-start` and `image-stop` | L4 |
@@ -62,6 +63,7 @@ One file per project workspace, the same in every one except the project folder:
 
 | Setting | MyBizz value | Learning |
 |---|---|---|
+| `agent` | `controller`: every session opened in the workspace is the Controller of the Agency | |
 | `permissions.defaultMode` | `acceptEdits` | L1 |
 | `permissions.additionalDirectories` | The project folder `/mnt/c/dev/dev-{slug}`, `project-library-global`, and `/home/dev-p/.gstack`, where GStack writes its working files | |
 | `permissions.deny` | Edit under `C:\pdlf`, `C:\mybizz`, `C:\data-mybizz-mgt`, `dev-m3-custom-theme` and the other four project folders | |
@@ -72,7 +74,7 @@ One file per project workspace, the same in every one except the project folder:
 
 | Agent | Source | Installed copy |
 |---|---|---|
-| `librarian`; and `controller`, `orchestrator`, `qc`, not yet built | `C:\mybizz\scripts\agents\{name}.md` | `~/.claude/agents/{name}.md`, put in place by the developer. Their values: [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md) |
+| `controller`, `librarian`, `orchestrator`, `qc` | `C:\mybizz\scripts\agents\{name}.md` | `~/.claude/agents/{name}.md`, put in place by the developer. Their values: [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md) |
 
 ## Skills
 

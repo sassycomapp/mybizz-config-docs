@@ -1,7 +1,7 @@
 ---
 title: "mb-close-out-config"
 doc-id: "mb-e1c4d0bf"
-updated: "2026-12-28"
+updated: "2026-12-30"
 type: system
 tags: ["PDLF", "documents"]
 aliases: ["mb-e1c4d0bf"]
@@ -24,7 +24,7 @@ Settings of the `mb-close-out` skill, governed by [[[mybizz-config-docs:mb-sysdo
 | Setting | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
 | Component | first-party OpenCode skill, mb-* family; session close-out orchestrator that executes existing scripts and skills, replaces none | same | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
-| Invocation | `/mb-close-out`; explicit invocation only, never auto-trigger; in a PDLF run the leading session follows the section In a PDLF run at each planned stop | same | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
+| Invocation | `/mb-close-out`; explicit invocation only, never auto-trigger; not used in a PDLF run | same | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
 | Version field | none declared in SKILL.md frontmatter | none | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | L1 |
 | Language | natural-language procedure; no executable code, no runtime dependencies | same | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
 
@@ -54,7 +54,7 @@ Settings of the `mb-close-out` skill, governed by [[[mybizz-config-docs:mb-sysdo
 | Setting | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
 | Rules | 7 | 7 | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
-| Steps | 9, and the section In a PDLF run, which says which of them apply there | same | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
+| Steps | 9 | same | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
 | Completion statuses | 3 — DONE, DONE_WITH_REVIEWS_PENDING, BLOCKED | same | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
 | Traps | 3 | 3 | [[[mb-close-out:mb-close-out]]](C:/mybizz/mb-close-out/mb-close-out.md) | |
 

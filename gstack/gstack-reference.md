@@ -1,7 +1,7 @@
 ---
 title: "gstack-reference"
 doc-id: "mb-c02446bd"
-updated: "2026-12-28"
+updated: "2026-12-30"
 type: system
 tags: ["PDLF", "testing"]
 aliases: ["mb-c02446bd"]
@@ -219,7 +219,7 @@ authoring.
 `/plan-design-review`
 
 **Mandatory initial steps:**
-1. Consult the project library's `planned-work` folder and the [[[data-mybizz-mgt:desktop/master-task-list|Master Task List]]](C:/data-mybizz-mgt/desktop/master-task-list.md) for relevant
+1. Consult the project library's `planned-work` folder and `C:\data-mybizz-mgt\desktop\Davids Management.xlsx`, sheet Random Tasks for relevant
    items
 2. Consult the ADR folder — treat as authoritative, create new ADRs for new
    decisions
@@ -236,7 +236,7 @@ edits.
 
 **Mandatory initial steps:**
 1. Confirm the repo path
-2. Consult the project library's `planned-work` folder and the [[[data-mybizz-mgt:desktop/master-task-list|Master Task List]]](C:/data-mybizz-mgt/desktop/master-task-list.md) for relevant items
+2. Consult the project library's `planned-work` folder and `C:\data-mybizz-mgt\desktop\Davids Management.xlsx`, sheet Random Tasks for relevant items
 3. Consult ADRs for the architectural baseline
 
 **Mandatory checks before edits:** repo path confirmed, protected files
