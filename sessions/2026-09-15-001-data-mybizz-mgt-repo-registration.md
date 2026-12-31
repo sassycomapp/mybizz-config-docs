@@ -1,7 +1,7 @@
 ---
 title: "2026-09-15-001-data-mybizz-mgt-repo-registration"
 doc-id: "mb-7c925181"
-updated: "2026-10-05"
+updated: "2026-12-31"
 type: record
 aliases: ["mb-7c925181"]
 ---
@@ -49,7 +49,7 @@ aliases: ["mb-7c925181"]
    's/_data-mybizz-mgt/data-mybizz-mgt/g'` after the
    protected-AI-governance-files policy refused the agent edit (even with a
    developer-issued grant on the file path).
-10. **YAML repair**: [[[data-mybizz-mgt:desktop/master-task-list|mybizz-OS]]](C:/data-mybizz-mgt/desktop/master-task-list.md) frontmatter `status:` value
+10. **YAML repair**: mybizz-OS frontmatter `status:` value
     contained an unquoted colon → gbrain sync blocked with a parse failure.
     Fixed by quoting the value; committed and pushed by the developer
     (`f38b285`).
