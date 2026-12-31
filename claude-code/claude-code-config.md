@@ -1,6 +1,6 @@
 ---
 title: "claude-code-config"
-updated: "2026-12-31"
+updated: "2027-01-01"
 doc-id: "mb-fbdee83e"
 type: system
 tags: ["PDLF", "AI and voice"]
@@ -59,7 +59,6 @@ One file per project workspace, the same in every one except the project folder:
 
 | Setting | MyBizz value | Learning |
 |---|---|---|
-| `agent` | `controller`: every session opened in the workspace is the Controller of the Agency | |
 | `permissions.defaultMode` | `acceptEdits` | L1 |
 | `permissions.additionalDirectories` | The project folder `/mnt/c/dev/dev-{slug}`, `project-library-global`, and `/home/dev-p/.gstack`, where GStack writes its working files | |
 | `sandbox.filesystem.allowWrite` | The project folder, `project-library-global` and `/home/dev-p/.gstack` | |
@@ -69,7 +68,7 @@ One file per project workspace, the same in every one except the project folder:
 
 | Agent | Source | Installed copy |
 |---|---|---|
-| `controller`, `librarian`, `orchestrator`, `qc` | `C:\mybizz\scripts\agents\{name}.md` | `~/.claude/agents/{name}.md`, put in place by the developer. Their values: [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md) |
+| `librarian`, `qc` | `C:\mybizz\scripts\agents\{name}.md` | `~/.claude/agents/{name}.md`, put in place by the developer. Their values: [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md) |
 
 ## Skills
 
