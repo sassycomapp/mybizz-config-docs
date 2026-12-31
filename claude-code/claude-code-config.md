@@ -1,6 +1,6 @@
 ---
 title: "claude-code-config"
-updated: "2026-12-30"
+updated: "2026-12-31"
 doc-id: "mb-fbdee83e"
 type: system
 tags: ["PDLF", "AI and voice"]
@@ -41,21 +41,17 @@ Canonical current-state configuration record. States facts, not history or rules
 | `env.CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` | `3` | `4`: a review run by a helper of a subagent needs one level more | |
 | `permissions.disableAutoMode` | not set | `disable` | L2 |
 | `permissions.additionalDirectories` | none | `/mnt/c/dev`, `/mnt/c/pdlf`, `/mnt/c/mybizz`, `/mnt/c/data-mybizz-mgt` | |
-| `permissions.allow` | — | Read anywhere; `bash /mnt/c/mybizz/scripts/pdlf-sql.sh`; `bash /mnt/c/mybizz/scripts/pdlf-commit.sh`; `python3 /mnt/c/mybizz/scripts/pdlf-task.py`; `gbrain`; `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh` on a folder under `/mnt/c/dev/dev-*` with `start`, `stop`, `run` of `pytest`, `ts_signin.py` and `ts_load.py`, `run-hosted` of `ts_signin.py`, `browse`, `image-start` and `image-stop` | L4 |
-| `permissions.deny` — secrets | — | Read of `.env*`, `~/.secrets/`, `~/.pgpass`, `C:\data-mybizz-mgt\credentials\`, `%APPDATA%\postgresql\` | |
-| `permissions.deny` — Git | — | commit, push, merge, rebase, `reset --hard`, clean, `branch -D`, `tag -d` — each both as `git <cmd>` and `git * <cmd>`; `gh pr merge`, `gh release` | L4 |
-| `permissions.deny` — installs | — | `sudo`, `apt`, `apt-get`, `pip install`, `pip3 install`, `npm install`, `npm i`, `bun add`, `bun install`, `claude mcp add`, `claude plugin install` | |
-| `permissions.deny` — database | — | any command containing `DROP TABLE`, `DROP DATABASE` or `TRUNCATE` | |
-| `permissions.deny` — controls | — | Edit of `~/.claude/settings.json`, `~/.config/cupcake/`, `pdlf-gate.sh`, `pdlf-sql.sh`, `pdlf-commit.sh`, `protected-files-hook.sh`, `pdlf-task.py`, `check-task.py`, `pdlf-lock.sql`, `pdlf-release.sh`, `install-pdlf-lock.sh`, `install-pdlf-lock.py`; any command containing `cookie-import-browser` | |
-| `permissions.ask` | — | Edit of any `CLAUDE.md` or `AGENTS.md`; `WebFetch`; `WebSearch` | L9 |
-| `hooks.PreToolUse` | none | Matcher `*` runs `python3 /mnt/c/mybizz/scripts/cupcake-gate.py`, limit 60 seconds: Cupcake judges every tool call ([[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md)). Matcher `Edit\|Write\|MultiEdit\|NotebookEdit` runs `bash /mnt/c/mybizz/scripts/protected-files-hook.sh`, which refuses every agent write to a file named `CLAUDE.md` or `AGENTS.md`, in every mode; the agent drafts the file elsewhere and David copies it into place | L9 |
+| `permissions.allow` | — | Read anywhere; `bash /mnt/c/mybizz/scripts/pdlf-sql.sh`; `bash /mnt/c/mybizz/scripts/pdlf-commit.sh`; `python3 /mnt/c/mybizz/scripts/pdlf-task.py`; `gbrain`; `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh` on a folder under `/mnt/c/dev/dev-*` with `start`, `stop`, `run` of `pytest`, `ts_signin.py` and `ts_load.py`, `run-hosted` of `ts_signin.py`, `browse`, `image-start` and `image-stop`; Edit in `C:\temp`; the GBrain tools `search`, `get_page`, `list_pages`, `get_links`, `get_backlinks` and `traverse_graph`; the skills `plan-ceo-review`, `plan-eng-review` and `design-consultation`; `mcp__claude-in-chrome__*`, which Cupcake closes to the agents | L4 |
+| `permissions.deny` | — | Read of `.env*` in the session's folder, of the `.env` of `mb-1-fda-app1` and `mb-3-cs-app1`, `~/.secrets/`, `~/.pgpass`, `~/.mybizz-test-secrets/` and `%APPDATA%\postgresql\`; any command containing `cookie-import-browser`. Everything else that is refused is refused by Cupcake | |
+| `permissions.ask` | — | `WebFetch`; `WebSearch` | L9 |
+| `hooks.PreToolUse` | none | Matcher `*` runs `python3 /mnt/c/mybizz/scripts/cupcake-gate.py`, limit 300 seconds: Cupcake judges every tool call ([[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md)) | L9 |
 | `sandbox.enabled` | `false` | `true` | |
 | `sandbox.failIfUnavailable` | `false` | `true` | |
 | `sandbox.autoAllowBashIfSandboxed` | `false` | `true` | |
 | `sandbox.excludedCommands` | none | `bash /mnt/c/mybizz/scripts/pdlf-sql.sh *`, `bash /mnt/c/mybizz/scripts/pdlf-commit.sh *`, `python3 /mnt/c/mybizz/scripts/pdlf-task.py *`, `gbrain *`, `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh *`, `powershell.exe *`, `cmd.exe *` | L5 |
-| `sandbox.network.allowedDomains` | none | `github.com`, `api.github.com`, `raw.githubusercontent.com`, `api.openai.com`, `api.voyageai.com` | |
-| `sandbox.filesystem.denyRead` | issuer's credential list | adds `/mnt/c/pdlf/.env`, `~/.secrets`, `~/.pgpass`, `C:\data-mybizz-mgt\credentials`, `%APPDATA%\postgresql` | |
-| `sandbox.filesystem.denyWrite` | — | `~/.claude/settings.json`, `~/.config/cupcake`, `pdlf-gate.sh`, `pdlf-sql.sh`, `pdlf-commit.sh`, `protected-files-hook.sh`, `pdlf-task.py`, `check-task.py`, `pdlf-lock.sql`, `pdlf-release.sh`, `install-pdlf-lock.sh`, `install-pdlf-lock.py` | |
+| `sandbox.network.allowedDomains` | none | `github.com`, `api.github.com`, `raw.githubusercontent.com`, `api.openai.com`, `api.voyageai.com`, `mybizz.live`, `*.mybizz.live`, `pypi.org` | |
+| `sandbox.filesystem.denyRead` | issuer's credential list | adds the `.env` files of PDLF, the memory governor, `mb-1-fda-app1` and `mb-3-cs-app1`; `~/.gbrain/config.json`, `~/.secrets`, `~/.pgpass`, `~/.mybizz-test-secrets`, `%APPDATA%\postgresql` | |
+| `sandbox.filesystem.denyWrite` | — | `~/.claude/settings.json`, `~/.config/cupcake`, the control programs in `C:\mybizz\scripts\` and its folder `agents\`, `mb-compile-rules`, `rules-cupcake-global` and `test-suite\tools`. It stops a program that writes while it runs, which Cupcake cannot see | |
 
 ## Project run settings (`Projects-<name>/.claude/settings.local.json`)
 
@@ -66,9 +62,8 @@ One file per project workspace, the same in every one except the project folder:
 | `agent` | `controller`: every session opened in the workspace is the Controller of the Agency | |
 | `permissions.defaultMode` | `acceptEdits` | L1 |
 | `permissions.additionalDirectories` | The project folder `/mnt/c/dev/dev-{slug}`, `project-library-global`, and `/home/dev-p/.gstack`, where GStack writes its working files | |
-| `permissions.deny` | Edit under `C:\pdlf`, `C:\mybizz`, `C:\data-mybizz-mgt`, `dev-m3-custom-theme` and the other four project folders | |
 | `sandbox.filesystem.allowWrite` | The project folder, `project-library-global` and `/home/dev-p/.gstack` | |
-| `sandbox.filesystem.denyWrite` | The same folders | |
+| `sandbox.filesystem.denyWrite` | `C:\pdlf`, `C:\mybizz`, `C:\data-mybizz-mgt`, `dev-m3-custom-theme`, the other four project folders and the project's own App 2. For the file tools, `cup-project-write-boundary` holds the same limit | |
 
 ## Agents
 

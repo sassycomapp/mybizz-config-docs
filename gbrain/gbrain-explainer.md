@@ -1,7 +1,7 @@
 ---
 title: "gbrain-explainer"
 doc-id: "mb-3187a352"
-updated: "2026-12-29"
+updated: "2026-12-31"
 type: system
 tags: ["documents", "database"]
 aliases: ["mb-3187a352"]
@@ -93,7 +93,7 @@ re-explaining — not competing with the first source of truth.
 - **Structured extraction governed by schema packs** — page types, link types, and per-type extractability determining what becomes queryable structure.
 - **Multi-hop synthesis** (`think`) — composed, cited answers across pages, takes, and the knowledge graph, with gap analysis.
 - **Background deepening** — the Dream Cycle consolidates, extracts, and maintains the brain; it runs by hand weekly (its own document suite).
-- **An MCP tool surface inside OpenCode** — the full operation wall plus the memory verbs, served per process boot.
+- **An MCP tool surface inside Claude Code and OpenCode** — the full operation wall plus the memory verbs, served per process boot.
 
 ## Suitability
 
@@ -249,9 +249,9 @@ command-line page-write path refuses with `owner_unavailable`, session pages
 are written as files and imported by commit all, and the database fact path
 (`remember`, `forget`) carries the governed memory.
 
-### Integration with OpenCode and GStack
+### Integration with Claude Code, OpenCode and GStack
 
-Inside OpenCode, GBrain is a local MCP server started once at process boot —
+Claude Code reaches GBrain as an MCP server, and so does OpenCode. Inside OpenCode, GBrain is a local MCP server started once at process boot —
 config changes need a full restart, never just a new chat. The installed
 `/sync-gbrain` skill wraps sync and dream commands and maintains a
 `GBrain Search Guidance` block in project guidance files. The upstream gstack
@@ -277,7 +277,7 @@ extracts it at all** — see the call-graph limitation above; the single most
 important limitation to carry forward.
 
 **MCP integrations require a full process restart** — see Integration with
-OpenCode and GStack; silent absence, no error, when changed mid-process.
+Claude Code, OpenCode and GStack; silent absence, no error, when changed mid-process.
 
 **Dream Cycle failures can be silent** — provider-dependent phases can fail
 while GBrain remains healthy, and "completed successfully" means the sequence

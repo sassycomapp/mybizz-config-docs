@@ -1,7 +1,7 @@
 ---
 title: "project-docs-config"
 doc-id: "mb-f7c435e5"
-updated: "2026-12-28"
+updated: "2026-12-31"
 type: system
 tags: ["documents", "PDLF"]
 aliases: ["mb-f7c435e5"]
@@ -75,7 +75,7 @@ aliases: ["mb-f7c435e5"]
 | Global `AGENTS.md` | Rule "Project documents": agents read the README and the three files on entering a project | same, verified live | `~/.config/opencode/AGENTS.md` | — |
 | Commit hook | covers the documentation repositories; code repositories are outside it | same | [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) § Commit hook | — |
 | Git | documentation repositories committed with `commit-all.sh`; code repositories never written; `.gitignore` never touched | same | source Step 7, hard rules 6 and 7; [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) | — |
-| Grants | a policy block ends in a developer-run `mg-grant` or `net-grant` | same, proved live | [[[mybizz-os-docs:operating-procedures/grant-paths]]](C:/mybizz/mybizz-os-docs/operating-procedures/grant-paths.md) | — |
+| Grants (OpenCode only) | a policy block ends in a developer-run `mg-grant` or `net-grant` | same, proved live | [[[mybizz-os-docs:operating-procedures/grant-paths]]](C:/mybizz/mybizz-os-docs/operating-procedures/grant-paths.md) | — |
 
 ## Open items
 

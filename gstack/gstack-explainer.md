@@ -1,7 +1,7 @@
 ---
 title: "gstack-explainer"
 doc-id: "mb-b80e9856"
-updated: "2026-12-28"
+updated: "2026-12-31"
 type: system
 tags: ["PDLF", "testing"]
 aliases: ["mb-b80e9856"]
@@ -22,8 +22,8 @@ Think → Plan → Build → Review → Test → Ship → Reflect — where each
 consumes the previous skill's output, so nothing falls through the cracks.
 
 MyBizz installs it as one clone of `1.91.164.0` (upstream commit `c580561`)
-carrying one MyBizz-local commit ([[[mybizz-config-docs:gstack/gstack-learnings|Learnings L1]]](C:/mybizz/mybizz-config-docs/gstack/gstack-learnings.md)), whose files OpenCode
-reaches through symlinks, working alongside GBrain. The division of labor is
+carrying one MyBizz-local commit ([[[mybizz-config-docs:gstack/gstack-learnings|Learnings L1]]](C:/mybizz/mybizz-config-docs/gstack/gstack-learnings.md)), whose files Claude Code
+and OpenCode reach through links, working alongside GBrain. The division of labor is
 one line: **GBrain is memory (it stores and searches decisions and
 rationale); GStack is workflow (it drives what gets done and in what
 order).** Neither replaces reading the actual code.
@@ -76,7 +76,7 @@ clone's `bin/` — deterministic scripts the skills call, not chat.
 - **Not good for:** trivial one-line tasks — the ceremony costs more than
   it catches; `/land-and-deploy` before `/setup-deploy` has been
   configured; replacing the authority model — no skill output outranks the
-  current files, the user, or OpenCode rules.
+  current files, the user, or the governing rules.
 
 ## 4. Why it works this way
 
@@ -101,12 +101,12 @@ links were removed so every skill loads exactly once.
 **Why the authority model is ordered that way.** A workflow layer's
 greatest risk is quietly outranking reality: a skill's convention is
 helpful exactly until it contradicts the user, the repo's own rules, or
-OpenCode's configuration. The ordering makes workflow conventions
+the harness's settings. The ordering makes workflow conventions
 defeasible by everything that actually governs the machine, and demotes
 GBrain's memory to advisory — memory informs, it never overrides.
 
 **Why three workflow families.** The plan/build/handover split mirrors the
-agent-role separation in this environment (plan reasons, build writes,
+agent-role separation in OpenCode (plan reasons, build writes,
 sessions end) — each family names its default agent and its exit condition,
 so a workflow choice is an ownership decision, not a preference.
 

@@ -1,7 +1,7 @@
 ---
 title: "gstack-reference"
 doc-id: "mb-c02446bd"
-updated: "2026-12-30"
+updated: "2026-12-31"
 type: system
 tags: ["PDLF", "testing"]
 aliases: ["mb-c02446bd"]
@@ -18,11 +18,12 @@ the others are not: [[[mybizz-os-docs:os-reference-docs/skills-catalog|Skills Ca
 
 1. User decision in the current session
 2. Authoritative repo files and ADRs
-3. OpenCode rules (global + project AGENTS.md, opencode.json)
+3. The governing rules (global `CLAUDE.md`, project `AGENTS.md`, the harness's
+   settings, Cupcake)
 4. GStack workflow conventions
 5. GBrain advisory memory
 
-When GStack workflow expectations conflict with OpenCode config, project
+When GStack workflow expectations conflict with the harness's settings, project
 rules, or user instruction — the stricter layer wins.
 
 ## Invoking skills
@@ -296,7 +297,7 @@ scope boundaries clear, ADRs and tracking expectations visible, unresolved
 risks listed, sufficient for a new session to continue without
 reconstructing context.
 
-## Role map
+## Role map in OpenCode
 
 | Workspace | Default agent | Workflow family | Primary responsibility |
 |---|---|---|---|

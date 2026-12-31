@@ -1,7 +1,7 @@
 ---
 title: "cupcake-reference"
 doc-id: "mb-e79d3d01"
-updated: "2026-12-29"
+updated: "2026-12-31"
 type: system
 tags: ["security", "PDLF"]
 aliases: ["mb-e79d3d01"]
@@ -157,6 +157,7 @@ rebuild the rule set.
 | The `cupcake` or `opa` binary is missing or not on the path | Every tool call is blocked | Restore the binaries in `~/.cupcake/bin/` and the `/usr/local/bin/cupcake` link; run `cupcake --version` and `opa version` |
 | Evaluation takes longer than the plugin's 5-second limit | A tool call is blocked with a timeout message | Repeat the call once. If it recurs, run the evaluation invocation by hand and time it |
 | The plugin is not loaded (damaged file, second copy, or an OpenCode version that cannot run it) | No `msg="loading plugin"` line in the log; a liveness probe fetch succeeds; nothing is blocked | Restore the restore point, keep exactly one plugin copy, keep OpenCode on version 1, restart fully, run the liveness probe |
+| Too many calls of Claude Code wait for the gate | An action is refused with "NOT JUDGED" | Send the action again, with fewer at the same time |
 | A project `.cupcake/opencode.json` sets `failMode` to `open` | Nothing shows until Cupcake fails; then actions in that folder are allowed | No project carries a skeleton; the Skeletons check finds any that appears |
 | The grant lock is busy for 10 seconds | One grant decrement is skipped; the count reads one high until expiry | Revoke the grant when the work is done |
 

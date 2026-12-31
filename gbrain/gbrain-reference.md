@@ -1,7 +1,7 @@
 ---
 title: "gbrain-reference"
 doc-id: "mb-bb4cbd8d"
-updated: "2026-12-29"
+updated: "2026-12-31"
 type: system
 tags: ["documents", "database"]
 aliases: ["mb-bb4cbd8d"]
@@ -19,7 +19,7 @@ Agent-facing. Division-scoped — applies across all projects.
 
 GBrain is the advisory memory layer. It stores and searches project documents
 and code as searchable vector memories. GBrain does not override repo files,
-ADRs, or OpenCode rules — files are always authoritative.
+ADRs, or the governing rules — files are always authoritative.
 
 Version, engine, schema, pack, connection, sources and credentials:
 [[[mybizz-config-docs:gbrain/gbrain-config|Configuration]]](C:/mybizz/mybizz-config-docs/gbrain/gbrain-config.md). Cross-component reasoning (Graphify,
@@ -488,7 +488,7 @@ F=$(ls -t ~/.gbrain/audit/rerank-failures-*.jsonl | head -1); b=$(wc -l < $F); f
 
 1. User decision in the current session
 2. Authoritative repo files and ADRs
-3. OpenCode rules and validated outputs
+3. The governing rules and validated outputs
 4. GBrain memory (advisory only)
 
 When GBrain recall conflicts with current files, the files win. Cross-tool
@@ -497,9 +497,9 @@ authority ordering (including Graphify confidence tiers): see
 
 ---
 
-## OpenCode Integration
+## Claude Code and OpenCode Integration
 
-GBrain is reached via the local MCP server (`gbrain serve`) — global
+Claude Code reaches GBrain through its own MCP server entry named `gbrain`. OpenCode reaches it via the local MCP server (`gbrain serve`) — global
 `opencode.jsonc` entry (see config.md). **MCP servers start once at OpenCode
 process bootstrap** — config changes need a full process restart, not a new
 chat session.

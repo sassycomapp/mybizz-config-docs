@@ -1,7 +1,7 @@
 ---
 title: "graphify-explainer"
 doc-id: "mb-c1bcfdd3"
-updated: "2026-12-28"
+updated: "2026-12-31"
 type: system
 tags: ["documents"]
 aliases: ["mb-c1bcfdd3"]
@@ -22,8 +22,8 @@ GBrain, in this environment, deliberately does not answer (see
 the memory mechanisms).
 
 In the MyBizz setup, Graphify maintains one code graph per app repository —
-six repositories across the four MyBizz projects — and serves each to
-agents through OpenCode's MCP. It runs entirely on this machine. Code parsing
+six repositories across the four MyBizz projects. Claude Code agents
+reach a graph through the graphify skill, OpenCode agents through MCP. It runs entirely on this machine. Code parsing
 uses tree-sitter — the same deterministic parser technology a syntax
 highlighter uses, not a language model — so the code side of any graph is
 free, offline, and reproducible. Only document and media extraction involves

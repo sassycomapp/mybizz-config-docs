@@ -1,7 +1,7 @@
 ---
 title: "mb-close-out-reference"
 doc-id: "mb-4b40508e"
-updated: "2026-12-30"
+updated: "2026-12-31"
 type: system
 tags: ["PDLF", "documents"]
 aliases: ["mb-4b40508e"]
@@ -30,7 +30,7 @@ Execution procedure for `/mb-close-out`. Run only on explicit developer invocati
 ## Rules (always in force during a run)
 
 1. Never commit, push, run a Git command that changes anything, or use credentials. Each such action becomes a numbered line in the developer's terminal block.
-2. Never approve a grant. When a read or write is blocked, hand the developer exactly `mg-grant --path <folder> --count N`, with the count the work needs.
+2. Never approve a block. In Claude Code, a blocked read or write becomes a numbered line in the developer's terminal block. In OpenCode only, hand the developer exactly `mg-grant --path <folder> --count N`, with the count the work needs.
 3. A denial is final. Never retry, reshape or route around it; it becomes a developer-run line.
 4. One approval gate (Step 5). After it, execution only.
 5. A terminal block contains only known values. A value that exists only in an earlier block's output goes into a second, fully literal block.

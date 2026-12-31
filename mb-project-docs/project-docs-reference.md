@@ -1,7 +1,7 @@
 ---
 title: "project-docs-reference"
 doc-id: "mb-6950e749"
-updated: "2026-12-28"
+updated: "2026-12-31"
 type: system
 tags: ["documents", "PDLF"]
 aliases: ["mb-6950e749"]
@@ -65,10 +65,10 @@ bash /mnt/c/mybizz/scripts/agents-from-reference.sh "<reference file>" "<AGENTS.
 5. Never write `AGENTS.md` or `agents.md`.
 6. Never write in a code repository; `theme\assets` is public.
 7. Never touch `.gitignore`; never run a Git command that changes anything.
-8. A policy block: stop, report it, hand over the grant line, wait.
+8. A policy block: stop, report it and wait. In OpenCode only, hand over the grant line.
 9. One approval before anything is written.
 
-## Grant lines
+## Grant lines (OpenCode only)
 
 ```
 mg-grant --path <folder> --count N
