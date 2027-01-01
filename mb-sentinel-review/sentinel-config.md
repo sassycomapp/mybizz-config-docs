@@ -1,7 +1,7 @@
 ---
 title: "sentinel-config"
 doc-id: "mb-967f5148"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: system
 tags: ["security", "PDLF"]
 aliases: ["mb-967f5148"]
@@ -39,11 +39,7 @@ aliases: ["mb-967f5148"]
 | 19 — Tickets | Medium | Wired (Phase C): invocation and gate-proof in `c19-reference` item 13 | SKILL.md §1 | |
 | 21 — Concept lock | Medium | Wired (Phase C): invocation and gate-proof in `c21-reference` item 9 | SKILL.md §1 | |
 | 34 — Architecture verification | Very High | Wired (Phase D): invocation and gate-proof in `d34-reference` item 9 | SKILL.md §1 | |
-| 35 — Build | High | Wired (Phase E): invocation and gate-proof in `e35-reference` item 18 | SKILL.md §1 | |
-| 36 — PDLF triage source | Existing PDLF triage source step | Writes to the ledger as ordinary triage; not Sentinel-wired | SKILL.md §1 | |
-| 37 — Code review | Very High | Wired (Phase E): invocation and gate-proof in `e37-reference` item 7 | SKILL.md §1 | |
-| 38 — QA | High | Wired (Phase E): invocation and gate-proof in `e38-reference` item 7 | SKILL.md §1 | |
-| 39 — Triage | — (findings enter as ordinary governed findings) | Built (`e39`), not wired | SKILL.md §1 | |
+| 35 — Build Tickets | Very High | Wired (Phase E): invocation in `e35-reference` activity 16, gate-proof in activity 25 | SKILL.md §1 | |
 | 45 — Production check | Medium | Wired (Phase F): invocation and gate-proof in `f45-reference` item 6 | SKILL.md §1 | |
 | 46 — Learning | — (lessons enter GBrain through `mb-submit-memory`) | Built (`f46`); not Sentinel-wired | SKILL.md §1 | |
 
@@ -111,7 +107,7 @@ aliases: ["mb-967f5148"]
 | Setting | Issuer standard | MyBizz value | Source | Learning |
 |---|---|---|---|---|
 | Whole-codebase audit | — | GStack `/cso`: daily low-noise and monthly comprehensive modes; read-only | | |
-| Step 37 security specialist | — | The security specialist inside GStack `/review` | | |
+| Security specialist of a code review | — | The security specialist inside GStack `/review` | | |
 
 ## Open items
 

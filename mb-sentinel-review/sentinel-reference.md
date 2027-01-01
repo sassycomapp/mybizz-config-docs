@@ -1,7 +1,7 @@
 ---
 title: "sentinel-reference"
 doc-id: "mb-a075fac8"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: system
 tags: ["security", "PDLF"]
 aliases: ["mb-a075fac8"]
@@ -52,9 +52,7 @@ On FLAG or ESCALATE, present the finding in plain words, one line per item: step
 | 16 | Any `threat-models/` document matching the entities named in `CONTEXT.md`, plus `requirements/sec-requirements-data-table-creation.md` (Step 17 builds the tables from this vocabulary) |
 | 17 | [[[default:security-global/requirements/sec-requirements-data-table-creation\|New Data Table Creation]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-data-table-creation.md) + matching `threat-models/` document + the governing ADR |
 | 34 | [[[default:security-global/requirements/sec-requirements-architecture-review\|Architecture Review]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-architecture-review.md) + the governing ADR |
-| 35 | [[[default:security-global/requirements/sec-requirements-server-function\|New Server Function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) + matching `threat-models/` document + the governing ADR |
-| 37 | The same document(s) identified at the step that introduced the code under review — code review re-checks against the same standard, it does not invent a new one |
-| 38 | [[[default:security-global/testing/sec-testing-coverage-minimum\|Security Test Coverage Minimum]]](C:/dev/project-library-global/security-global/testing/sec-testing-coverage-minimum.md) + the matched threat-model document's own Verification Requirements |
+| 35 | [[[default:security-global/requirements/sec-requirements-server-function\|New Server Function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) + matching `threat-models/` document + the governing ADR + [[[default:security-global/testing/sec-testing-coverage-minimum\|Security Test Coverage Minimum]]](C:/dev/project-library-global/security-global/testing/sec-testing-coverage-minimum.md) + the matched threat-model document's own Verification Requirements |
 | 45 | [[[default:security-global/requirements/sec-requirements-release-readiness\|Release Readiness]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-release-readiness.md) + [[[default:specifications-global/spec-observability\|Observability Requirements]]](C:/dev/project-library-global/specifications-global/spec-observability.md) (the monitoring standard behind the release check) |
 
 Secondary references are read when the feature touches their domain, not on every pass — for example the regulatory-compliance baseline (UK GDPR) when personal data is involved, and the observability spec behind the Step 45 release check. If no document clearly matches: ESCALATE, not an assumed CLEAR.
@@ -116,7 +114,7 @@ WHERE source_step IN ('11','12','14','15','16','17','19','20','21','34','35','37
   AND triage_label IN ('needs-triage','needs-info')
   AND resolved_at IS NULL;
 ```
-Step 36 is excluded: it writes to the same table as ordinary triage.
+The findings of Step 35's other reviews stand in the same table; Sentinel's own are those its row names.
 
 **Gate-proof check** (built into the wired step files — Step 16 at `b16-reference` item 9):
 ```sql
@@ -169,7 +167,7 @@ Live counts and state: the config's Operational status section.
 
 ## Do not
 
-- Do not query `triage_findings` for Sentinel findings without filtering `source_step` to the intensity table's list — step 36 writes to the same table for unrelated reasons.
+- Do not query `triage_findings` for Sentinel findings without filtering `source_step` to the intensity table's list — other reviews write to the same table for unrelated reasons.
 - Do not treat a missing row as equivalent to a CLEAR — a missing row means the review never ran; `clear` means it ran and found nothing.
 - Do not assume a CLEAR outcome needs no database row — every reviewed outcome writes one.
 - Do not let a gate pass on the assumption that `mb-sentinel-review` ran — require the verified gate-proof row before the gate procedure begins.

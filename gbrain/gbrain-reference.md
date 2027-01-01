@@ -1,7 +1,7 @@
 ---
 title: "gbrain-reference"
 doc-id: "mb-bb4cbd8d"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: system
 tags: ["documents", "database"]
 aliases: ["mb-bb4cbd8d"]
@@ -117,7 +117,7 @@ How a search is worded, and which types to name: [[[default:specifications-globa
 | `Mybizz-CS subscription price per month and year` | business, marketing | `mb-3-cs-feature-list` |
 | `Librarian agent role in the Agency` | project, system | `agency-explainer`, `librarian-scope` |
 | `search lexicon words GBrain looks for` | specification | `spec-search-lexicon` |
-| `PDLF ticket run steps 35 to 38A` | step | A reference of Steps 35 to 39 |
+| `PDLF step 35 build tickets` | step | A document of Step 35 |
 
 Pass: the right document is among the first three each time.
 
